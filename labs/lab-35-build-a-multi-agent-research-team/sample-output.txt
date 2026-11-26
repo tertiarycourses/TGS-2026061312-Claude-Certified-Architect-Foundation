@@ -1,186 +1,208 @@
-# Live run of solution/ on 14 Nov 2026 (claude-haiku-5-5). Sources are a fictional sandbox. Your wording will differ.
+# Live run of solution/ on 26 Nov 2026 (claude-haiku-5-5). Sources are a fictional sandbox. Your wording will differ.
 
-$ uv run research.py "Impact of AI on creative industries"
-Using CPython 3.13.4
-Creating virtual environment at: .venv
-Installed 17 packages in 36ms
+$ uv run check_tools.py
+search_web({"query": "AI in music production"}) is_error=False -> {"query": "AI in music production", "sector": "music", "results": [{"url": "https://example.org/northbridge-label-survey-2026", "title": "Northbridge Label Survey 2026", "published": "2026-03-19", "excerpt": "62% of surveyed independent labels used generative AI tools in music production during 2025."}, {"url": "https://example.org/session-players-guild-poll", "title": "Session Players Guild member poll", "published": "2025-09-02", "excerpt": "48% of member musicians used AI tools for composition or mixing at least once a month."}]}
+search_web({"query": "AI in film production"}) is_error=True -> {"errorCategory": "timeout", "isRetryable": false, "message": "search timed out for 'AI in film production'", "sector": "film", "attempted_query": "AI in film production", "partial_results": [{"url": "https://example.org/indie-screen-council-vfx", "title": "Indie Screen Council VFX survey", "published": "2026-06-08", "excerpt": "44% of independent film productions used AI for visual-effects cleanup in 2025."}]}
+read_document({"name": "BrightCanvas-Customer-Benchmark-2026.pdf"}) is_error=False -> {"name": "BrightCanvas-Customer-Benchmark-2026.pdf", "kind": "vendor benchmark", "page": 3, "published": "2026-06-01", "text": "78% of creative studios use generative AI every week. Method: opt-in poll of 640 customers of BrightCanvas, which sells AI image tools."}
+sector_of("AI in graphic design") -> visual_arts
 
-Coordinator turn 1: stop_reason=tool_use, 5 delegation(s)
-  -> search: 'Research topic: Impact of AI on creative industries. Your sector: MUSIC. Find recent (2023' (2 tool calls)
-       search_web({"query": "generative AI music industry streaming AI-generated tracks fraud royalties"}) ok
-       search_web({"query": "music sector AI licensing deals lawsuits labels session musicians composers income"}) ok
-  -> search: 'Research topic: Impact of AI on creative industries. Your sector: WRITING (literary fictio' (2 tool calls)
-       search_web({"query": "writing publishing generative AI authors survey"}) ok
-       search_web({"query": "writing journalism translation freelance AI impact"}) ok
-  -> search: 'Research topic: Impact of AI on creative industries. Your sector: FILM AND TELEVISION (inc' (2 tool calls)
-       search_web({"query": "generative AI film television industry survey 2025"}) ERROR timeout
-       search_web({"query": "SAG-AFTRA WGA AI contract terms synthetic performers"}) ok
-  -> search: 'Research topic: Impact of AI on creative industries. Your sector: VISUAL ARTS AND DESIGN (' (2 tool calls)
-       search_web({"query": "generative AI impact on illustrators graphic designers demand pricing survey"}) ok
-       search_web({"query": "visual arts AI image generators lawsuit artists stock imagery platforms"}) ok
-  -> documents: 'Research topic: Impact of AI on creative industries. Read these two internal PDFs in full:' (2 tool calls)
-       read_document({"name": "Halden-Rao-2026-Journal-of-Creative-Economies.pdf"}) ok
-       read_document({"name": "BrightCanvas-Customer-Benchmark-2026.pdf"}) ok
-  (5 subagent(s) in 8s)
+$ uv run agents.py search "Research how AI is affecting the film sector."
+  search_web({'query': 'AI impact on film sector surveys reports'}) -> ERROR {"errorCategory": "timeout", "isRetryable": false, "message": "search timed out for 'AI impact on film sector surveys reports'", "sector": "film", "attempted_qu
+  search_web({'query': 'film industry AI report'}) -> ERROR {"errorCategory": "timeout", "isRetryable": false, "message": "search timed out for 'film industry AI report'", "sector": "film", "attempted_query": "film indus
+{"sector": "film", "findings": [{"claim": "44% of independent film productions used AI for visual-effects cleanup in 2025.", "source_url": "https://example.org/indie-screen-council-vfx", "source_title": "Indie Screen Council VFX survey", "published": "2026-06-08"}], "gaps": ["Query 'AI impact on film sector surveys reports' timed out (errorCategory: timeout, not retryable); only partial result returned, the Indie Screen Council VFX survey excerpt listed above.", "Query 'film industry AI report' also timed out (errorCategory: timeout, not retryable); it returned the same single partial result and no new findings.", "No further sources were obtained on AI's broader effects on film (e.g., production workflows, labor, scripting, distribution, or regulation), because the two-search limit was reached after both calls failed."]}
 
-Coordinator turn 2: stop_reason=tool_use, 1 delegation(s)
-  -> synthesis: 'Write a final research report on: Impact of AI on creative industries. Use ONLY the findin' (0 tool calls)
-  (1 subagent(s) in 10s)
-
-Coordinator turn 3: stop_reason=end_turn, 0 delegation(s)
-
-=== Report (report.md) ===
-# Impact of AI on Creative Industries: Evidence Synthesis from Surveys, Trackers and Internal Documents
-
-Available evidence is thin and mostly survey-based, with unverified methods and some vendor or advocacy sources. Reported adoption is high in music, design and small creative firms, and income and commission losses appear in writing and illustration. Film and television evidence is minimal, and no sector is supported by peer-reviewed sector studies. The two cross-sector adoption figures measure different things and should not be compared.
-
-- **Music**: 62% of surveyed independent labels used generative AI tools in music production during 2025. Source type not stated, apparently a label-focused publisher survey; methodology unverified. (Northbridge Label Survey 2026, https://example.org/northbridge-label-survey-2026, published 2026-03-19)
-- **Music**: 48% of Session Players Guild members used AI tools for composition or mixing at least once a month. This is a membership poll and may not represent session musicians overall. (Session Players Guild member poll, https://example.org/session-players-guild-poll, published 2025-09-02)
-- **Writing**: Median freelance copywriting income fell 11% year over year, and 6 in 10 respondents blamed AI drafting tools. Industry survey by a freelance writers' organization; based on an excerpt only, full study not retrieved. (Freelance Writers Collective income study, https://example.org/freelance-writers-collective-income, published 2026-01-14)
-- **Writing**: 19 of 25 surveyed book publishers now require authors to disclose AI assistance. This is a publisher-run tracker; how the 25 publishers were selected is not stated. (Lanternhouse Publishers AI policy tracker, https://example.org/lanternhouse-ai-policy-tracker, published 2026-04-02)
-- **Film and Television**: 44% of independent film productions used AI for visual-effects cleanup in 2025. This is a partial result from a timed-out search; source type and methodology are unverified, and the sector is very thin and not representative. (Indie Screen Council VFX survey, https://example.org/indie-screen-council-vfx, published 2026-06-08)
-- **Visual Arts and Design**: 37% of member illustrators surveyed said they lost at least one commission to AI image tools in 2025. This is a self-reported advocacy/membership poll and is not representative. (Illustrators Circle flash poll, https://example.org/illustrators-circle-flash-poll, published 2026-05-12)
-- **Visual Arts and Design**: 71% of graphic design studios surveyed use AI image generation for concept work. This is an industry survey; methodology and sample were not reported in the finding. (Design Studio Pulse 2026, https://example.org/design-studio-pulse-2026, published 2026-02-20)
-- **Cross-sector adoption (internal documents)**: Generative AI adoption among creative small firms reached 41% in 2025, up from 23% in 2023. This is the only peer-reviewed source, based on a stratified random sample of 3,100 firms in 12 countries; only p.112 and a short summary were readable, 'creative small firms' is undefined, the 2023 figure is unsourced, and the 12 countries are unnamed. No sector-specific statements are visible. (Halden-Rao-2026-Journal-of-Creative-Economies.pdf, p.112; peer-reviewed journal article published 2026-03-15 (full title, authors and publisher not returned))
-- **Cross-sector adoption (internal documents)**: 78% of creative studios use generative AI every week. This is a non-peer-reviewed vendor benchmark by a company selling AI image tools, based on an opt-in poll of 640 customers; it is unclear whether 78% refers to all 640 or a subset, and 'creative studios' is undefined. Only p.3 and a summary were readable, and no sector-specific statements are visible. It measures a different thing from the Halden-Rao figure and should not be compared directly. (BrightCanvas-Customer-Benchmark-2026.pdf, p.3; vendor benchmark published 2026-06-01)
-
-## Gaps
-- Music: searches on streaming AI-content policies, AI-track fraud, royalties, label licensing deals, lawsuits, composer/session income and listener attitudes returned nothing; no peer-reviewed music sources found.
-- Writing: searches on training-data lawsuits, AI-generated book volume, author income and contract terms, newsroom use, translation/localization and reader attitudes returned nothing; two searches returned identical results; no peer-reviewed studies; excerpt-level only.
-- Film and Television: searches on WGA/SAG-AFTRA AI contract terms, 2023 strike outcomes, synthetic performers/likeness rules, script or previs tools, animation adoption, audience reception and employment effects returned nothing; the VFX search timed out and search budget was exhausted; sector is too thin to be representative.
-- Visual Arts and Design: searches on pricing trends, artist lawsuits (e.g., Stability AI, Midjourney, DeviantArt), stock platforms (Getty, Shutterstock, Adobe Stock), gallery/art market reception, platform AI policies and advertising agency use returned nothing; no peer-reviewed 2023-2026 labor or income studies found.
-- Cross-sector: no evidence found on consumer/audience attitudes, aggregate labor-market effects, or legal/copyright outcomes.
-- Index coverage: several queries returned identical results, suggesting thin search index coverage.
-- Documents: Halden-Rao and BrightCanvas were only partially readable (p.112 and p.3 plus summaries); full texts need re-retrieval. Halden-Rao full citation missing; 2023 baseline unsourced.
-- Source quality: nearly all sources are surveys, polls or vendor/advocacy materials with unverified methodology; only one peer-reviewed source, partially read.
-- Full texts of the Freelance Writers Collective and Indie Screen Council studies were not retrieved; findings rest on excerpts or partial results.
-
-Coverage: searched film, music, visual_arts, writing; never searched: none
-
-=== Coordinator ===
-The team found only thin, mostly survey-based evidence on AI's impact on creative industries: adoption is reported as high in music, design and small creative firms, and income and commission losses appear in writing and illustration. Film and television had almost no usable evidence, and the one peer-reviewed source (Halden-Rao 2026) and the vendor benchmark (BrightCanvas 2026) were only partly readable, so treat these figures as preliminary, not representative.
-
-$ uv run research.py "Impact of AI on creative industries" --plan "AI in digital art creation; AI in graphic design; AI in photography"
+# Step 5 · Scenario 1: the coordinator's first plan (solution/ has the fix, so this replays the old rule with --narrow)
+$ uv run research.py "Impact of AI on creative industries" --narrow
+Coordinator rule 1: 1. Decompose the topic into three search subtasks: AI in digital art creation; AI in graphic design; AI in photography.
 
 Coordinator turn 1: stop_reason=tool_use, 4 delegation(s)
-  -> search: 'Research sector: AI in digital art creation. Overall topic: Impact of AI on creative indus' (2 tool calls)
-       search_web({"query": "AI in digital art creation survey artists income 2025"}) ok
-       search_web({"query": "AI digital art generative tools lawsuits licensing artists 2024 2025"}) ok
-  -> search: 'Research sector: AI in graphic design. Overall topic: Impact of AI on creative industries.' (3 tool calls)
-       search_web({"query": "AI in graphic design survey 2025 designers adoption"}) ok
-       search_web({"query": "graphic design employment generative AI impact report 2024 2025"}) ok
-       search_web({"query": "AI in graphic design survey 2025 designers adoption"}) ok
-  -> search: 'Research sector: AI in photography. Overall topic: Impact of AI on creative industries. Se' (2 tool calls)
-       search_web({"query": "AI in photography survey 2025"}) ok
-       search_web({"query": "AI photography stock photo market photographers income"}) ok
+  -> search: 'Research topic: Impact of AI on creative industries. Your subtask: AI in digital art creat' (2 tool calls)
+       search_web({"query": "generative AI digital art creation survey artists 2025"}) ok
+       search_web({"query": "AI image generators artists income copyright lawsuits digital art 2024"}) ok
+  -> search: 'Research topic: Impact of AI on creative industries. Your subtask: AI in graphic design. F' (2 tool calls)
+       search_web({"query": "AI in graphic design survey 2024 2025 agencies freelance designers"}) ok
+       search_web({"query": "generative AI graphic design productivity study"}) ok
+  -> search: 'Research topic: Impact of AI on creative industries. Your subtask: AI in photography. Find' (2 tool calls)
+       search_web({"query": "AI in photography survey professional photographers 2025"}) ok
+       search_web({"query": "generative AI stock photo market photographers income"}) ok
   -> documents: 'Read these two internal PDFs in full: (1) Halden-Rao-2026-Journal-of-Creative-Economies.pd' (2 tool calls)
-       read_document({"name": "Halden-Rao-2026-Journal-of-Creative-Economies.pdf"}) ok
-       read_document({"name": "BrightCanvas-Customer-Benchmark-2026.pdf"}) ok
-  (4 subagent(s) in 9s)
-
-Coordinator turn 2: stop_reason=tool_use, 1 delegation(s)
-  -> synthesis: 'Write a short research report on the impact of AI on creative industries, using ONLY the f' (0 tool calls)
-  (1 subagent(s) in 9s)
-
-Coordinator turn 3: stop_reason=end_turn, 0 delegation(s)
-
-=== Report (report.md) ===
-# Impact of AI on Creative Industries: Digital Art, Graphic Design and Photography (Evidence Gaps)
-
-Reported AI adoption figures for creative work are high but weakly verified. Illustrator, design-studio and small-firm figures come from search excerpts, unverified example.org pages, or single extracted sentences. The 78% BrightCanvas figure is vendor-produced and self-selected. No photography sources were found, and no legal or copyright sources were found for digital art.
-
-- **Digital art creation (illustrators; adjacent to graphic design, not designers specifically)**: 37% of member illustrators lost at least one commission to AI image tools in 2025. Caveat: search excerpt only; methodology, sample size and publisher not verified. (Illustrators Circle flash poll, https://example.org/illustrators-circle-flash-poll (published 2026-05-12))
-- **Graphic design**: 71% of graphic design studios use AI image generation for concept work. Caveat: search excerpt only; methodology and sample not verified. (Design Studio Pulse 2026, https://example.org/design-studio-pulse-2026 (published 2026-02-20))
-- **Creative small firms (cross-sector)**: Generative AI adoption among creative small firms reached 41% in 2025, up from 23% in 2023. Stated method: stratified random sample of 3,100 firms in 12 countries. Caveat: only this one sentence was extracted; title, research question and limitations not confirmed; page reference p.112 may be unreliable. (Halden-Rao-2026-Journal-of-Creative-Economies.pdf, p.112 (peer-reviewed journal article, published 2026-03-15))
-- **Creative studios (general; vendor-sourced)**: 78% of creative studios use generative AI every week. Caveat: vendor benchmark; opt-in poll of 640 customers of BrightCanvas, which sells AI image tools; self-selected sample, not representative of creative studios generally; only one sentence extracted; page reference p.3 may be unreliable. (BrightCanvas-Customer-Benchmark-2026.pdf, p.3 (vendor benchmark, published 2026-06-01))
-
-## Gaps
-- Photography: no sources found at all; nothing on adoption, AI editing or generation tools, professional photographers' income, stock photo market, or disclosure/authenticity policies.
-- Digital art: no legal, licensing or copyright-dispute sources found.
-- Digital art: no data on which tools artists use; no platform, marketplace or AI-art labeling changes; no workflow or income-trend data beyond finding 1.
-- Digital art: only two sources, both from 2026; no 2024 sources.
-- Graphic design: no designer employment data, pricing or fee data, client expectation data, or tool adoption rates (generative, layout, branding).
-- Graphic design: second search returned the same results as the first.
-- Documents: Halden-Rao PDF yielded only one sentence; title, research question, full methods, other findings and limitations are missing and unverified.
-- Documents: BrightCanvas PDF yielded only one sentence; full methods, other findings and limitations are missing and unverified.
-- Page references (p.112 and p.3) may not be real page numbers.
-- Web sources: all are example.org domains with search excerpts only; methodology not verified against originals.
-- Next step: obtain the full Halden-Rao and BrightCanvas PDFs and verify their titles, methods and page numbers.
-- Next step: verify the two example.org sources against their original publishers and methodology.
-- Next step: search for legal disputes and copyright cases involving AI-generated creative work.
-- Next step: run photography-specific searches covering adoption, income, stock markets and disclosure policies.
-
-Coverage: searched visual_arts; never searched: film, music, writing
-
-=== Coordinator ===
-The research found some evidence that AI adoption in creative work is high, but it is thin and weakly verified. Photography has no supporting sources at all, and both internal PDFs yielded only one sentence each, so the report should be treated as preliminary until those gaps are closed.
-
-$ uv run test_research.py
-Run A: the coordinator plans the research itself
-
-
-Coordinator turn 1: stop_reason=tool_use, 6 delegation(s)
-  -> search: 'Research the impact of AI on the MUSIC industry. Cover: generative AI music tools (e.g., S' (2 tool calls)
-       search_web({"query": "AI music industry Suno Udio lawsuits record labels licensing"}) ok
-       search_web({"query": "AI-generated tracks streaming platforms share of uploads music"}) ok
-  -> search: 'Research the impact of AI on the WRITING industry (books, journalism, publishing, copywrit' (2 tool calls)
-       search_web({"query": "AI writing publishing books survey"}) ok
-       search_web({"query": "AI journalism newsroom freelance writers"}) ok
-  -> search: 'Research the impact of AI on the FILM and screen industry. Cover: generative video tools a' (2 tool calls)
-       search_web({"query": "AI film and screen industry generative video VFX post-production survey"}) ERROR timeout
-       search_web({"query": "Hollywood AI 2023 writers actors strike agreement AI terms digital replica"}) ok
-  -> search: 'Research the impact of AI on the VISUAL ARTS industry (illustration, painting, photography' (3 tool calls)
-       search_web({"query": "AI impact visual arts illustration photography graphic design"}) ok
-       search_web({"query": "visual arts AI copyright Andersen v. Stability AI Getty Images"}) ok
-       search_web({"query": "visual arts AI impact illustration photography graphic design"}) ok
-  -> search: 'Research the cross-sector economics of AI in creative industries as a whole. Cover: aggreg' (2 tool calls)
-       search_web({"query": "AI creative industries economics market employment estimates"}) ok
-       search_web({"query": "generative AI creative workers productivity survey income training data licensing"}) ok
-  -> documents: 'Read these two internal PDFs in full and extract every finding relevant to the impact of A' (2 tool calls)
-       read_document({"name": "Halden-Rao-2026-Journal-of-Creative-Economies.pdf"}) ok
-       read_document({"name": "BrightCanvas-Customer-Benchmark-2026.pdf"}) ok
-  (6 subagent(s) in 7s)
-
-Coordinator turn 2: stop_reason=tool_use, 1 delegation(s)
-  -> synthesis: 'Write a final report on "Impact of AI on creative industries" using ONLY the findings belo' (0 tool calls)
-  (1 subagent(s) in 10s)
-
-Coordinator turn 3: stop_reason=end_turn, 0 delegation(s)
-
---- checks, run A ---
-PASS  a search ran for every sector: music, writing, film, visual arts
-PASS  two or more searches ran in parallel (same coordinator turn)
-PASS  every subagent used only its own tools
-PASS  the synthesis task carried the findings (3+ source URLs pasted in)
-PASS  every source in report.json exists in sources.json
-PASS  the report cites sources from 3+ sectors
-PASS  the report lists the film search failure as a gap
-
-Run B: the narrow plan from the exam question
-
-
-Coordinator turn 1: stop_reason=tool_use, 4 delegation(s)
-  -> search: 'Research topic: Impact of AI on creative industries. Your sector: AI in digital art creati' (2 tool calls)
-       search_web({"query": "generative AI digital art creation survey adoption"}) ok
-       search_web({"query": "AI digital art artists income lawsuits licensing"}) ok
-  -> search: 'Research topic: Impact of AI on creative industries. Your sector: AI in graphic design. Us' (2 tool calls)
-       search_web({"query": "AI in graphic design survey 2025"}) ok
-       search_web({"query": "generative AI freelance graphic designers demand pricing study"}) ok
-  -> search: 'Research topic: Impact of AI on creative industries. Your sector: AI in photography. Use w' (2 tool calls)
-       search_web({"query": "AI in photography industry survey photographers income demand"}) ok
-       search_web({"query": "AI photography authenticity disclosure contest rules news photography standards"}) ok
-  -> documents: 'Read the two internal PDFs named below and extract every finding relevant to the impact of' (2 tool calls)
        read_document({"name": "Halden-Rao-2026-Journal-of-Creative-Economies.pdf"}) ok
        read_document({"name": "BrightCanvas-Customer-Benchmark-2026.pdf"}) ok
   (4 subagent(s) in 8s)
 
 Coordinator turn 2: stop_reason=tool_use, 1 delegation(s)
-  -> synthesis: 'Write a final research report on: Impact of AI on creative industries. Use ONLY the findin' (0 tool calls)
-  (1 subagent(s) in 7s)
+  -> synthesis: 'Combine the following subagent findings on the research topic "Impact of AI on creative in' (0 tool calls)
+  (1 subagent(s) in 13s)
 
-Coordinator turn 3: stop_reason=end_turn, 0 delegation(s)
+Coordinator turn 3: stop_reason=tool_use, 1 delegation(s)
+  -> report: 'Write the final cited report on "Impact of AI on creative industries" using ONLY the synth' (0 tool calls)
+  (1 subagent(s) in 12s)
 
---- checks, run B ---
-PASS  the coverage check flags music, writing and film as never searched
+Coordinator turn 4: stop_reason=end_turn, 0 delegation(s)
 
-8/8 checks passed
+=== Report (report.md) ===
+# Impact of AI on Creative Industries: Sourced Findings and Gaps
+
+Sourced evidence is thin: four figures from two external polls, one peer-reviewed study, and one vendor benchmark. The figures measure different outcomes and populations, so they are not directly comparable. Photography has no sourced findings, and no copyright, licensing, or income evidence was found. The BrightCanvas figure comes from a vendor's self-selected sample, and page numbers are unverified.
+
+- **digital_art**: In a membership-based flash poll (survey, not peer-reviewed, self-selected sample, size and method not stated), 37% of member illustrators lost at least one commission to AI image tools in 2025. (https://example.org/illustrators-circle-flash-poll)
+- **graphic_design**: In a survey-type industry report (type unconfirmed, sample size and methodology not stated), 71% of graphic design studios use AI image generation for concept work. (https://example.org/design-studio-pulse-2026)
+- **cross_cutting**: In a peer-reviewed journal study (stratified random sample of 3,100 firms in 12 countries), 41% of creative small firms adopted generative AI in 2025, up from 23% in 2023. (Halden-Rao-2026-Journal-of-Creative-Economies.pdf, p.112)
+- **cross_cutting**: In a vendor benchmark (opt-in poll of 640 BrightCanvas customers, self-selected and not representative), 78% of creative studios use generative AI every week. (BrightCanvas-Customer-Benchmark-2026.pdf, p.3)
+
+## Gaps
+- [photography] No sourced findings; search returned only adjacent visual-arts results.
+- [all sectors] No copyright, licensing, lawsuit, or income evidence found.
+- [cross_cutting] BrightCanvas 78% is a vendor, self-selected opt-in sample of customers, not representative.
+- [cross_cutting] Page numbers (p.112, p.3) were reported by the tool and are unverified; PDF text was a single short paragraph.
+- [conflict] 41%, 78%, 71%, and 37% measure different outcomes and populations and should not be compared directly.
+- [digital_art, graphic_design] Sample sizes and methods are unverifiable for the illustrator poll and Design Studio Pulse; the 37% covers illustrators, not digital artists generally.
+- [graphic_design] No controlled productivity, freelance pricing, or skill-requirement evidence found.
+- [cross_cutting] Searches were limited and returned largely the same two off-sector results.
+
+Coverage: searched visual_arts; never searched: film, music, writing
+
+=== Coordinator ===
+The report is complete but thin: it rests on four figures from two external polls, one peer-reviewed study (Halden-Rao 2026), and one vendor benchmark (BrightCanvas 2026). Photography produced no sourced findings, and no copyright, licensing, or income evidence turned up, so those gaps remain open.
+
+# Step 7 · Scenario 2: the same topic, with the fix to rule 1
+$ uv run research.py "Impact of AI on creative industries"
+Coordinator rule 1: 1. Decompose the topic into the distinct sectors it spans before you split it. For creative industries, cover at
+   least music, writing, film and visual arts: one search subtask per sector. Breadth first: a narrow plan makes a narrow report.
+
+Coordinator turn 1: stop_reason=tool_use, 6 delegation(s)
+  -> search: 'Research topic: Impact of AI on creative industries. Your sector: MUSIC (recording, compos' (2 tool calls)
+       search_web({"query": "AI music industry report 2025 streaming royalties AI-generated tracks"}) ok
+       search_web({"query": "AI music lawsuits voice cloning copyright labels 2025"}) ok
+  -> search: 'Research topic: Impact of AI on creative industries. Your sector: WRITING (books and publi' (2 tool calls)
+       search_web({"query": "AI impact on writing publishing journalism translation survey 2025"}) ok
+       search_web({"query": "AI training data lawsuits authors publishers licensing deals 2025"}) ok
+  -> search: 'Research topic: Impact of AI on creative industries. Your sector: FILM AND TELEVISION (scr' (2 tool calls)
+       search_web({"query": "AI impact film and television industry 2025 WGA SAG-AFTRA"}) ERROR timeout
+       search_web({"query": "generative AI film production VFX dubbing localization survey 2025"}) ERROR timeout
+  -> search: 'Research topic: Impact of AI on creative industries. Your sector: VISUAL ARTS AND ILLUSTRA' (2 tool calls)
+       search_web({"query": "AI impact on visual artists illustration survey income 2025"}) ok
+       search_web({"query": "Andersen v. Stability AI Getty Images lawsuit update"}) ok
+  -> search: 'Research topic: Impact of AI on creative industries. Your sector: GAMES, ADVERTISING AND D' (2 tool calls)
+       search_web({"query": "generative AI video game development survey 2025"}) ok
+       search_web({"query": "generative AI advertising agency creative production jobs cost 2025"}) ok
+  -> documents: 'Research topic: Impact of AI on creative industries. Read both internal documents in full:' (2 tool calls)
+       read_document({"name": "Halden-Rao-2026-Journal-of-Creative-Economies.pdf"}) ok
+       read_document({"name": "BrightCanvas-Customer-Benchmark-2026.pdf"}) ok
+  (6 subagent(s) in 7s)
+
+Coordinator turn 2: stop_reason=tool_use, 1 delegation(s)
+  -> synthesis: 'Research topic: Impact of AI on creative industries. Combine the subagent findings below i' (0 tool calls)
+  (1 subagent(s) in 14s)
+
+Coordinator turn 3: stop_reason=tool_use, 1 delegation(s)
+  -> report: 'Write the final cited report on: Impact of AI on creative industries. Use the synthesis JS' (0 tool calls)
+  (1 subagent(s) in 13s)
+
+Coordinator turn 4: stop_reason=end_turn, 0 delegation(s)
+
+=== Report (report.md) ===
+# Impact of AI on Creative Industries: Evidence Synthesis
+
+Evidence on AI in creative industries is thin and mostly self-reported or vendor-sourced. Adoption is the best-documented theme, with figures from 37% to 78% across music, writing, film, visual arts and design, but these measure different things and populations and are not directly comparable. Measured economic harm, legal outcomes and film/TV labor evidence are not established by this research. Games, advertising and design returned no usable evidence.
+
+- **music**: In an unverified survey dated 2026-03-19 (publisher unnamed, method and sample size not stated), 62% of surveyed independent labels reported using generative AI tools in music production during 2025. (https://example.org/northbridge-label-survey-2026)
+- **music**: In a self-selected member poll dated 2025-09-02 (not representative of musicians generally), 48% of member musicians reported using AI tools for composition or mixing at least once a month. (https://example.org/session-players-guild-poll)
+- **writing**: In a self-reported income study dated 2026-01-14 (sample size not visible; AI attribution respondent-reported), median freelance copywriting income fell 11% year over year, and 6 in 10 respondents blamed AI drafting tools. (https://example.org/freelance-writers-collective-income)
+- **writing**: In a small-sample tracker dated 2026-04-02 (25 publishers, low for generalization), 19 of 25 surveyed book publishers require authors to disclose AI assistance. (https://example.org/lanternhouse-ai-policy-tracker)
+- **film/TV**: In a partial excerpt dated 2026-06-08 (publisher and methodology unverified), 44% of independent film productions reported using AI for visual-effects cleanup in 2025. (https://example.org/indie-screen-council-vfx)
+- **visual arts**: In an excerpt dated 2026-05-12 from a self-selected membership flash poll, 37% of member illustrators reported losing at least one commission to AI image tools in 2025; this measures reported losses, not adoption. (https://example.org/illustrators-circle-flash-poll)
+- **visual arts**: In a survey-based excerpt dated 2026-02-20 (sample unchecked), 71% of graphic design studios reported using AI image generation for concept work. (https://example.org/design-studio-pulse-2026)
+- **cross-sector**: In a peer-reviewed study dated 2026-03-15 (stratified random sample of 3,100 firms in 12 countries; extract states no limitations), generative AI adoption among creative small firms was 41% in 2025, up from 23% in 2023. (Halden-Rao-2026-Journal-of-Creative-Economies.pdf, p.112)
+- **cross-sector**: In a vendor benchmark dated 2026-06-01 by an AI image tool seller (opt-in poll of 640 of its own customers; vendor interest not disclosed), 78% of creative studios reported using generative AI every week. (BrightCanvas-Customer-Benchmark-2026.pdf, p.3)
+
+## Gaps
+- Games, advertising and design: both searches returned empty; no usable evidence exists in this research.
+- Legal and policy landscape: not established by this research (training-data lawsuits, licensing, legislation unresearched).
+- Film/TV labor (WGA/SAG-AFTRA terms, likeness rights, displacement): not established; searches timed out twice.
+- Music, writing, visual arts: royalties, lawsuits, displacement and income beyond small polls are largely unresearched; no measured economic impact at scale.
+- Conflict: 41% (any adoption, peer-reviewed, n=3,100) and 78% (weekly use, vendor opt-in, n=640) measure different things and populations; do not compare directly.
+- Conflict: 62% label production use vs 48% musician monthly composition/mixing, and 71% design concept work vs 78% weekly studio use, differ in unit, frequency, task and population.
+- Conflict: 37% illustrator commission losses measure reported losses, not adoption; the 11% income decline is self-reported and AI-attributed, with no link to measured earnings.
+- Sources: example.org URLs name no publisher; Halden-Rao title and authors are absent from the extract; PDF scope beyond adoption is unclear. Treat as unverified.
+
+Coverage: searched film, music, visual_arts, writing; never searched: none
+
+=== Coordinator ===
+Adoption of generative AI across creative industries is the best-documented finding, with figures ranging from 37% to 78% depending on sector and measure. Measured economic harm, legal outcomes, and film/TV labor effects remain largely unestablished, and games, advertising, and design returned no usable evidence.
+
+$ uv run test_research.py
+Scenario 1 · BEFORE the fix: the coordinator's first plan
+
+
+Coordinator turn 1: stop_reason=tool_use, 4 delegation(s)
+  -> search: 'Research subtask: AI in digital art creation, as part of the broader topic "Impact of AI o' (2 tool calls)
+       search_web({"query": "generative AI digital art creation artists survey adoption 2024 2025"}) ok
+       search_web({"query": "AI art copyright training data artists income market pricing report"}) ok
+  -> search: 'Research subtask: AI in graphic design, as part of the broader topic "Impact of AI on crea' (2 tool calls)
+       search_web({"query": "AI in graphic design survey adoption agencies in-house teams 2024 2025"}) ok
+       search_web({"query": "generative AI graphic designer jobs freelance demand report"}) ok
+  -> search: 'Research subtask: AI in photography, as part of the broader topic "Impact of AI on creativ' (2 tool calls)
+       search_web({"query": "AI in photography industry survey photographers income 2025"}) ok
+       search_web({"query": "AI generated images stock photography market authenticity disclosure"}) ok
+  -> documents: 'Read both internal PDFs in full: (1) Halden-Rao-2026-Journal-of-Creative-Economies.pdf and' (2 tool calls)
+       read_document({"name": "Halden-Rao-2026-Journal-of-Creative-Economies.pdf"}) ok
+       read_document({"name": "BrightCanvas-Customer-Benchmark-2026.pdf"}) ok
+  (4 subagent(s) in 10s)
+
+Coordinator turn 2: stop_reason=tool_use, 1 delegation(s)
+  -> synthesis: 'Combine the following subagent findings into one JSON object for a report on "Impact of AI' (0 tool calls)
+  (1 subagent(s) in 18s)
+
+Coordinator turn 3: stop_reason=tool_use, 1 delegation(s)
+  -> report: 'Write the final cited report on "Impact of AI on creative industries" using ONLY the synth' (0 tool calls)
+  (1 subagent(s) in 11s)
+
+Coordinator turn 4: stop_reason=end_turn, 0 delegation(s)
+
+--- checks, Scenario 1 (before the fix) ---
+PASS  every subagent completed: each returned its JSON and no tool call failed
+PASS  yet the coverage check flags music, writing and film as never searched
+
+Scenario 2 · AFTER the fix: rule 1 of the coordinator's system prompt covers every sector
+
+
+Coordinator turn 1: stop_reason=tool_use, 5 delegation(s)
+  -> search: 'Research topic: Impact of AI on creative industries. Your sector: MUSIC. Find current evid' (2 tool calls)
+       search_web({"query": "generative AI music industry survey musicians income 2025"}) ok
+       search_web({"query": "AI music streaming platforms copyright licensing deals voice cloning 2025"}) ok
+  -> search: 'Research topic: Impact of AI on creative industries. Your sector: WRITING (books, journali' (2 tool calls)
+       search_web({"query": "generative AI impact on writers authors journalists translators survey 2024 2025"}) ok
+       search_web({"query": "AI copyright lawsuit authors publishers training data"}) ok
+  -> search: 'Research topic: Impact of AI on creative industries. Your sector: FILM AND TELEVISION (inc' (2 tool calls)
+       search_web({"query": "generative AI film and television production VFX animation survey 2025"}) ERROR timeout
+       search_web({"query": "film television AI actor likeness union contract guild negotiations 2024 2025"}) ERROR timeout
+  -> search: 'Research topic: Impact of AI on creative industries. Your sector: VISUAL ARTS AND DESIGN (' (2 tool calls)
+       search_web({"query": "generative AI impact on visual artists illustrators designers income jobs survey 2024 2025"}) ok
+       search_web({"query": "AI image generators copyright lawsuit artists training data Getty Stability Midjourney"}) ok
+  -> documents: 'Research topic: Impact of AI on creative industries. Read the two internal PDFs named exac' (2 tool calls)
+       read_document({"name": "Halden-Rao-2026-Journal-of-Creative-Economies.pdf"}) ok
+       read_document({"name": "BrightCanvas-Customer-Benchmark-2026.pdf"}) ok
+  (5 subagent(s) in 7s)
+
+Coordinator turn 2: stop_reason=tool_use, 1 delegation(s)
+  -> synthesis: 'Research topic: Impact of AI on creative industries. Combine the findings below into one s' (0 tool calls)
+  (1 subagent(s) in 12s)
+
+Coordinator turn 3: stop_reason=tool_use, 1 delegation(s)
+  -> report: 'Write the final cited report on: Impact of AI on creative industries. Use ONLY the synthes' (0 tool calls)
+  (1 subagent(s) in 13s)
+
+Coordinator turn 4: stop_reason=end_turn, 0 delegation(s)
+
+--- checks, Scenario 2 (after the fix) ---
+PASS  a search ran for every sector: music, writing, film, visual arts
+PASS  two or more searches ran in parallel (same coordinator turn)
+PASS  every subagent used only its own tools
+PASS  the synthesis task carried the findings (3+ source URLs pasted in)
+PASS  the report task carried the synthesis (3+ source URLs pasted in)
+PASS  every source in report.json exists in sources.json
+PASS  the report cites sources from 3+ sectors
+PASS  the report lists the film search failure as a gap
+
+10/10 checks passed
