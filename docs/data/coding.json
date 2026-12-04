@@ -1,0 +1,149 @@
+[
+ {
+  "id": 31,
+  "slug": "lab-31-build-the-customer-resolution-agent",
+  "title": "Build the customer resolution agent",
+  "tasks": [
+   "1.1",
+   "2.1"
+  ],
+  "short": "Agent loop: one call to four tools",
+  "topic": 1,
+  "after": 1,
+  "folder": "orderly-agent",
+  "what": "One call, a chatbot, then the agentic loop and four tools: the agent refunds a $120 lamp on its own",
+  "minutes": 70,
+  "why": "Task 1.1 in your own code. The loop goes round while stop_reason is tool_use; you watch Claude pick each tool, then overreach on a $780 refund.",
+  "when": "after Task 1.1",
+  "prompts": "lab-31.html"
+ },
+ {
+  "id": 32,
+  "slug": "lab-32-build-a-multi-agent-research-team",
+  "title": "Build a multi-agent research team",
+  "tasks": [
+   "1.2",
+   "1.3",
+   "2.4",
+   "5.3"
+  ],
+  "short": "Multi-agent research team",
+  "topic": 1,
+  "after": 2,
+  "folder": "research-team",
+  "what": "A coordinator and four subagents research any topic; live web search through the Firecrawl MCP server",
+  "minutes": 45,
+  "why": "Task 1.2 in your own code. The coordinator's plan decides what gets researched: with the narrow plan every subagent succeeds and the report still misses three sectors.",
+  "when": "after Task 1.2",
+  "prompts": "lab-32.html"
+ },
+ {
+  "id": 33,
+  "slug": "lab-33-pretooluse-hook-blocks-the-780-refund",
+  "title": "A PreToolUse hook blocks the $780 refund",
+  "tasks": [
+   "1.5",
+   "1.4"
+  ],
+  "short": "PreToolUse hook blocks $780",
+  "topic": 1,
+  "after": 5,
+  "folder": "orderly-agent",
+  "what": "A PreToolUse hook blocks the $780 refund and makes Claude escalate",
+  "minutes": 30,
+  "why": "Task 1.5 in your own code. The prompt asks; the hook enforces. A PreToolUse hook blocks the $780 refund however the prompt is edited.",
+  "when": "after Task 1.5",
+  "prompts": "lab-33.html"
+ },
+ {
+  "id": 34,
+  "slug": "lab-34-posttooluse-hook-cleans-the-data",
+  "title": "A PostToolUse hook cleans the data",
+  "tasks": [
+   "1.5"
+  ],
+  "short": "PostToolUse hook + live tests",
+  "topic": 1,
+  "after": 5,
+  "folder": "orderly-agent",
+  "what": "A PostToolUse hook cleans raw data before Claude reads it; nine live checks",
+  "minutes": 30,
+  "why": "Task 1.5 again, from the other side. A PostToolUse hook rewrites every tool result before Claude reads it, and logs each decision.",
+  "when": "after Task 1.5",
+  "prompts": "lab-34.html"
+ },
+ {
+  "id": 35,
+  "slug": "lab-35-move-the-tools-to-an-mcp-server",
+  "title": "Move the tools to an MCP server",
+  "tasks": [
+   "2.4",
+   "2.2",
+   "2.3"
+  ],
+  "short": "Tools to an MCP server + tool_choice",
+  "topic": 2,
+  "after": 11,
+  "folder": "orderly-agent",
+  "what": "The four tools move to an MCP server, the hooks stay, 9/9 still passes; then tool_choice",
+  "minutes": 30,
+  "why": "Task 2.4, then Task 2.3. Your tools move behind an MCP server any client can call; then tool_choice shows what Claude invents when you take the decision away.",
+  "when": "after Task 2.4",
+  "prompts": "lab-35.html"
+ },
+ {
+  "id": 36,
+  "slug": "lab-36-claude-md-and-path-rules-for-unit-tests",
+  "title": "CLAUDE.md and path rules for unit tests",
+  "tasks": [
+   "3.1",
+   "3.3"
+  ],
+  "short": "CLAUDE.md + path rules for tests",
+  "topic": 3,
+  "after": 15,
+  "folder": "orderly-agent",
+  "what": "CLAUDE.md and a path-scoped rule shape the unit tests Claude Code writes",
+  "minutes": 30,
+  "why": "Task 3.3 in your own project. A .claude/rules/ file with a paths: glob loads only when Claude Code works on a matching file, and every test it writes follows it.",
+  "when": "after Task 3.3",
+  "prompts": "lab-36.html"
+ },
+ {
+  "id": 37,
+  "slug": "lab-37-extract-100-invoices-into-a-rag-store",
+  "title": "Turn 100 invoice PDFs into a store your agent can search",
+  "tasks": [
+   "4.3",
+   "4.4"
+  ],
+  "short": "Invoices into a RAG store",
+  "topic": 4,
+  "after": 24,
+  "folder": "orderly-agent",
+  "what": "Extract 100 invoices into a RAG store, then make it the order lookup",
+  "minutes": 40,
+  "why": "Tasks 4.3 and 4.4 on 100 invoice PDFs. The schema guarantees the shape, validation catches the format, and neither catches meaning.",
+  "when": "end of Topic 4",
+  "prompts": "lab-37.html"
+ },
+ {
+  "id": 38,
+  "slug": "lab-38-a-human-approves-the-big-refunds",
+  "title": "A human approves the big refunds",
+  "tasks": [
+   "5.2",
+   "1.4",
+   "5.5"
+  ],
+  "short": "Human review email for big refunds",
+  "topic": 5,
+  "after": 30,
+  "folder": "orderly-agent",
+  "what": "A human approves the big refunds: HTML review email",
+  "minutes": 40,
+  "why": "Tasks 5.2 and 1.4. Escalate on a policy gap, never on anger; only a human's recorded yes gets the big refund through.",
+  "when": "end of Topic 5",
+  "prompts": "lab-38.html"
+ }
+]

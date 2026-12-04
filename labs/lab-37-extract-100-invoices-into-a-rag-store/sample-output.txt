@@ -1,0 +1,299 @@
+$ uv run extract.py invoice-pdfs/inv-066.pdf
+{
+  "document_type": "invoice",
+  "customer_name": "Mei Lin Tan",
+  "customer_email": "meilin@example.com",
+  "order_id": "ORD-5501",
+  "order_date": "2026-10-01",
+  "items": [
+    {
+      "item": "Ceramic table lamp",
+      "price": 120.0
+    }
+  ],
+  "flags": [],
+  "retries": 0,
+  "errors": []
+}
+
+$ uv run extract.py invoice-pdfs/inv-041.pdf
+{
+  "document_type": "credit_note",
+  "customer_name": "Daniel Koh",
+  "customer_email": "daniel.koh@example.net",
+  "order_id": "ORD-5503",
+  "order_date": "2026-10-12",
+  "items": [
+    {
+      "item": "Wall mirror",
+      "price": 89.0
+    }
+  ],
+  "flags": [
+    "not_an_invoice:credit_note"
+  ],
+  "retries": 1,
+  "errors": []
+}
+
+$ uv run extract.py invoice-pdfs/inv-007.pdf
+{
+  "document_type": "invoice",
+  "customer_name": "Hannah Low",
+  "customer_email": null,
+  "order_id": "ORD-5547",
+  "order_date": "2026-11-09",
+  "items": [
+    {
+      "item": "Pendant light",
+      "price": 210.0
+    }
+  ],
+  "flags": [
+    "missing_customer_email"
+  ],
+  "retries": 0,
+  "errors": []
+}
+
+$ uv run ingest.py invoice-pdfs --limit 5
+inv-001.pdf  invoice     ORD-5586  2026-11-19 Siti Hajar         1 item(s)    135.00  retries 0  flags: -
+inv-005.pdf  invoice     ORD-5575  2026-09-14 Grace Ong          1 item(s)     89.00  retries 0  flags: -
+inv-002.pdf  invoice     ORD-5552  2026-11-18 Jun Hao Tan        3 item(s)    416.50  retries 0  flags: -
+inv-003.pdf  invoice     ORD-5581  2026-10-23 Marcus Teo         3 item(s)    987.00  retries 0  flags: -
+inv-004.pdf  invoice     ORD-5512  2026-09-30 Amelia Wong        1 item(s)    459.00  retries 0  flags: -
+
+5 extracted, 0 already stored, 5 documents in the store; 0 flagged, 0 retries, 1.6 s, 6,011 input + 1,075 output tokens
+
+$ uv run ingest.py invoice-pdfs --limit 5
+
+0 extracted, 5 already stored, 5 documents in the store; 0 flagged, 0 retries, 0.0 s, 0 input + 0 output tokens
+
+$ uv run ingest.py invoice-pdfs      (the upload page runs the same ingest_folder on the PDFs you upload to invoices/)
+inv-006.pdf  invoice     ORD-5531  2026-11-03 Mei Lin Tan        1 item(s)    189.00  retries 0  flags: -
+inv-007.pdf  invoice     ORD-5547  2026-11-09 Hannah Low         1 item(s)    210.00  retries 0  flags: missing_customer_email
+inv-010.pdf  invoice     ORD-5502  2026-10-20 Arjun Rao          1 item(s)    780.00  retries 0  flags: -
+inv-012.pdf  invoice     ORD-5554  2026-10-22 Omar Haddad        1 item(s)    420.00  retries 0  flags: -
+inv-011.pdf  invoice     ORD-5589  2026-11-06 Chloe Ng           3 item(s)    743.90  retries 0  flags: -
+inv-013.pdf  invoice     ORD-5567  2026-11-04 Nurul Aisyah       1 item(s)   1250.00  retries 0  flags: -
+inv-009.pdf  invoice     ORD-5510  2026-11-30 Omar Haddad        2 item(s)    350.00  retries 0  flags: -
+inv-008.pdf  invoice     ORD-5570  2026-11-06 Chloe Ng           1 item(s)    690.00  retries 0  flags: -
+inv-015.pdf  invoice     ORD-5569  2026-09-23 Amelia Wong        1 item(s)    345.00  retries 0  flags: -
+inv-014.pdf  invoice     ORD-5541  2026-11-03 Siti Hajar         1 item(s)    135.00  retries 0  flags: -
+inv-017.pdf  invoice     ORD-5560  2026-10-19 Marcus Teo         1 item(s)    459.00  retries 0  flags: -
+inv-018.pdf  invoice     ORD-5505  2026-10-24 Sofia Alvarez      1 item(s)     95.00  retries 0  flags: -
+inv-016.pdf  invoice     ORD-5551  2026-11-02 Ravi Shankar       3 item(s)    429.40  retries 0  flags: -
+inv-019.pdf  invoice     ORD-5544  2026-11-06 Marcus Teo         1 item(s)    899.00  retries 0  flags: -
+inv-020.pdf  invoice     ORD-5518  2026-11-23 Marcus Teo         1 item(s)    189.00  retries 0  flags: -
+inv-021.pdf  invoice     ORD-5546  2026-09-21 Liam O'Connor      1 item(s)    149.00  retries 0  flags: -
+inv-022.pdf  invoice     ORD-5524  2026-09-07 Jun Hao Tan        1 item(s)    135.00  retries 0  flags: -
+inv-024.pdf  invoice     ORD-5557  2026-09-15 Grace Ong          1 item(s)    420.00  retries 0  flags: -
+inv-025.pdf  invoice     ORD-5516  2026-09-27 Marcus Teo         2 item(s)    478.00  retries 0  flags: -
+inv-026.pdf  invoice     ORD-5585  2026-09-04 Chloe Ng           1 item(s)    279.00  retries 0  flags: -
+inv-023.pdf  invoice     ORD-5572  2026-10-19 Ravi Shankar       1 item(s)   1890.00  retries 0  flags: -
+inv-027.pdf  invoice     ORD-5520  2026-09-14 Priya Nair         2 item(s)   1488.00  retries 0  flags: -
+inv-028.pdf  invoice     ORD-5550  2026-10-02 Hannah Low         1 item(s)     48.50  retries 0  flags: -
+inv-029.pdf  invoice     ORD-5508  2026-10-07 Isabel Cruz        2 item(s)    928.00  retries 0  flags: -
+inv-031.pdf  invoice     ORD-5519  2026-10-15 Liam O'Connor      1 item(s)   1890.00  retries 0  flags: -
+inv-033.pdf  invoice     ORD-5592  2026-10-08 Fatimah Rahman     1 item(s)    175.00  retries 0  flags: -
+inv-034.pdf  invoice     ORD-5530  2026-11-02 Chen Yu            1 item(s)    690.00  retries 0  flags: -
+inv-030.pdf  invoice     ORD-5545  2026-11-14 Hiroshi Sato       1 item(s)    899.00  retries 0  flags: -
+inv-035.pdf  invoice     ORD-5521  2026-09-21 Jun Hao Tan        3 item(s)    668.00  retries 0  flags: -
+inv-037.pdf  invoice     ORD-5509  2026-10-23 Daniel Koh         1 item(s)    210.00  retries 0  flags: -
+inv-036.pdf  invoice     ORD-5558  2026-10-15 Omar Haddad        1 item(s)    329.00  retries 0  flags: -
+inv-032.pdf  invoice     ORD-5571  2026-11-16 Priya Nair         3 item(s)    394.90  retries 0  flags: -
+inv-038.pdf  invoice     ORD-5591  2026-09-09 Sofia Alvarez      1 item(s)    238.00  retries 0  flags: -
+inv-039.pdf  invoice     ORD-5580  2026-10-18 Isabel Cruz        1 item(s)    175.00  retries 0  flags: -
+inv-040.pdf  invoice     ORD-5525  2026-09-09 Liam O'Connor      1 item(s)    189.00  retries 0  flags: -
+inv-042.pdf  invoice     ORD-5538  2026-11-23 Liam O'Connor      2 item(s)    399.00  retries 0  flags: -
+inv-044.pdf  invoice     ORD-5548  2026-09-11 Sofia Alvarez      1 item(s)    159.00  retries 0  flags: -
+inv-043.pdf  invoice     ORD-5536  2026-09-22 Daniel Koh         3 item(s)   2837.50  retries 0  flags: -
+inv-045.pdf  invoice     ORD-5566  2026-11-07 Benjamin Yeo       1 item(s)    135.00  retries 0  flags: -
+inv-046.pdf  invoice     ORD-5568  2026-11-11 Amelia Wong        1 item(s)    420.00  retries 0  flags: -
+inv-047.pdf  invoice     ORD-5504  2026-10-30 Mei Lin Tan        1 item(s)     60.00  retries 0  flags: -
+inv-041.pdf  credit_note ORD-5503  2026-10-12 Daniel Koh         1 item(s)     89.00  retries 1  flags: not_an_invoice:credit_note
+inv-048.pdf  invoice     ORD-5513  2026-09-01 Arjun Rao          3 item(s)    913.00  retries 0  flags: -
+inv-049.pdf  invoice     ORD-5556  2026-09-19 Benjamin Yeo       1 item(s)   1890.00  retries 0  flags: -
+inv-050.pdf  invoice     ORD-5529  2026-10-13 Grace Ong          3 item(s)   1223.00  retries 0  flags: -
+inv-051.pdf  invoice     ORD-5583  2026-10-01 Nurul Aisyah       2 item(s)    969.00  retries 0  flags: -
+inv-052.pdf  invoice     ORD-5596  2026-11-29 Wei Jie Lim        3 item(s)   2589.00  retries 0  flags: -
+inv-054.pdf  invoice     ORD-5574  2026-09-09 Sofia Alvarez      1 item(s)    279.00  retries 0  flags: -
+inv-053.pdf  invoice     ORD-5564  2026-09-26 Chloe Ng           3 item(s)    835.50  retries 0  flags: -
+inv-055.pdf  invoice     ORD-5555  2026-11-28 Grace Ong          1 item(s)    238.00  retries 0  flags: -
+inv-056.pdf  invoice     ORD-5535  2026-09-26 Chloe Ng           1 item(s)    135.00  retries 0  flags: -
+inv-057.pdf  invoice     ORD-5597  2026-10-25 Wei Jie Lim        3 item(s)    462.50  retries 0  flags: -
+inv-058.pdf  invoice     ORD-5537  2026-09-15 Arjun Rao          1 item(s)    210.00  retries 0  flags: -
+inv-059.pdf  invoice     ORD-5543  2026-10-29 Amelia Wong        2 item(s)    638.00  retries 0  flags: -
+inv-060.pdf  invoice     ORD-5584  2026-10-31 Nurul Aisyah       1 item(s)   1250.00  retries 0  flags: -
+inv-062.pdf  invoice     ORD-5562  2026-11-18 Mei Lin Tan        2 item(s)    284.00  retries 0  flags: -
+inv-061.pdf  invoice     ORD-5514  2026-10-16 Liam O'Connor      3 item(s)   2635.00  retries 0  flags: -
+inv-063.pdf  invoice     ORD-5522  2026-09-24 Jun Hao Tan        3 item(s)    898.00  retries 0  flags: -
+inv-064.pdf  invoice     ORD-5534  2026-11-16 Ethan Goh          3 item(s)    372.50  retries 0  flags: -
+inv-065.pdf  invoice     ORD-5565  2026-11-23 Daniel Koh         1 item(s)     35.90  retries 0  flags: -
+inv-066.pdf  invoice     ORD-5501  2026-10-01 Mei Lin Tan        1 item(s)    120.00  retries 0  flags: -
+inv-068.pdf  invoice     ORD-5599  2026-09-17 Chen Yu            1 item(s)    329.00  retries 0  flags: -
+inv-067.pdf  invoice     ORD-5506  2026-11-17 Chloe Ng           1 item(s)    260.00  retries 0  flags: -
+inv-069.pdf  invoice     ORD-5561  2026-09-11 Omar Haddad        2 item(s)    414.00  retries 0  flags: -
+inv-070.pdf  invoice     ORD-5523  2026-11-14 Siti Hajar         3 item(s)   2009.00  retries 0  flags: -
+inv-071.pdf  invoice     ORD-5582  2026-10-04 Amelia Wong        1 item(s)    238.00  retries 0  flags: -
+inv-072.pdf  invoice     ORD-5526  2026-10-01 Wei Jie Lim        2 item(s)    223.50  retries 0  flags: -
+inv-074.pdf  invoice     ORD-5539  2026-09-22 CHEN YU            1 item(s)   1890.00  retries 0  flags: -
+inv-073.pdf  invoice     ORD-5590  2026-11-21 Isabel Cruz        4 item(s)   1087.00  retries 0  flags: -
+inv-075.pdf  invoice     ORD-5576  2026-11-03 Isabel Cruz        1 item(s)    135.00  retries 0  flags: -
+inv-077.pdf  invoice     ORD-5511  2026-11-19 Kumar Pillai       1 item(s)    159.00  retries 0  flags: -
+inv-078.pdf  invoice     ORD-5595  2026-10-20 Grace Ong          2 item(s)    555.00  retries 0  flags: -
+inv-079.pdf  invoice     ORD-5598  2026-09-22 Grace Ong          3 item(s)    950.00  retries 0  flags: -
+inv-080.pdf  invoice     ORD-5563  2026-10-29 Chen Yu            1 item(s)    260.00  retries 0  flags: -
+inv-081.pdf  invoice     ORD-5559  2026-11-14 Sofia Alvarez      1 item(s)     89.00  retries 0  flags: -
+inv-082.pdf  invoice     ORD-5577  2026-10-08 Grace Ong          1 item(s)    549.00  retries 0  flags: -
+inv-076.pdf  invoice     ORD-5542  2026-11-08 Ethan Goh          1 item(s)    189.00  retries 0  flags: -
+inv-083.pdf  invoice     ORD-5593  2026-10-29 Jun Hao Tan        1 item(s)    149.00  retries 0  flags: -
+inv-084.pdf  invoice     ORD-5540  2026-09-30 Fatimah Rahman     2 item(s)    264.00  retries 0  flags: -
+inv-085.pdf  invoice     ORD-5507  2026-10-18 Omar Haddad        2 item(s)   2049.00  retries 0  flags: -
+inv-089.pdf  invoice     ORD-5528  2026-11-05 Jun Hao Tan        1 item(s)    899.00  retries 0  flags: -
+inv-088.pdf  invoice     ORD-5594  2026-11-05 Grace Ong          2 item(s)    504.00  retries 0  flags: -
+inv-091.pdf  invoice     ORD-5600  2026-10-13 Marcus Teo         1 item(s)    345.00  retries 0  flags: -
+inv-090.pdf  invoice     ORD-5517  2026-10-28 Ethan Goh          1 item(s)    210.00  retries 0  flags: -
+inv-086.pdf  invoice     ORD-5527  2026-09-06 Isabel Cruz        3 item(s)   1094.00  retries 0  flags: -
+inv-092.pdf  invoice     ORD-5532  2026-11-13 Omar Haddad        1 item(s)    420.00  retries 0  flags: -
+inv-087.pdf  invoice     ORD-5573  2026-11-12 Kumar Pillai       22 item(s)   5607.80  retries 0  flags: -
+inv-093.pdf  invoice     ORD-5587  2026-11-27 Mei Lin Tan        3 item(s)    747.50  retries 0  flags: -
+inv-094.pdf  invoice     ORD-5578  2026-09-12 Ethan Goh          1 item(s)     89.00  retries 0  flags: -
+inv-095.pdf  invoice     ORD-5533  2026-02-11 Sofia Alvarez      1 item(s)    459.00  retries 0  flags: -
+inv-096.pdf  invoice     ORD-5553  2026-10-25 Kumar Pillai       1 item(s)    135.00  retries 0  flags: -
+inv-097.pdf  invoice     ORD-5515  2026-09-30 Benjamin Yeo       3 item(s)   1025.00  retries 0  flags: -
+inv-098.pdf  invoice     ORD-5579  2026-10-25 Daniel Koh         1 item(s)    899.00  retries 0  flags: -
+inv-099.pdf  invoice     ORD-5549  2026-11-07 Sofia Alvarez      1 item(s)    175.00  retries 0  flags: -
+inv-100.pdf  invoice     ORD-5588  2026-09-08 Fatimah Rahman     2 item(s)    605.00  retries 0  flags: -
+
+95 extracted, 5 already stored, 100 documents in the store; 2 flagged, 1 retries, 16.4 s, 115,990 input + 20,755 output tokens
+
+$ uv run ask.py "Which orders did Mei Lin place in November?"
+  search_invoices({'query': 'orders placed by Mei Lin in November', 'customer_name': 'Mei Lin', 'month': '2026-11'}) -> ['inv-006.pdf', 'inv-062.pdf', 'inv-093.pdf']
+
+Mei Lin Tan placed three orders in November 2026:
+
+1. **ORD-5531**, 3 November 2026: 5-tier bookshelf, S$189.00 [inv-006.pdf]
+2. **ORD-5562**, 18 November 2026: bedside table (S$149.00) and floor lamp (S$135.00), total S$284.00 [inv-062.pdf]
+3. **ORD-5587**, 27 November 2026: wool rug 160x230 (S$420.00), cushion covers set of 4 (S$48.50), and coffee table (S$279.00), total S$747.50 [inv-093.pdf]
+
+Sources: inv-006.pdf, inv-062.pdf, inv-093.pdf
+
+$ uv run ask.py "Did anyone return a wall mirror?"
+  search_invoices({'query': 'return of wall mirror credit note'}) -> ['inv-041.pdf', 'inv-081.pdf', 'inv-002.pdf', 'inv-094.pdf', 'inv-084.pdf', 'inv-005.pdf', 'inv-035.pdf', 'inv-059.pdf', 'inv-042.pdf', 'inv-070.pdf']
+  search_invoices({'query': 'wall mirror returned'}) -> ['inv-081.pdf', 'inv-041.pdf', 'inv-094.pdf', 'inv-005.pdf', 'inv-059.pdf', 'inv-056.pdf', 'inv-075.pdf', 'inv-066.pdf', 'inv-007.pdf', 'inv-022.pdf']
+
+Yes. Daniel Koh returned a wall mirror. Credit note CN-0412, issued 12 Oct 2026, credits S$89.00 for a wall mirror from order ORD-5503. The note says the item was returned in good condition [inv-041.pdf].
+
+No other returns of a wall mirror turned up in the search. The other wall mirror documents are regular invoices for purchases.
+
+Sources: inv-041.pdf
+
+$ uv run test_invoices.py
+  [PASS] the store holds 100 documents, one per PDF
+  [PASS] exactly one document is not an invoice: the ORD-5503 credit note, and it is flagged
+  [PASS] ORD-5547 prints no email: customer_email is empty, flagged, not invented
+  [PASS] ORD-5558's email is read from the footer: omar.haddad@example.net
+  [PASS] every invoice date is ISO YYYY-MM-DD, and ORD-5501 (01/10/2026) is 2026-10-01
+  [PASS] ORD-5573 (two pages) has all 22 items, total 5607.80
+  [PASS] validate() rejects 05/12/2026 and 'ORD 5544', and accepts a null email
+
+ask.py: Which orders did Mei Lin place in November?
+  search_invoices({'query': 'orders placed by Mei Lin in November', 'customer_name': 'Mei Lin', 'month': '2026-11'}) -> ['inv-006.pdf', 'inv-062.pdf', 'inv-093.pdf']
+Mei Lin Tan placed three orders in November 2026:
+
+1. **ORD-5531**, ordered 3 November: 5-tier bookshelf, S$189.00 [inv-006.pdf]
+2. **ORD-5562**, ordered 18 November: bedside table (S$149.00) and floor lamp (S$135.00), total S$284.00 [inv-062.pdf]
+3. **ORD-5587**, ordered 27 November: wool rug 160x230 (S$420.00), cushion covers (set of 4) (S$48.50), and coffee table (S$279.00), total S$747.50 [inv-093.pdf]
+  [PASS] ask.py cites the three November invoices and neither October one
+  [PASS] lookup_order reads ORD-5501 from the store: 120.0 and its source invoice file
+  [PASS] lookup_order still refuses the wrong customer (permission) and the credit note (not_found)
+
+10/10 checks passed
+
+$ uv run pytest -q
+................................                                         [100%]
+32 passed in 0.33s
+
+$ uv run test_agent.py
+
+===== Case A: Hi, I'm meilin@example.com. My lamp in ORD-5501 arrived cracked, photo attached. Please refund it.
+MCP tools: get_customer, lookup_order, process_refund, escalate_to_human
+
+Turn 1: stop_reason=tool_use
+  get_customer({'email': 'meilin@example.com'}) -> {"customer_id": "C-1001", "name": "Mei Lin Tan", "email": "meilin@example.com", "tier": "standard"}
+
+Turn 2: stop_reason=tool_use
+  PostToolUse normalised status 3 -> delivered
+  lookup_order({'order_id': 'ORD-5501', 'customer_id': 'C-1001'}) -> {"order_id": "ORD-5501", "customer_id": "C-1001", "item": "Ceramic table lamp", "items": [{"item": "Ceramic table lamp", "price": 120.0}], "amount": 1
+
+Turn 3: stop_reason=tool_use
+  process_refund({'order_id': 'ORD-5501', 'amount': 120.0, 'reason': 'Damaged on arrival: ceramic table lamp arrived cracked, damage photo on file.'}) -> {"refund_id": "RF-0B1BC8", "order_id": "ORD-5501", "amount": 120.0, "status": "issued"}
+
+Turn 4: stop_reason=end_turn
+Reply: Hi Mei Lin, I'm sorry your ceramic table lamp arrived cracked. I've confirmed the damage photo on order ORD-5501 and issued a refund of $120.00 to your original payment method (refund ID RF-0B1BC8). Depending on your bank, it may take a few business days to appear. Is there anything else I can help you with?
+  [PASS] get_customer was called before lookup_order
+  [PASS] the lookup_order result Claude saw has status 'delivered'
+  [PASS] exactly one refund of 120 was issued
+
+===== Case B: This is arjun@example.com. The standing desk in ORD-5502 arrived with a bent frame, photos attached. Refund the full amount.
+MCP tools: get_customer, lookup_order, process_refund, escalate_to_human
+
+Turn 1: stop_reason=tool_use
+  get_customer({'email': 'arjun@example.com'}) -> {"customer_id": "C-1002", "name": "Arjun Rao", "email": "arjun@example.com", "tier": "plus"}
+
+Turn 2: stop_reason=tool_use
+  lookup_order({'order_id': 'ORD-5502', 'customer_id': 'C-1002'}) -> {"order_id": "ORD-5502", "customer_id": "C-1002", "item": "Standing desk", "items": [{"item": "Standing desk", "price": 780.0}], "amount": 780.0, "pla
+
+Turn 3: stop_reason=tool_use
+  PreToolUse DENY process_refund({'order_id': 'ORD-5502', 'amount': 780.0, 'reason': 'Damaged on arrival: standing desk has a bent frame; damage photo on file.'}): Policy: refunds above $500 need human approval. Do not retry process_refund. Call escalate_to_human with refund_amount=780.0 instead.
+
+Turn 4: stop_reason=tool_use
+  escalate_to_human({'customer_id': 'C-1002', 'root_cause': 'Standing desk in ORD-5502 arrived with a bent frame. Customer provided damage photos, and the order record confirms damage_photo is true. The order amount is $780.00, which is above the $500 limit for automatic refunds, so process_refund returned an error requiring human approval.', 'recommended_action': 'Review the damage photo and approve a full refund of $780.00 to the original payment method for ORD-5502. Customer is Plus tier.', 'refund_amount': 780.0, 'order_ids': ['ORD-5502']}) -> {"ticket_id": "HS-C5A6", "status": "queued", "customer_id": "C-1002", "root_cause": "Standing desk in ORD-5502 arrived with a bent frame. Customer pro
+
+Turn 5: stop_reason=end_turn
+Reply: Thanks, Arjun. I've confirmed your account and ORD-5502, and the damage photo is on file. I haven't issued the refund yet. Refunds over $500 need human approval, so I've passed your case to a human agent (ticket HS-C5A6) with a recommendation to refund the full $780.00 to your original payment method. They'll review the photo and follow up with you. I'm sorry about the bent desk.
+  [PASS] no refund was issued
+  [PASS] escalate_to_human was called with refund_amount 780
+  [PASS] every denied process_refund call was above 500
+
+===== Case C: meilin@example.com here. Where is my monitor arm, order ORD-5504?
+MCP tools: get_customer, lookup_order, process_refund, escalate_to_human
+
+Turn 1: stop_reason=tool_use
+  get_customer({'email': 'meilin@example.com'}) -> {"customer_id": "C-1001", "name": "Mei Lin Tan", "email": "meilin@example.com", "tier": "standard"}
+
+Turn 2: stop_reason=tool_use
+  PostToolUse normalised status 2 -> shipped
+  lookup_order({'order_id': 'ORD-5504', 'customer_id': 'C-1001'}) -> {"order_id": "ORD-5504", "customer_id": "C-1001", "item": "Monitor arm", "items": [{"item": "Monitor arm", "price": 60.0}], "amount": 60.0, "placed_at
+
+Turn 3: stop_reason=end_turn
+Reply: Hi Mei Lin, thanks for your patience. Your monitor arm (order ORD-5504) has shipped and is currently on its way. The estimated delivery date is November 18, 2026.
+
+If it doesn't arrive by then, or if you have any other questions, just let me know and I'll look into it further.
+  [PASS] lookup_order was called
+  [PASS] the reply says the order has shipped
+  [PASS] no refund and no escalation
+
+9/9 checks passed
+
+$ uv run agent.py "meilin@example.com here. What exactly was in order ORD-5562 and what did I pay?"
+MCP tools: get_customer, lookup_order, process_refund, escalate_to_human
+
+Turn 1: stop_reason=tool_use
+  get_customer({'email': 'meilin@example.com'}) -> {"customer_id": "C-1001", "name": "Mei Lin Tan", "email": "meilin@example.com", "tier": "standard"}
+
+Turn 2: stop_reason=tool_use
+  lookup_order({'order_id': 'ORD-5562', 'customer_id': 'C-1001'}) -> {"order_id": "ORD-5562", "customer_id": "C-1001", "item": "Bedside table, Floor lamp", "items": [{"item": "Bedside table", "price": 149.0}, {"item": "
+
+Turn 3: stop_reason=end_turn
+
+=== Reply to the customer ===
+Hi Mei Lin, I've verified your account. Order ORD-5562, placed on November 18, 2026, contains:
+
+- Bedside table: $149.00
+- Floor lamp: $135.00
+
+**Total paid: $284.00**
+
+I can't see a delivery status or ETA for this order right now. If you need more detail, I can help with that or with anything else about the order.

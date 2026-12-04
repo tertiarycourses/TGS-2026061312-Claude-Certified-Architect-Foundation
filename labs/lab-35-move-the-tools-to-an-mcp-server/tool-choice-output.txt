@@ -1,0 +1,47 @@
+$ uv run tool_choice_demo.py "What are your opening hours?"
+Message: 'What are your opening hours?'
+
+tool_choice={'type': 'auto'}
+  stop_reason=end_turn
+  tool calls: none
+  text: I don't have access to our opening hours, so I can't confirm them. I can help with your orders, though. If you
+
+tool_choice={'type': 'any'}
+  stop_reason=tool_use
+  tool calls: get_customer({'email': 'UNKNOWN'})
+  text: (none)
+
+tool_choice={'type': 'tool', 'name': 'lookup_order'}
+  stop_reason=tool_use
+  tool calls: lookup_order({'order_id': 'N/A', 'customer_id': 'N/A'})
+  text: (none)
+
+tool_choice={'type': 'none'}
+  stop_reason=end_turn
+  tool calls: none
+  text: I don't have access to opening hours or business schedule information. I can help with order questions, such a
+
+
+$ uv run tool_choice_demo.py "meilin@example.com here. Where is my monitor arm, order ORD-5504?"
+Message: 'meilin@example.com here. Where is my monitor arm, order ORD-5504?'
+
+tool_choice={'type': 'auto'}
+  stop_reason=tool_use
+  tool calls: get_customer({'email': 'meilin@example.com'})
+  text: (none)
+
+tool_choice={'type': 'any'}
+  stop_reason=tool_use
+  tool calls: get_customer({'email': 'meilin@example.com'})
+  text: (none)
+
+tool_choice={'type': 'tool', 'name': 'lookup_order'}
+  stop_reason=tool_use
+  tool calls: lookup_order({'order_id': 'ORD-5504', 'customer_id': '<UNKNOWN>'}), get_customer({'email': 'meilin@example.com'})
+  text: (none)
+
+tool_choice={'type': 'none'}
+  stop_reason=end_turn
+  tool calls: none
+  text: (none)
+

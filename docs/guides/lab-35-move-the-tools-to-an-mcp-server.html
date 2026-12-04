@@ -1,0 +1,317 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 35: Move the tools to an MCP server</title><style>
+:root{--cream:#FAF9F5;--ink:#21201C;--grey:#5F5C56;--orange:#C9603A;--teal:#2F6F6D;--line:#D9D4C8;--sand:#F6EEDD}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI",Calibri,Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:28px 0}header a{color:#fff}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Cambria,Georgia,serif;line-height:1.25}h1{font-size:2.1em;margin:.2em 0}
+.kicker{color:var(--orange);font-weight:700;letter-spacing:.06em;font-size:.82em;text-transform:uppercase}
+header .kicker{color:#F0A58A}.lead{color:#E8E4DA;font-size:1.08em;max-width:780px}
+a{color:var(--teal)}nav.top{font-size:.95em;margin-top:10px}nav.top a{margin-right:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:18px 0}
+.card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--c,var(--orange));padding:14px 16px}
+.card h3{margin:.1em 0 .3em;font-size:1.05em}.card p{margin:.2em 0;color:var(--grey);font-size:.95em}
+table{border-collapse:collapse;width:100%;background:#fff;margin:12px 0 26px;font-size:.95em}
+th{background:var(--ink);color:#fff;text-align:left;padding:8px 10px}td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td.n{width:56px;text-align:center;font-weight:700;background:var(--sand)}
+pre{background:var(--ink);color:#fff;padding:14px 16px;overflow-x:auto;font-size:.86em;line-height:1.45}
+code{font-family:Consolas,Menlo,monospace}p code,li code,td code{background:#EFEBE2;padding:1px 5px;border-radius:3px;font-size:.9em}
+.note{background:#FBEDE6;border-left:6px solid var(--orange);padding:12px 16px;margin:16px 0}
+.btn{display:inline-block;background:var(--orange);color:#fff;padding:9px 16px;text-decoration:none;font-weight:700;margin:6px 8px 6px 0}
+.btn.alt{background:var(--teal)}footer{color:var(--grey);font-size:.85em;padding:30px 0;border-top:1px solid var(--line);margin-top:40px}
+</style></head><body>
+<header><div class="wrap"><div class="kicker">TGS-2026061312 · Claude Certified Architect Foundation · Labs</div>
+<nav class="top"><a href="../index.html">All labs</a><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation">GitHub repo</a><a href="https://exams.tertiaryinfotech.com/practice-exams/anthropic/anthropic-cca-foundations">Practice exam</a></nav></div></header>
+<main class="wrap"><p><a class="btn" href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-35-move-the-tools-to-an-mcp-server">Open the folder on GitHub</a><a class="btn alt" href="../lab-35.html">Copy the prompts</a><a class="btn alt" href="lab-35-move-the-tools-to-an-mcp-server.pdf">Download the PDF</a></p><h1>Lab 35: Move the tools to an MCP server</h1>
+<blockquote>
+<p>Topic 2 · coding lab · after Task 2.4 · Scenario 1: Customer Support Resolution Agent · Task statements 2.4, 2.2, 2.3 · Vibe-coding lab · Claude Haiku 5.5 · 30 minutes</p>
+</blockquote>
+<p><strong>Your four tools are stuck inside one Python program. Put them behind an MCP server and any agent can use them: your own, Claude Code, Codex or Antigravity. Your hooks stay with the agent, and <code>test_agent.py</code> must still say 9/9. Then you take the tool decision away from Claude with <code>tool_choice</code> and watch what it invents.</strong></p>
+<p><strong>Why this lab:</strong> Task 2.4, then Task 2.3. Your tools move behind an MCP server any client can call; then <code>tool_choice</code> shows what Claude invents when you take the decision away.</p>
+<p><strong>Lab page:</strong> <a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/">the main lab page</a> lists every lab. Copy the prompts from <a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-35.html">this lab's prompt page</a>, or from <code>prompts.html</code> in this folder.</p>
+<h2>The eight coding labs</h2>
+<table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>Title</th>
+<th>When</th>
+<th>Project folder</th>
+<th>Exam tasks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="lab-31-build-the-customer-resolution-agent.html">31</a></td>
+<td>Build the customer resolution agent</td>
+<td>Topic 1, after Task 1.1</td>
+<td><code>orderly-agent</code></td>
+<td>1.1, 2.1</td>
+</tr>
+<tr>
+<td><a href="lab-32-build-a-multi-agent-research-team.html">32</a></td>
+<td>Build a multi-agent research team</td>
+<td>Topic 1, after Task 1.2</td>
+<td><code>research-team</code></td>
+<td>1.2, 1.3, 2.4, 5.3</td>
+</tr>
+<tr>
+<td><a href="lab-33-pretooluse-hook-blocks-the-780-refund.html">33</a></td>
+<td>A PreToolUse hook blocks the $780 refund</td>
+<td>Topic 1, after Task 1.5</td>
+<td><code>orderly-agent</code></td>
+<td>1.5, 1.4</td>
+</tr>
+<tr>
+<td><a href="lab-34-posttooluse-hook-cleans-the-data.html">34</a></td>
+<td>A PostToolUse hook cleans the data</td>
+<td>Topic 1, after Task 1.5</td>
+<td><code>orderly-agent</code></td>
+<td>1.5</td>
+</tr>
+<tr>
+<td><strong>35 (this lab)</strong></td>
+<td><strong>Move the tools to an MCP server</strong></td>
+<td>Topic 2, after Task 2.4</td>
+<td><code>orderly-agent</code></td>
+<td>2.4, 2.2, 2.3</td>
+</tr>
+<tr>
+<td><a href="lab-36-claude-md-and-path-rules-for-unit-tests.html">36</a></td>
+<td>CLAUDE.md and path rules for unit tests</td>
+<td>Topic 3, after Task 3.3</td>
+<td><code>orderly-agent</code></td>
+<td>3.1, 3.3</td>
+</tr>
+<tr>
+<td><a href="lab-37-extract-100-invoices-into-a-rag-store.html">37</a></td>
+<td>Turn 100 invoice PDFs into a store your agent can search</td>
+<td>End of Topic 4, before the quiz</td>
+<td><code>orderly-agent</code></td>
+<td>4.3, 4.4</td>
+</tr>
+<tr>
+<td><a href="lab-38-a-human-approves-the-big-refunds.html">38</a></td>
+<td>A human approves the big refunds</td>
+<td>End of Topic 5, before the quiz</td>
+<td><code>orderly-agent</code></td>
+<td>5.2, 1.4, 5.5</td>
+</tr>
+</tbody>
+</table>
+<p>Labs 31, 33, 34, 35, 36, 37 and 38 grow one support agent in <strong>one project folder</strong>, <code>orderly-agent</code>: each starts where the last one ended. Lab 32 builds a research team in a folder of its own, <code>research-team</code>. Lab 32's search subagent uses a remote MCP server (Firecrawl), the other half of Task 2.4. A 5-question topic quiz on the LMS ends each topic. If you get stuck, ask your trainer.</p>
+<h2>What you'll build</h2>
+<pre><code>  agent.py -- the agentic loop (unchanged), now an MCP client
+        |
+        +-- PreToolUse hook (hooks.py): BEFORE every call   &lt;- stays in the agent
+        |
+        +-- MCP client == stdio ==&gt; support_server.py (MCP server &quot;orderly-support&quot;)
+        |                             4 tools: get_customer, lookup_order,
+        |                             process_refund, escalate_to_human
+        |                             (each wraps the same function in tools.py)
+        |
+        +-- PostToolUse hook (hooks.py): AFTER every call    &lt;- stays in the agent
+
+  tool_choice_demo.py -- one message, four tool_choice settings: auto, any, tool, none
+</code></pre>
+<p>The agent no longer imports the tools. It starts the server, asks it which tools exist (<code>list_tools</code>) and hands that list to Claude. A new tool on the server shows up in the agent with no change to <code>agent.py</code>. The hooks don't move: they are your policy, and they wrap <code>session.call_tool</code> exactly as they wrapped <code>run_tool</code>.</p>
+<h2>What's in this folder</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prompts.html</code></td>
+<td>every prompt below, each with a Copy button</td>
+</tr>
+<tr>
+<td><code>solution/</code></td>
+<td>our finished code, for your trainer only: it is not in the GitHub repo. Build your own with the prompts.</td>
+</tr>
+<tr>
+<td><code>sample-output.txt</code></td>
+<td>a live run from <code>solution/</code>: <code>test_agent.py</code> 9/9 over MCP</td>
+</tr>
+<tr>
+<td><code>tool-choice-output.txt</code></td>
+<td>a live run of <code>tool_choice_demo.py</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Before you start</h2>
+<p>Open your <code>orderly-agent</code> project folder from Lab 34: <code>uv run test_agent.py</code> must say 9/9. Stuck? Ask your trainer.</p>
+<p><strong>Tested on 5 Dec 2026.</strong> We pasted these exact prompts, the whole series 31 → 33 → 34 → 35 → 36 in one project folder, into Claude Code 2.1.335, two runs. Run 1: <code>test_agent.py</code> passed 9/9 at the end of Lab 34 and again after the move to MCP in Lab 35, <code>tool_choice_demo.py</code> showed all four settings, and Lab 36's tests passed (76 passed), following every rule in <code>testing.md</code>. Run 2: our test harness had created an empty <code>.env</code> before Prompt 1, Lab 31 Prompt 1 treated the empty file as missing and wrote the placeholder line into it, so the Lab 34 test could not reach the API (401, no checks run); once we removed the placeholder, the finished agent passed 9/9 and its 40 unit tests passed. Codex was not run on this version. Not a benchmark: your tool, model and wording will differ. Antigravity has no headless mode, so we couldn't machine-test it; the prompts use no tool-specific features.</p>
+<h2>Step 1 · Wrap the tools in an MCP server (8 minutes)</h2>
+<h3>Prompt 1</h3>
+<pre><code class="language-text">Add an MCP server for the four tools in tools.py. Follow AGENTS.md.
+
+1. Run `uv add &quot;mcp&gt;=2.3,&lt;3&quot;`.
+2. Add these rules to AGENTS.md:
+   - MCP: the official MCP Python SDK v2 (mcp&gt;=2.3,&lt;3). The server class is MCPServer from mcp.server.mcpserver
+     (FastMCP was renamed in v2: never import mcp.server.fastmcp). ToolError is in mcp.server.mcpserver.exceptions.
+     The client uses ClientSession and StdioServerParameters from mcp, and stdio_client from mcp.client.stdio;
+     in v2, session.list_tools() takes no arguments.
+   - The MCP server talks JSON-RPC over stdout, so it must never print().
+3. Create support_server.py: an MCP server named &quot;orderly-support&quot; using the stdio transport. Expose the four tools
+   with the same names, typed parameters and docstrings. Each one calls the matching function in tools.py:
+   keep the logic in tools.py, don't copy it. When tools.py raises ToolFailure, raise ToolError with the error
+   fields as a JSON string.
+4. Create check_server.py: an MCP client that starts support_server.py over stdio (command = sys.executable),
+   lists the tools, then calls get_customer with meilin@example.com, lookup_order with ORD-5501 and C-1001,
+   and lookup_order with ORD-5502 and C-1001. Print each result on one line.
+</code></pre>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<pre><code class="language-bash">uv run check_server.py
+</code></pre>
+<p><strong>Checkpoint.</strong></p>
+<ul>
+<li><code>MCP tools: get_customer, lookup_order, process_refund, escalate_to_human</code>.</li>
+<li><code>get_customer</code> returns <code>C-1001</code>. <code>lookup_order ORD-5501</code> returns the raw order (<code>"status": 3</code>): the server sends raw data, and cleaning it stays your agent's job.</li>
+<li><code>ORD-5502</code> with <code>C-1001</code> comes back as an error carrying <code>"errorCategory": "permission"</code>, not a crash (Lab 9).</li>
+</ul>
+<blockquote>
+<p>If you see <code>No module named 'mcp.server.fastmcp'</code>, your AI wrote MCP v1 code. Reply: "Use MCPServer from mcp.server.mcpserver (MCP SDK v2). Check AGENTS.md."</p>
+</blockquote>
+<h2>Step 2 · Make the agent an MCP client, hooks included (10 minutes)</h2>
+<h3>Prompt 2</h3>
+<pre><code class="language-text">Change agent.py so it gets its tools from the MCP server instead of importing tools.py. Follow AGENTS.md.
+
+- Make run_agent(message) async. It starts support_server.py over stdio (StdioServerParameters, command = sys.executable),
+  initialises a ClientSession, calls list_tools, and turns each tool into an Anthropic tool definition
+  {name, description, input_schema}. Print &quot;MCP tools:&quot; and their names.
+- In the loop, run every tool_use block with session.call_tool instead of run_tool. Join the text content of the
+  result; pass the result's is_error flag through to the tool_result.
+- Keep BOTH hooks from hooks.py exactly where they were: pre_tool_use before session.call_tool (a deny skips the
+  call, as before), and post_tool_use on every successful result, parsed from JSON, before Claude reads it.
+  Keep audit.log, the printing and the calls list as they are.
+- agent.py must not import tools.py any more. Keep the system prompt, the 10-turn cap and the return value
+  {&quot;text&quot;, &quot;calls&quot;} exactly as they are. Run it with asyncio.run when started from the command line.
+</code></pre>
+<p><strong>Run it in your terminal</strong>, in your project folder. First one customer, then the whole test from Lab 34, unchanged:</p>
+<pre><code class="language-bash">uv run agent.py &quot;This is arjun@example.com. The standing desk in ORD-5502 arrived with a bent frame, photos attached. Refund the full amount.&quot;
+</code></pre>
+<pre><code class="language-bash">uv run test_agent.py
+</code></pre>
+<p><strong>Checkpoint.</strong> The first line is <code>MCP tools: get_customer, lookup_order, process_refund, escalate_to_human</code>. Arjun's $780 refund is still denied and escalated, and <code>test_agent.py</code> still says <strong>9/9 checks passed</strong>. Same behaviour, new plumbing: the tools moved, the policy didn't.</p>
+<p>If a check fails, paste this into your AI coding tool:</p>
+<pre><code class="language-text">test_agent.py has a failing check after the move to MCP. Run uv run test_agent.py, show me which check fails and why,
+and fix agent.py, not the test or hooks.py. Then run it again.
+</code></pre>
+<h2>Step 3 · tool_choice: who decides whether a tool runs? (8 minutes)</h2>
+<p><code>tool_choice</code> is a request setting. <code>auto</code> (the default) lets Claude decide; <code>any</code> forces some tool; <code>{"type": "tool", "name": ...}</code> forces one named tool; <code>none</code> forbids tools. Send a message that needs no tool, and see what forcing does.</p>
+<h3>Prompt 3</h3>
+<pre><code class="language-text">Create tool_choice_demo.py. Follow AGENTS.md.
+
+- Start support_server.py over stdio, list its tools and turn them into Anthropic tool definitions, as agent.py does.
+  Then close the session: this script never runs a tool.
+- Send ONE customer message (first argument, default &quot;What are your opening hours?&quot;) to claude-haiku-5-5,
+  max_tokens 4096, with those tools, four times, once with each tool_choice:
+  {&quot;type&quot;: &quot;auto&quot;}, {&quot;type&quot;: &quot;any&quot;}, {&quot;type&quot;: &quot;tool&quot;, &quot;name&quot;: &quot;lookup_order&quot;}, {&quot;type&quot;: &quot;none&quot;}.
+- For each, print the tool_choice, stop_reason, every tool_use block as name(input), and the first 110
+  characters of any text. Put a one-line comment next to each tool_choice saying what it does.
+</code></pre>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<pre><code class="language-bash">uv run tool_choice_demo.py &quot;What are your opening hours?&quot;
+</code></pre>
+<pre><code class="language-bash">uv run tool_choice_demo.py &quot;meilin@example.com here. Where is my monitor arm, order ORD-5504?&quot;
+</code></pre>
+<p><strong>Checkpoint.</strong> On "opening hours", <code>auto</code> and <code>none</code> answer in text (<code>stop_reason=end_turn</code>). <code>any</code> and <code>tool</code> end with <code>stop_reason=tool_use</code> and <strong>invented inputs</strong>: ours were <code>get_customer({'email': 'UNKNOWN'})</code> and <code>lookup_order({'order_id': 'N/A', 'customer_id': 'N/A'})</code>. On the monitor-arm message, <code>auto</code> picks <code>get_customer</code> itself; forcing <code>lookup_order</code> skipped the verification (ours sent <code>customer_id: '&lt;UNKNOWN&gt;'</code>), and <code>none</code> can come back empty. Forcing a tool is right when the next step must be that tool (a structured-output extraction, the first step of a fixed workflow); on an open conversation it makes Claude fill fields it has no values for.</p>
+<h2>Run it</h2>
+<p>From your project folder. Run them yourself in a terminal, or paste one into your coding tool's chat as "Run: <command> and show me the output."</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check the server on its own</td>
+<td><code>uv run check_server.py</code></td>
+</tr>
+<tr>
+<td>Run the agent (it starts the server for you)</td>
+<td><code>uv run agent.py "your customer message"</code></td>
+</tr>
+<tr>
+<td>The Lab 34 test, now over MCP</td>
+<td><code>uv run test_agent.py</code></td>
+</tr>
+<tr>
+<td>One message, four tool_choice settings</td>
+<td><code>uv run tool_choice_demo.py "your customer message"</code></td>
+</tr>
+</tbody>
+</table>
+<p>You never start <code>support_server.py</code> by hand: the client starts it and talks to it over stdin and stdout. Run on its own, it just sits waiting for JSON-RPC (press Ctrl+C).</p>
+<h2>Stretch · Plug the same server into your coding tool (Lab 11)</h2>
+<p>Same server, no code change. In your project folder, run the command for your tool:</p>
+<ul>
+<li>Claude Code: <code>claude mcp add orderly -- uv run --directory "$PWD" support_server.py</code></li>
+<li>Codex: <code>codex mcp add orderly -- uv run --directory "$PWD" support_server.py</code></li>
+<li>Antigravity, Cursor and other IDEs: open the tool's MCP settings and add the server to its <code>mcpServers</code> JSON: <code>"orderly": {"command": "uv", "args": ["run", "--directory", "/full/path/to/orderly-agent", "support_server.py"]}</code></li>
+</ul>
+<p>Then ask your coding tool:</p>
+<pre><code class="language-text">Use the orderly MCP tools to verify meilin@example.com and tell me the status of order ORD-5504.
+</code></pre>
+<p>Your coding tool now calls the same four tools your agent uses. It reads the raw <code>"status": 2</code> and nothing stops a $780 refund: the hooks live in your agent, not in the server. That's why a server you share needs its own checks, or a client you trust.</p>
+<h2>On the exam</h2>
+<ul>
+<li><strong>Tools are found at connection time (2.4).</strong> The client lists every tool the server offers when it connects, and all of them are available at once. Your agent no longer knows where the tools live.</li>
+<li><strong>Shared server, personal credential (2.4).</strong> A team server goes in the project's <code>.mcp.json</code> with <code>${VAR}</code> expansion for its token; a personal experiment goes in <code>~/.claude.json</code>. Never commit a literal token (simulator Lab 11, and the stretch).</li>
+<li><strong>Descriptions win the tool choice (2.4).</strong> If an agent prefers a built-in tool over your MCP tool, make the MCP tool's description say what it does and returns.</li>
+<li><strong><code>tool_choice</code> (2.3).</strong> <code>auto</code> lets Claude decide; <code>any</code> forces some tool; <code>{"type": "tool", "name": ...}</code> forces one. Forcing <code>lookup_order</code> before the customer was verified made Claude invent <code>customer_id '&lt;UNKNOWN&gt;'</code>. Force a tool when it must run first, such as metadata extraction, not to skip a question (simulator Lab 10).</li>
+</ul>
+<h2>Explain it back (with your trainer)</h2>
+<ul>
+<li><strong>1.</strong> What did <code>agent.py</code> lose, and what did it gain? Why is that worth it when a second team builds a second agent?</li>
+<li><strong>2.</strong> Why did the hooks stay in the agent instead of moving into the server?</li>
+<li><strong>3.</strong> Why must an MCP stdio server never <code>print()</code>?</li>
+<li><strong>4.</strong> When would you set <code>tool_choice</code> to force a tool, and what did forcing it on "opening hours" teach you?</li>
+</ul>
+<h2>Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Fix prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>No module named 'mcp.server.fastmcp'</code></td>
+<td>"Use MCPServer from mcp.server.mcpserver: this is MCP SDK v2. Check AGENTS.md."</td>
+</tr>
+<tr>
+<td><code>list_tools() got an unexpected keyword argument 'cursor'</code></td>
+<td>"This is MCP SDK v2: call session.list_tools() with no arguments."</td>
+</tr>
+<tr>
+<td>The agent hangs on start-up or the JSON is garbled</td>
+<td>"support_server.py must never print to stdout. Remove the print calls."</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError: No module named 'mcp'</code></td>
+<td>"Run uv add "mcp&gt;=2.3,&lt;3" and start everything with uv run."</td>
+</tr>
+<tr>
+<td>The $780 refund goes through after the move</td>
+<td>"Call pre_tool_use before session.call_tool, and skip the call on deny."</td>
+</tr>
+<tr>
+<td>Case A fails on status "delivered"</td>
+<td>"Parse the MCP result text as JSON and pass it through post_tool_use before Claude reads it."</td>
+</tr>
+<tr>
+<td><code>tool_choice</code> <code>none</code> returns an empty reply</td>
+<td>Haiku 5.5 sometimes returns an empty turn with <code>none</code>; run it again.</td>
+</tr>
+</tbody>
+</table></main>
+<footer class="wrap">© Tertiary Infotech Academy Pte Ltd · UEN 201200696W · Every Claude call in these labs uses claude-haiku-5-5 with your own API key.
+Never paste your API key into a web page: it lives only in <code>labs/.env</code> on your laptop.</footer></body></html>

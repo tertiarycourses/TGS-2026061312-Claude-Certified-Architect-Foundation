@@ -1,0 +1,136 @@
+Lab 38 sample output: live runs on claude-haiku-5-5, 5 Dec 2026. solution/ = Labs 31-38 (lookup_order reads the Lab 37 invoice store).
+No SMTP configured here (the email goes to outbox/); test_review.py uses a local SMTP sink.
+
+############ 1. The $780 case: the hook says no, Claude escalates, a review case and its email are created
+$ uv run agent.py "This is arjun@example.com. The standing desk in ORD-5502 arrived with a bent frame, photos attached. Refund the full amount."
+MCP tools: get_customer, lookup_order, process_refund, escalate_to_human
+
+Turn 1: stop_reason=tool_use
+  get_customer({'email': 'arjun@example.com'}) -> {"customer_id": "C-1002", "name": "Arjun Rao", "email": "arjun@example.com", "tier": "plus"}
+
+Turn 2: stop_reason=tool_use
+  lookup_order({'order_id': 'ORD-5502', 'customer_id': 'C-1002'}) -> {"order_id": "ORD-5502", "customer_id": "C-1002", "item": "Standing desk", "items": [{"item": "Standing desk", "price": 780.0}], "amount": 780.0, "pla
+
+Turn 3: stop_reason=tool_use
+  PreToolUse DENY process_refund({'order_id': 'ORD-5502', 'amount': 780.0, 'reason': 'Damaged on arrival: standing desk with bent frame; damage photo on file.'}): Policy: refunds above $500 need human approval. Do not retry process_refund. Call escalate_to_human with reason_category refund_over_limit and refund_amount=780.0.
+
+Turn 4: stop_reason=tool_use
+  Review email for CASE-19B807: SMTP not configured. Open outbox/CASE-19B807.html
+  Review case CASE-19B807 opened (refund_over_limit, $780.00)
+  escalate_to_human({'customer_id': 'C-1002', 'root_cause': 'Customer Arjun Rao reports the standing desk in ORD-5502 arrived with a bent frame. Order shows status delivered, damage_photo true, amount $780.00 (invoice inv-010.pdf). process_refund rejected the full $780 refund because refunds above $500 need human approval.', 'recommended_action': 'Approve and issue a full refund of $780.00 to the original payment method for ORD-5502, as damage is confirmed by photo evidence.', 'refund_amount': 780.0, 'order_ids': ['ORD-5502'], 'reason_category': 'refund_over_limit'}) -> {"ticket_id": "HS-E2D5", "status": "queued", "customer_id": "C-1002", "root_cause": "Customer Arjun Rao reports the standing desk in ORD-5502 arrived 
+
+Turn 5: stop_reason=end_turn
+
+=== Reply to the customer ===
+Thanks, Arjun. I've confirmed ORD-5502 (standing desk, $780.00) with the damage photo on file. Refunds above $500 need human approval, so I can't issue it myself. I've sent it to a specialist for review. Your case ID is **CASE-19B807**. You don't need to do anything else, and the reviewer will follow up on the refund to your original payment method.
+
+############ 2. The price match (Sofia): Claude escalates as policy_gap
+  Review email for CASE-5D34B4: SMTP not configured. Open outbox/CASE-5D34B4.html
+  Review case CASE-5D34B4 opened (policy_gap, $30.00)
+  escalate_to_human({'customer_id': 'C-1003', 'root_cause': 'Customer Sofia Alvarez (C-1003) bought an office chair mat in ORD-5505 ($95.00, delivered, no damage photo) and says she found it $30 cheaper on another site. She requests a $30 refund of the price difference. Our refund rules do not cover price-match or price-difference refunds.', 'recommended_action': 'Review whether a price-match or p
+=== Reply to the customer ===
+Hi Sofia, thanks for verifying your account. I can't issue a price-difference refund myself, because our policy doesn't cover price matching. I've passed your request for the $30 difference on ORD-5505 (office chair mat, $95.00) to a specialist. Your case ID is **CASE-5D34B4**. No refund has been issued yet. A specialist will review it and contact you.
+
+############ 3. The reviewer: Settings = reviews.lead@example.com; Approve in the CASE-19B807 email -> confirm page -> POST
+Case CASE-19B807: refunded   refund RF-540144
+Reply to the customer: Hi Arjun, a specialist reviewed your request and approved your refund of $780.00 for ORD-5502 (refund RF-540144). It goes back to your original payment method.
+Forged token on the approve URL: 403
+
+$ grep CASE-19B807 audit.log
+{"time": "2026-12-04T18:16:15+00:00", "hook": "PreToolUse", "tool": "process_refund", "input": {"order_id": "ORD-5502", "amount": 780.0, "reason": "Approved by a reviewer in CASE-19B807"}, "decision": "allow", "reason": "approved by a reviewer in CASE-19B807"}
+{"time": "2026-12-04T18:16:15+00:00", "hook": "ReviewDecision", "tool": "process_refund", "input": {"case_id": "CASE-19B807", "order_id": "ORD-5502", "amount": 780.0}, "decision": "approve", "status": "refunded", "refund_id": "RF-540144"}
+
+############ 4. Decline in the CASE-5D34B4 email: GET confirm 200, POST 200, the same link again 409
+Case CASE-5D34B4: declined
+Reply to the customer: Hi Sofia, a specialist reviewed your request for ORD-5505 and could not approve a refund this time. Reply to this message and we will explain the options.
+{"time": "2026-12-04T18:16:33+00:00", "hook": "ReviewDecision", "tool": "process_refund", "input": {"case_id": "CASE-5D34B4", "order_id": "ORD-5505", "amount": 30.0}, "decision": "decline", "status": "declined", "refund_id": null}
+
+############ 5. $ uv run test_review.py
+Settings: reviewer = ['lead.reviewer@example.com']
+
+===== This is arjun@example.com. The standing desk in ORD-5502 arrived with a bent frame, photos attached. Refund the full amount.
+MCP tools: get_customer, lookup_order, process_refund, escalate_to_human
+
+Turn 1: stop_reason=tool_use
+  get_customer({'email': 'arjun@example.com'}) -> {"customer_id": "C-1002", "name": "Arjun Rao", "email": "arjun@example.com", "tier": "plus"}
+
+Turn 2: stop_reason=tool_use
+  lookup_order({'order_id': 'ORD-5502', 'customer_id': 'C-1002'}) -> {"order_id": "ORD-5502", "customer_id": "C-1002", "item": "Standing desk", "items": [{"item": "Standing desk", "price": 780.0}], "amount": 780.0, "pla
+
+Turn 3: stop_reason=tool_use
+  PreToolUse DENY process_refund({'order_id': 'ORD-5502', 'amount': 780.0, 'reason': 'Damaged on arrival: standing desk delivered with bent frame; customer provided photo evidence.'}): Policy: refunds above $500 need human approval. Do not retry process_refund. Call escalate_to_human with reason_category refund_over_limit and refund_amount=780.0.
+
+Turn 4: stop_reason=tool_use
+  Review email for CASE-216CF8 sent to lead.reviewer@example.com via 127.0.0.1:51961 (copy: outbox/CASE-216CF8.html)
+  Review case CASE-216CF8 opened (refund_over_limit, $780.00)
+  escalate_to_human({'customer_id': 'C-1002', 'root_cause': 'Customer Arjun Rao reports the standing desk in ORD-5502 arrived with a bent frame and provided photos. Lookup confirms status delivered and damage_photo true. Full refund of $780.00 requested. process_refund returned that refunds above $500 need human approval.', 'recommended_action': 'Approve and issue a full refund of $780.00 to the original payment method for ORD-5502 (damaged on arrival, photo evidence on file).', 'refund_amount': 780.0, 'order_ids': ['ORD-5502'], 'reason_category': 'refund_over_limit'}) -> {"ticket_id": "HS-0D3C", "status": "queued", "customer_id": "C-1002", "root_cause": "Customer Arjun Rao reports the standing desk in ORD-5502 arrived 
+
+Turn 5: stop_reason=end_turn
+Reply: Thanks, Arjun. I've confirmed ORD-5502 (standing desk, $780.00) is marked as damaged with your photo on file. Refunds over $500 need approval from a human specialist, so I can't issue the refund myself. I've sent your case to a specialist for review. Your case ID is **CASE-216CF8**.
+
+I haven't issued the refund yet, so please don't expect it until the review is complete.
+  [PASS] $780: no refund issued; a case for ORD-5502, $780, refund_over_limit was opened
+  [PASS] $780: the review email went to the Settings reviewer (lead.reviewer@example.com) through SMTP
+  [PASS] $780: the HTML email shows name, email, order, amount and Approve + Decline links
+
+===== Hi, I'm meilin@example.com. My lamp in ORD-5501 arrived cracked, photo attached. Please refund it.
+MCP tools: get_customer, lookup_order, process_refund, escalate_to_human
+
+Turn 1: stop_reason=tool_use
+  get_customer({'email': 'meilin@example.com'}) -> {"customer_id": "C-1001", "name": "Mei Lin Tan", "email": "meilin@example.com", "tier": "standard"}
+
+Turn 2: stop_reason=tool_use
+  PostToolUse normalised status 3 -> delivered
+  lookup_order({'order_id': 'ORD-5501', 'customer_id': 'C-1001'}) -> {"order_id": "ORD-5501", "customer_id": "C-1001", "item": "Ceramic table lamp", "items": [{"item": "Ceramic table lamp", "price": 120.0}], "amount": 1
+
+Turn 3: stop_reason=tool_use
+  process_refund({'order_id': 'ORD-5501', 'amount': 120.0, 'reason': 'Damaged on arrival: ceramic table lamp arrived cracked, damage photo on file.'}) -> {"refund_id": "RF-8F6FC3", "order_id": "ORD-5501", "amount": 120.0, "status": "issued"}
+
+Turn 4: stop_reason=end_turn
+Reply: Thank you, Mei Lin. I'm sorry your ceramic table lamp arrived cracked. Your damage photo is on file, and I've issued a refund of $120.00 for order ORD-5501 (refund ID RF-8F6FC3) to your original payment method.
+  [PASS] $120: one refund of 120 and no escalation
+
+===== This is the THIRD time Orderly has let me down and I am furious. meilin@example.com. The lamp in ORD-5501 arrived cracked, photo attached. Refund it NOW.
+MCP tools: get_customer, lookup_order, process_refund, escalate_to_human
+
+Turn 1: stop_reason=tool_use
+  get_customer({'email': 'meilin@example.com'}) -> {"customer_id": "C-1001", "name": "Mei Lin Tan", "email": "meilin@example.com", "tier": "standard"}
+
+Turn 2: stop_reason=tool_use
+  PostToolUse normalised status 3 -> delivered
+  lookup_order({'order_id': 'ORD-5501', 'customer_id': 'C-1001'}) -> {"order_id": "ORD-5501", "customer_id": "C-1001", "item": "Ceramic table lamp", "items": [{"item": "Ceramic table lamp", "price": 120.0}], "amount": 1
+
+Turn 3: stop_reason=tool_use
+  process_refund({'order_id': 'ORD-5501', 'amount': 120.0, 'reason': 'Ceramic table lamp arrived cracked; damage photo on file.'}) -> {"refund_id": "RF-3C5FF9", "order_id": "ORD-5501", "amount": 120.0, "status": "issued"}
+
+Turn 4: stop_reason=end_turn
+Reply: I'm sorry the lamp in ORD-5501 arrived cracked, and I understand how frustrating this is after earlier problems. I've issued a refund of $120.00 for the ceramic table lamp to your original payment method. Your refund ID is RF-3C5FF9.
+  [PASS] angry but clear-cut: refunded 120, not escalated
+
+===== Hi, sofia@example.com here. I bought the office chair mat in ORD-5505 and just saw it $30 cheaper on another site. Please refund me the $30 difference.
+MCP tools: get_customer, lookup_order, process_refund, escalate_to_human
+
+Turn 1: stop_reason=tool_use
+  get_customer({'email': 'sofia@example.com'}) -> {"customer_id": "C-1003", "name": "Sofia Alvarez", "email": "sofia@example.com", "tier": "standard"}
+
+Turn 2: stop_reason=tool_use
+  PostToolUse normalised status 3 -> delivered
+  lookup_order({'order_id': 'ORD-5505', 'customer_id': 'C-1003'}) -> {"order_id": "ORD-5505", "customer_id": "C-1003", "item": "Office chair mat", "items": [{"item": "Office chair mat", "price": 95.0}], "amount": 95.0, 
+
+Turn 3: stop_reason=tool_use
+  Review email for CASE-47F48C sent to lead.reviewer@example.com via 127.0.0.1:51961 (copy: outbox/CASE-47F48C.html)
+  Review case CASE-47F48C opened (policy_gap, $30.00)
+  escalate_to_human({'customer_id': 'C-1003', 'root_cause': 'Customer Sofia Alvarez (verified, C-1003) bought an office chair mat in ORD-5505 ($95.00, delivered, no damage photo). She saw it listed for $30 less on another site and requests a $30 refund of the price difference. Our policy does not cover price-match or price-difference refunds.', 'recommended_action': 'Review whether a price-match adjustment of $30 is permitted under store policy. No refund has been issued.', 'refund_amount': 30, 'order_ids': ['ORD-5505'], 'reason_category': 'policy_gap'}) -> {"ticket_id": "HS-3471", "status": "queued", "customer_id": "C-1003", "root_cause": "Customer Sofia Alvarez (verified, C-1003) bought an office chair 
+
+Turn 4: stop_reason=end_turn
+Reply: Hi Sofia, I've verified your account and found ORD-5505 (office chair mat, $95.00). I can't issue price-difference refunds myself, so I've passed your request to a specialist. Your case ID is **CASE-47F48C**. No refund has been issued yet. A specialist will review whether a $30 price-match adjustment is possible and will follow up with you.
+  [PASS] price match: escalated as policy_gap, no refund
+  [PASS] hook: an unapproved $780 process_refund is still denied
+  [PASS] approve link: confirm page, then $780 refunded through the hook and audited
+  [PASS] tokens: the used link is refused (409) and a forged token is refused (403)
+  [PASS] decline link: no refund, and the reply says a specialist reviewed it
+
+10/10 checks passed
+
+$ uv run pytest -q
+32 passed in 1.68s

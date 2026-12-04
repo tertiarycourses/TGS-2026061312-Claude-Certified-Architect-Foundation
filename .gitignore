@@ -31,3 +31,9 @@
 
 # Source material the course was derived from, at any depth
 **/reference/
+
+# Coding-lab reference solutions are trainer-only (owner, 5 Dec 2026)
+labs/*/solution/
+
+# Lab 37 Prompt 1 downloads this starter from raw GitHub: it must be pushed (5 Dec 2026)
+!labs/lab-37-extract-100-invoices-into-a-rag-store/starter/invoices-100.zip

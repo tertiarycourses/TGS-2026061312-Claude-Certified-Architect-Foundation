@@ -49,8 +49,8 @@ const LOOP_SVG = `
 </svg>`;
 
 async function data() {
-  const [labs, sims, day2] = await Promise.all(["data/labs.json", "data/sims.json", "data/day2.json"].map((f) => fetch(f).then((r) => r.json())));
-  return { labs, sims, day2 };
+  const [labs, sims, coding] = await Promise.all(["data/labs.json", "data/sims.json", "data/coding.json"].map((f) => fetch(f).then((r) => r.json())));
+  return { labs, sims, coding };
 }
 
 function sidebar(D, here) {
@@ -58,7 +58,9 @@ function sidebar(D, here) {
   for (const l of D.labs) (byTopic[l.topic] ||= []).push(l);
   const nav = Object.entries(byTopic).map(([t, ls]) =>
     `<div class="topic" style="--c:${COL[t]}">Topic ${t}: ${esc(ls[0].topic_name)}</div>` +
-    ls.map((l) => `<a class="task ${here === l.id ? "on" : ""}" href="lab.html?n=${l.id}" title="${esc(l.task_title)}"><b>${l.task}</b> · Lab ${l.id}</a>`).join("")).join("");
+    ls.map((l) => `<a class="task ${here === l.id ? "on" : ""}" href="lab.html?n=${l.id}" title="${esc(l.task_title)}"><b>${l.task}</b> · Lab ${l.id}</a>` +
+      D.coding.filter((c) => c.after === l.id).map((c) => `<a class="task" href="${c.prompts}" title="Coding lab: ${esc(c.title)}. Why this lab: ${esc(c.why || "")}"><b>Lab ${c.id}</b> · coding · ${esc(c.short)}</a>` +
+        (c.id === 32 ? `<a class="task" href="firecrawl-key.html" style="padding-left:28px">Get your Firecrawl key</a>` : "")).join("")).join("")).join("");
   $("aside").innerHTML = `
     <div class="brand">TGS-2026061312 · Simulators</div>
     <div class="course">Claude Certified Architect Foundation</div>
@@ -70,11 +72,8 @@ function sidebar(D, here) {
       <div class="caption" style="margin-top:6px">Saved only in this browser and sent only to Anthropic. Every lab calls <code>claude-haiku-5-5</code>.</div>
     </div>
     <nav><h4>Start</h4><a href="index.html" class="${here === 0 ? "on" : ""}">All topics and simulators</a>
-    <h4>Day 1 · one lab per task statement</h4>${nav}
-    <h4>Day 2 · Bonus Topic A · one support agent</h4>${D.day2.filter((l) => l.group === "A").map((l) => `<a class="task" href="${l.prompts}"><b>Lab ${l.id}</b> · ${esc(l.short)}</a>`).join("")}
-    <h4>Day 2 · Bonus Topic B · a research team</h4>${D.day2.filter((l) => l.group === "B").map((l) => `<a class="task" href="${l.prompts}"><b>Lab ${l.id}</b> · ${esc(l.short)}</a>`).join("")}
-    <h4>Bonus</h4><a href="${EXAM}">Practice exam</a>
-    <h4>Extra code builds</h4>${D.day2.filter((l) => !l.core).map((l) => `<a class="task" href="guides/${l.slug}.html"><b>Lab ${l.id}</b> · ${esc(l.short)}</a>`).join("")}
+    <h4>Labs by topic · simulator labs and coding labs</h4>${nav}
+    <h4>Practice exam</h4><a href="${EXAM}">Practice exam</a>
     <h4>More</h4><a href="${REPO}">GitHub repository</a></nav>`;
   const msg = (text, ok) => { const m = $("#keymsg"); m.textContent = text; m.className = "keymsg " + (ok === undefined ? "" : ok ? "ok" : "no"); };
   const show = () => { const k = getKey(); const st = $(".keystate"); st.textContent = k ? "saved" : "not set"; st.className = "keystate " + (k ? "ok" : "no"); $("#key").value = k; };
@@ -100,26 +99,17 @@ export async function home() {
   const byTopic = {}; for (const l of D.labs) (byTopic[l.topic] ||= []).push(l);
   $("main").innerHTML = `
     <div class="kicker">TGS-2026061312 · Claude Certified Architect Foundation</div>
-    <h1>Five domains, 30 task statements, 30 live labs</h1>
-    <p>Day 1 follows the exam guide: each topic is one exam domain, and each task statement has one lab. Every lab runs the same way: read the <b>task statement</b>, answer an <b>exam-style question</b>, press <b>Simulate it live</b> and watch the code run, read <b>Claude's final output</b>, then the <b>observation explained</b>, turn by turn. The customers, orders and repositories are simulated. Claude is real: Claude Haiku 5.5 on your own API key, called from this page.</p>
+    <h1>Five domains, 30 simulator labs, ${D.coding.length} coding labs</h1>
+    <p>The course follows the exam guide: each topic is one exam domain, and each task statement has one <b>simulator lab</b>. Every simulator lab runs the same way: read the <b>task statement</b>, answer an <b>exam-style question</b>, press <b>Simulate it live</b> and watch the code run, read <b>Claude's final output</b>, then the <b>observation explained</b>, turn by turn. The customers, orders and repositories are simulated. Claude is real: Claude Haiku 5.5 on your own API key, called from this page.</p>
+    <p>The <b>coding labs</b> sit inside their topics, right after the task they build. You don't type the code: you paste prompts into your AI coding tool (Claude Code, Codex, Antigravity, Cursor …), read what it writes and run it. Every prompt has a Copy button, and every coding lab ends in a live check. A 5-question topic quiz on the LMS ends each topic.</p>
     ${getKey() ? "" : `<div class="fb no"><b>No API key yet.</b> Paste your Anthropic API key into the box on the left and press <b>Save key</b>. It stays in this browser.</div>`}
     ${Object.entries(byTopic).map(([t, ls]) => `<h2 style="color:${COL[t]}">Topic ${t} · Domain ${t}: ${esc(ls[0].topic_name)}</h2>
-      <table><tr><th>Lab</th><th>Task statement</th><th>Simulator</th></tr>${ls.map((l) => `<tr><td class="n">${l.id}</td><td><a href="lab.html?n=${l.id}"><b>${l.task}</b> ${esc(l.task_title)}</a><br><span class="caption">${esc(l.title)}</span></td><td>${l.sim}. ${esc(l.sim_name)}</td></tr>`).join("")}</table>`).join("")}
+      <table><tr><th>Lab</th><th>Task statement</th><th>Simulator or coding lab</th></tr>${ls.map((l) => `<tr><td class="n">${l.id}</td><td><a href="lab.html?n=${l.id}"><b>${l.task}</b> ${esc(l.task_title)}</a><br><span class="caption">${esc(l.title)}</span></td><td>${l.sim}. ${esc(l.sim_name)}</td></tr>` +
+        D.coding.filter((c) => c.after === l.id).map((c) => `<tr><td class="n">${c.id}</td><td><a href="${c.prompts}"><b>Coding lab</b> ${esc(c.title)}</a>${c.why ? `<br><span class="why"><b>Why this lab:</b> ${esc(c.why)}</span>` : ""}<br><span class="caption">Task ${c.tasks.join(", ")} · ${c.minutes || ""} minutes · <a href="guides/${c.slug}.html">guide</a>${c.id === 32 ? ` · <a href="firecrawl-key.html">get your Firecrawl key</a>` : ""}</span></td><td>Coding lab: copy-paste prompts</td></tr>`).join("")).join("")}</table>`).join("")}
     <h2>The six simulators (the exam's six scenarios)</h2>
     <div class="grid">${D.sims.map((s) => `<div class="simcard" style="--c:${SIMCOL[s.n]}"><div class="n">SIMULATOR ${s.n}</div><b>${esc(s.name)}</b><div class="caption">${esc(s.tagline)}</div><div class="caption">Labs ${D.labs.filter((l) => l.sim === s.n).map((l) => `<a href="lab.html?n=${l.id}">${l.id}</a>`).join(", ")}</div></div>`).join("")}</div>
-    <h2>Day 2 · two bonus topics, vibe-coded</h2>
-    <p>You don't type the code: you paste prompts into your AI coding tool (Claude Code, Codex, Antigravity, Cursor …), read what it writes and run it. Every prompt has a Copy button, and every lab ends in a live test.</p>
-    <h3>Bonus Topic A · Build a customer resolution agent with MCP and hooks</h3>
-    <p>Four labs grow one Scenario 1 agent: the loop, an MCP server for its tools, a PreToolUse hook and a PostToolUse hook.</p>
-    <table><tr><th>Lab</th><th>What you build</th></tr>${D.day2.filter((l) => l.group === "A").map((l) => `<tr><td class="n">${l.id}</td><td><a href="${l.prompts}">${esc(l.title)}</a> <span class="caption">Task ${l.tasks.join(", ")} · <a href="guides/${l.slug}.html">guide</a></span></td></tr>`).join("")}</table>
-    <h3>Bonus Topic B · Build a multi-agent research team</h3>
-    <p>A Scenario 3 coordinator sends search, document and synthesis subagents out in parallel, and a coverage check catches a narrow plan.</p>
-    <table><tr><th>Lab</th><th>What you build</th></tr>${D.day2.filter((l) => l.group === "B").map((l) => `<tr><td class="n">${l.id}</td><td><a href="${l.prompts}">${esc(l.title)}</a> <span class="caption">Task ${l.tasks.join(", ")} · <a href="guides/${l.slug}.html">guide</a></span></td></tr>`).join("")}</table>
-    <h2>Bonus practice exam</h2>
+    <h2>Practice exam</h2>
     <p>The <a href="${EXAM}">practice exam</a> (Practice mode).</p>
-    <h2>Extra code builds (optional)</h2>
-    <p>Eleven hand-written code builds in curl, the Python SDK and Claude Code, each with its code, a guide and a real run to compare with.</p>
-    <table><tr><th>Lab</th><th>What you build</th></tr>${D.day2.filter((l) => !l.core).map((l) => `<tr><td class="n">${l.id}</td><td><a href="guides/${l.slug}.html">${esc(l.title)}</a> <span class="caption">Task ${l.tasks.join(", ")}</span></td></tr>`).join("")}</table>
     <footer>© Tertiary Infotech Academy Pte Ltd · UEN 201200696W · Practice questions include SkillCertPro's Part 1 practice exam (third-party, unofficial) and the exam guide's samples.</footer>`;
 }
 
@@ -158,7 +148,7 @@ export async function lab() {
   const prev = D.labs.find((x) => x.id === n - 1), next = D.labs.find((x) => x.id === n + 1);
   document.title = `Lab ${n}: ${l.title}`;
   $("main").innerHTML = `
-    <div class="toprow"><a class="crumb" href="index.html">◀ All labs: the main lab page</a>${next ? `<a class="crumb" href="lab.html?n=${next.id}">Next lab: Lab ${next.id} ▶</a>` : n === 30 ? `<a class="crumb" href="lab-31.html">Next lab: Lab 31 ▶</a>` : ""}</div>
+    <div class="toprow"><a class="crumb" href="index.html">◀ All labs: the main lab page</a>${D.coding.find((c) => c.after === n) ? `<a class="crumb" href="${D.coding.find((c) => c.after === n).prompts}">Next lab: Lab ${D.coding.find((c) => c.after === n).id} (coding) ▶</a>` : next ? `<a class="crumb" href="lab.html?n=${next.id}">Next lab: Lab ${next.id} ▶</a>` : ""}</div>
     <div class="kicker" style="color:${COL[l.topic]}">Topic ${l.topic}: ${esc(l.topic_name)} · Simulator ${l.sim}: ${esc(l.sim_name)}</div>
     <h1>Lab ${n}: ${esc(l.title)}</h1>
     <div class="task-card" style="--c:${COL[l.topic]}"><div class="lbl">Task statement ${l.task}</div><div><b>${esc(l.task_title)}</b></div></div>

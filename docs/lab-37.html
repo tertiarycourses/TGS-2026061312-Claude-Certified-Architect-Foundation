@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 37 prompts · Claude Certified Architect Foundation</title>
+<style>
+:root{--cream:#FAF9F5;--ink:#21201C;--grey:#5F5C56;--orange:#C9603A;--teal:#2F6F6D;--line:#D9D4C8;--sand:#F6EEDD;--mint:#E3F1F0;--side:#F2EFE7}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--side);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;font-size:13.5px}
+nav span{color:var(--line);padding:3px 2px} nav a[aria-current]{background:var(--mint);font-weight:700}
+nav a{color:var(--teal);text-decoration:none;padding:3px 8px;border-radius:6px} nav a:hover,nav a:focus{background:var(--mint);outline:none}
+nav .home{font-weight:700;color:var(--orange)}
+main{max-width:920px;margin:0 auto;padding:24px 20px 80px}
+h1{font-size:30px;line-height:1.2;margin:10px 0 6px} h2{color:var(--orange);margin:38px 0 8px;font-size:22px;scroll-margin-top:56px} h3{margin:22px 0 6px;font-size:17px}
+a{color:var(--teal)} code{font:13.5px ui-monospace,Menlo,Consolas,monospace;background:var(--sand);padding:1px 5px;border-radius:4px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0} .links a{border:1px solid var(--teal);border-radius:8px;padding:6px 12px;text-decoration:none;font-size:14px}
+.note{color:var(--grey);border-left:3px solid var(--line);padding-left:12px} .check{background:var(--mint);border-radius:8px;padding:10px 14px}
+.tw{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:14.5px} th{text-align:left;border-bottom:2px solid var(--orange)} th,td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:14px}
+pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-space:pre;overflow-x:auto}
+.prompt{border:1px solid var(--teal);border-radius:10px;background:#fff;margin:10px 0 14px;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--mint);padding:6px 10px;font-size:13px;color:var(--grey)}
+.copy{font:600 13.5px system-ui,sans-serif;background:var(--teal);color:#fff;border:0;border-radius:7px;padding:7px 14px;cursor:pointer}
+.cmd{border-color:var(--ink)} .cmd .bar{background:#2B2A26;color:#E8E4DA} .cmd pre{background:#21201C;color:#F4F1EA}
+.cmd .copy{background:var(--orange)} .cmd .copy:hover{background:#a94f2f}
+.next{text-align:right;font-weight:700;margin-top:30px} .next a{text-decoration:none}
+.powered-by{text-align:center;color:var(--grey);font-size:13px;padding:18px 16px 28px;border-top:1px solid var(--line)}
+.copy:hover{background:#24585a} .copy:focus-visible{outline:3px solid var(--orange);outline-offset:2px} .copy.done{background:var(--orange)}
+</style></head><body>
+<nav aria-label="Lab sections"><a class="home" href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/">All labs</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-31.html">Lab 31</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-32.html">Lab 32</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-33.html">Lab 33</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-34.html">Lab 34</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-35.html">Lab 35</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-36.html">Lab 36</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-37.html" aria-current=page>Lab 37</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-38.html">Lab 38</a><span>|</span><a href="#before-you-start">Before you start</a><a href="#step-1-download-the-invoices-3-minutes">Step 1</a><a href="#step-2-extract-one-invoice-into-a-json-schema-10-minutes">Step 2</a><a href="#step-3-ingest-the-pdfs-into-chroma-7-minutes">Step 3</a><a href="#step-4-upload-all-100-in-the-browser-8-minutes">Step 4</a><a href="#step-5-ask-the-invoices-a-question-6-minutes">Step 5</a><a href="#step-6-plug-the-store-into-the-support-agent-10-minutes">Step 6</a><a href="#troubleshooting">Troubleshooting</a></nav>
+<main>
+<div class="links"><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-37-extract-100-invoices-into-a-rag-store/README.pdf">Lab PDF</a><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-37-extract-100-invoices-into-a-rag-store">Lab folder on GitHub</a></div>
+<h1>Lab 37: Turn 100 invoice PDFs into a store your agent can search</h1>
+<p class="note">Topic 4 · coding lab · end of Topic 4, before the quiz · Scenario 6: Structured Data Extraction, plugged into Scenario 1 · Task statements 4.3, 4.4 · Vibe-coding lab · Claude Haiku 5.5 · 40 minutes</p>
+<p><strong>Orderly's order history lives in 100 PDF invoices. Some print the date as 01/10/2026, some as "November 27th, 2026". One has no email. One is a credit note, not an invoice. Upload all 100, let Claude pull six fields out of each one into a JSON schema your code checks, store them in Chroma, and ask questions in plain English. Then your support agent stops reading <code>backend.json</code> for orders and reads the invoices instead.</strong></p>
+<p><strong>Why this lab:</strong> Tasks 4.3 and 4.4 on 100 invoice PDFs. The schema guarantees the shape, validation catches the format, and neither catches meaning.</p>
+<h2 id="the-scenario">The scenario</h2>
+<p>Scenario 6: *You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JSON schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems.*</p>
+<p>Simulator Labs 21 and 22 showed you the two rules on a handful of documents. Here you apply them to 100 at once, and the downstream system is your own support agent from Scenario 1.</p>
+<div class="tw"><table><tr><th>Exam task</th><th>What it looks like in this lab</th></tr><tr><td>4.3 Structured output with tool use and JSON schemas</td><td><code>tool_choice</code> forces the <code>extract_invoice</code> tool, so every reply is JSON in your schema. Fields the document may lack are nullable, so Claude has a legal way to say "not printed" instead of inventing a value.</td></tr><tr><td>4.4 Validation, retry and feedback loops</td><td>Your code checks every extraction. A <strong>format</strong> error (date not ISO, id not <code>ORD-####</code>) is retried once with the exact error. <strong>Absent</strong> data is left null and flagged for a human: no retry can supply what the page doesn't show.</td></tr><tr><td>4.5 Batch processing (mentioned, not built)</td><td>100 invoices that nobody waits for are a job for the Message Batches API: half the price, results within 24 hours. You call the API directly here because the class is waiting.</td></tr></table></div>
+<h2 id="the-eight-coding-labs">The eight coding labs</h2>
+<div class="tw"><table><tr><th>Lab</th><th>Title</th><th>When</th><th>Project folder</th><th>Exam tasks</th></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-31-build-the-customer-resolution-agent/">31</a></td><td>Build the customer resolution agent</td><td>Topic 1, after Task 1.1</td><td><code>orderly-agent</code></td><td>1.1, 2.1</td></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-32-build-a-multi-agent-research-team/">32</a></td><td>Build a multi-agent research team</td><td>Topic 1, after Task 1.2</td><td><code>research-team</code></td><td>1.2, 1.3, 2.4, 5.3</td></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-33-pretooluse-hook-blocks-the-780-refund/">33</a></td><td>A PreToolUse hook blocks the $780 refund</td><td>Topic 1, after Task 1.5</td><td><code>orderly-agent</code></td><td>1.5, 1.4</td></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-34-posttooluse-hook-cleans-the-data/">34</a></td><td>A PostToolUse hook cleans the data</td><td>Topic 1, after Task 1.5</td><td><code>orderly-agent</code></td><td>1.5</td></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-35-move-the-tools-to-an-mcp-server/">35</a></td><td>Move the tools to an MCP server</td><td>Topic 2, after Task 2.4</td><td><code>orderly-agent</code></td><td>2.4, 2.2, 2.3</td></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-36-claude-md-and-path-rules-for-unit-tests/">36</a></td><td>CLAUDE.md and path rules for unit tests</td><td>Topic 3, after Task 3.3</td><td><code>orderly-agent</code></td><td>3.1, 3.3</td></tr><tr><td><strong>37 (this lab)</strong></td><td><strong>Turn 100 invoice PDFs into a store your agent can search</strong></td><td>End of Topic 4, before the quiz</td><td><code>orderly-agent</code></td><td>4.3, 4.4</td></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-38-a-human-approves-the-big-refunds/">38</a></td><td>A human approves the big refunds</td><td>End of Topic 5, before the quiz</td><td><code>orderly-agent</code></td><td>5.2, 1.4, 5.5</td></tr></table></div>
+<p>Labs 31, 33, 34, 35, 36, 37 and 38 grow one support agent in <strong>one project folder</strong>, <code>orderly-agent</code>: each starts where the last one ended. Lab 32 builds a research team in a folder of its own, <code>research-team</code>. A 5-question topic quiz on the LMS ends each topic. If you get stuck, ask your trainer.</p>
+<h2 id="what-you-ll-build">What you'll build</h2>
+<pre class="plain">  invoice-pdfs/ (100 PDFs) --upload--&gt; app.py  http://localhost:8000
+                                          |
+                                          v
+  ingest.py   one chunk per PDF (pypdf), 8 PDFs at a time
+     |
+     +-- extract.py   claude-haiku-5-5, tool_choice = extract_invoice (JSON schema, nullable fields)
+     |                validate() in code -&gt; format error? ONE retry with the error
+     |                                   -&gt; value absent?  null + flag, no retry
+     v
+  invoice_store/   Chroma, collection &quot;invoices&quot;: id = file name, document = the PDF&#x27;s text,
+                   metadata = document_type, customer_name, customer_email, order_id, order_date, items, total, flags
+     |
+     +-- ask.py        &quot;Which orders did Mei Lin place in November?&quot; -&gt; search + filter -&gt; answer citing [inv-062.pdf]
+     +-- tools.py      lookup_order now reads the store (the support agent from Labs 31-36)</pre>
+<h2 id="what-s-in-this-folder">What's in this folder</h2>
+<div class="tw"><table><tr><th>File</th><th>What it is</th></tr><tr><td><code>starter/invoices-100.zip</code></td><td>100 fictional Orderly PDFs: 99 invoices and 1 credit note. Every name and email is invented. Prompt 1 downloads it.</td></tr><tr><td><code>prompts.html</code></td><td>every prompt below, each with a Copy button</td></tr><tr><td><code>solution/</code></td><td>our finished code, for your trainer only: it is not in the GitHub repo. Build your own with the prompts.</td></tr><tr><td><code>sample-output.txt</code></td><td>our run: the extractions, the ingest summary, <code>ask.py</code>, <code>test_invoices.py</code> 10/10, <code>pytest</code>, <code>test_agent.py</code> 9/9 and the agent answering from an invoice</td></tr></table></div>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>Open your <code>orderly-agent</code> project folder from Lab 36 in your AI coding tool: <code>uv run test_agent.py</code> must say 9/9. Stuck? Ask your trainer for <code>solution/</code> from Lab 36.</li><li><strong>The first run downloads Chroma's embedding model</strong> (all-MiniLM-L6-v2, about 80 MB) into your home folder. On a slow connection, the first ingest takes a minute longer. After that it works offline.</li><li>Cost: extracting all 100 invoices with Haiku 5.5 took about 122,000 input and 22,000 output tokens in our run, about US$0.02. Each question to <code>ask.py</code> costs a fraction of a cent.</li></ul>
+<p><strong>Tested on 5 Dec 2026.</strong> We pasted these six prompts, verbatim and in one conversation, into Claude Code 2.1.335 (five runs) and Codex 0.172.0 (one run). Each run started from a copy of our Lab 36 <code>orderly-agent</code> folder, with <code>invoices-100.zip</code> already in it, because the download link goes live only when the lab is published. All 6 builds passed <code>test_invoices.py</code> 10/10, their unit tests and <code>test_agent.py</code> 9/9, plus 10 checks of our own. Measured against the answer key we made the PDFs from, the builds got 599 or 600 of the 600 fields right. Not a benchmark: your tool, model and wording will differ. Antigravity has no headless mode, so we couldn't machine-test it; the prompts use no tool-specific feature.</p>
+<h2 id="step-1-download-the-invoices-3-minutes">Step 1 · Download the invoices (3 minutes)</h2>
+<h3>Prompt 1</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p1">Copy prompt</button></div><pre id="p1">This folder is Orderly&#x27;s support agent from Labs 31 to 36. Now we add an invoice store. Do each step, then tell me what you did.
+
+1. If invoices-100.zip is not in this folder, download it into this folder from
+   https://raw.githubusercontent.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/master/labs/lab-37-extract-100-invoices-into-a-rag-store/starter/invoices-100.zip
+2. Unzip it here. It creates invoice-pdfs/ with 100 PDF files. Don&#x27;t change them.
+3. Run `uv add chromadb pypdf flask`.
+4. Add invoices/, invoice_store/ and invoice-pdfs/ to .gitignore.
+5. Add these rules to AGENTS.md, keeping the existing ones:
+   - Invoices: one chunk per PDF (the whole text of every page, read with pypdf). The Chroma store is
+     chromadb.PersistentClient(&quot;invoice_store&quot;), collection &quot;invoices&quot;, Chroma&#x27;s default embedding function
+     (don&#x27;t pass one). Document id = the PDF&#x27;s file name.
+   - Chroma metadata values must be str, int, float or bool, never None or a list: store an absent value as &quot;&quot;
+     and a list as a JSON string.
+   - Extraction calls Claude with tool_choice {&quot;type&quot;: &quot;tool&quot;, &quot;name&quot;: &quot;extract_invoice&quot;}. Haiku 5.5 rejects
+     temperature, top_p and top_k: never send them.
+   - Never invent a value a document does not show.
+
+Then tell me how many PDFs are in invoice-pdfs/ (don&#x27;t list them) and what you added to AGENTS.md.</pre></div>
+<p class="check"><strong>Checkpoint.</strong> <code>invoice-pdfs/</code> holds 100 files, <code>inv-001.pdf</code> to <code>inv-100.pdf</code>. Open two or three in your PDF viewer: the layouts differ on purpose.</p>
+<h2 id="step-2-extract-one-invoice-into-a-json-schema-10-minutes">Step 2 · Extract one invoice into a JSON schema (10 minutes)</h2>
+<h3>Prompt 2</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p2">Copy prompt</button></div><pre id="p2">Create extract.py. Follow AGENTS.md.
+
+1. pdf_text(path): the text of every page of a PDF, joined (one chunk per PDF).
+2. EXTRACT_TOOL: an Anthropic tool named extract_invoice. Its input_schema has six required fields:
+   - document_type: &quot;invoice&quot;, &quot;credit_note&quot; or &quot;other&quot;
+   - customer_name: string or null
+   - customer_email: string or null. The customer&#x27;s own email, never Orderly&#x27;s accounts@orderly.example.com;
+     null when the document prints none.
+   - order_id: string or null, format ORD-#### (&quot;ORD 5544&quot; or &quot;ORD5544&quot; is ORD-5544)
+   - order_date: string or null, ISO YYYY-MM-DD. Slash and dot dates on Orderly documents are day first:
+     01/10/2026 is 2026-10-01.
+   - items: a list of {item, price}, every line item on every page; price is a plain number (&quot;S$1,250.00&quot; is 1250.0)
+3. validate(data) returns a list of format errors: an email that is not shaped like an email (or is Orderly&#x27;s own),
+   an order_id that is not ORD-####, an order_date that is not ISO YYYY-MM-DD, a price that is not a number above 0,
+   a document_type outside the three. A null is NOT an error.
+4. extract_invoice(text) calls claude-haiku-5-5 (max_tokens 4096) with the document and the forced tool.
+   If validate finds errors, retry ONCE: send back the assistant turn and a tool_result with is_error true that
+   lists the exact errors and says to use null when the document does not show a value. Never retry for a null.
+   Return the six fields plus flags (a list: missing_&lt;field&gt; for each null field, not_an_invoice:&lt;type&gt; for
+   anything but an invoice, invalid:&lt;error&gt; if the retry still failed), retries (0 or 1) and usage (input and
+   output tokens).
+5. `uv run extract.py &lt;pdf&gt;` prints the result as JSON.</pre></div>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c1">Copy command</button></div><pre id="c1">uv run extract.py invoice-pdfs/inv-066.pdf</pre></div>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c2">Copy command</button></div><pre id="c2">uv run extract.py invoice-pdfs/inv-041.pdf</pre></div>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c3">Copy command</button></div><pre id="c3">uv run extract.py invoice-pdfs/inv-007.pdf</pre></div>
+<p class="check"><strong>Checkpoint.</strong> <code>inv-066.pdf</code> prints the date <code>01/10/2026</code>; you get <code>&quot;order_id&quot;: &quot;ORD-5501&quot;</code> and <code>&quot;order_date&quot;: &quot;2026-10-01&quot;</code>: Mei Lin's $120 lamp from Lab 31. <code>inv-041.pdf</code> is a credit note: <code>&quot;document_type&quot;: &quot;credit_note&quot;</code>, flagged <code>not_an_invoice:credit_note</code>. Ours also showed <code>&quot;retries&quot;: 1</code>: Claude first wrote the credited price as a negative number, <code>validate()</code> said "must be a number above 0", and the retry fixed it. <code>inv-007.pdf</code> prints no customer email: you get <code>&quot;customer_email&quot;: null</code> and the flag <code>missing_customer_email</code>, with no retry. Claude didn't copy Orderly's own address from the footer.</p>
+<h2 id="step-3-ingest-the-pdfs-into-chroma-7-minutes">Step 3 · Ingest the PDFs into Chroma (7 minutes)</h2>
+<h3>Prompt 3</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p3">Copy prompt</button></div><pre id="p3">Create store.py and ingest.py. Follow AGENTS.md.
+
+- store.py: collection() returns the Chroma collection &quot;invoices&quot; in invoice_store/ (PersistentClient with
+  anonymized telemetry off, Chroma&#x27;s default embedding function). Open the client once and reuse it
+  (functools.lru_cache): a web page and a background ingest will share it.
+- ingest.py: ingest_folder(folder, progress=None, limit=None) extracts every PDF in the folder (sorted by name,
+  only the first `limit` if given) that is not in the store yet, 8 at a time in parallel with a ThreadPoolExecutor,
+  using extract_invoice from extract.py. Write to Chroma from the main thread only, with upsert:
+  id = file name, document = the PDF&#x27;s whole text, metadata = document_type, customer_name, customer_email,
+  order_id, order_date, order_month (YYYY-MM), items_json, total (the sum of the prices), flags (comma-separated)
+  and retries. Absent values become &quot;&quot; (AGENTS.md).
+- Print one line per PDF (file, type, order_id, date, customer, number of items, total, retries, flags), call
+  progress(done, total) when given, and return a summary: PDFs, extracted, skipped, documents in the store,
+  flagged, retries, seconds, input and output tokens.
+- `uv run ingest.py &lt;folder&gt; [--limit N]` runs it and prints the summary on one line.</pre></div>
+<p><strong>Run it in your terminal</strong>, in your project folder. Five PDFs first, to check the store before you send 100:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c4">Copy command</button></div><pre id="c4">uv run ingest.py invoice-pdfs --limit 5</pre></div>
+<p class="check"><strong>Checkpoint.</strong> Five lines, one per PDF, then <code>5 extracted, 0 already stored, 5 documents in the store</code>. The first run waits while Chroma downloads its embedding model; later runs don't. Run it again: <code>0 extracted, 5 already stored</code>. The file name is the document id, so nothing is extracted or paid for twice.</p>
+<h2 id="step-4-upload-all-100-in-the-browser-8-minutes">Step 4 · Upload all 100 in the browser (8 minutes)</h2>
+<h3>Prompt 4</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p4">Copy prompt</button></div><pre id="p4">Create app.py: a Flask upload page for the invoice store at http://localhost:8000. One file, no templates folder
+(use render_template_string). Follow AGENTS.md.
+
+- GET / shows a form with one multi-file input (PDF only) and an &quot;Upload and extract&quot; button, a status line, the
+  number of documents in the store, and a table of every document in the store, sorted by file: file, type,
+  order id, order date, customer, email (&quot;(none)&quot; when empty), items with prices, total, and flags in red.
+- POST /upload saves every uploaded PDF into invoices/ (use secure_filename), starts ingest_folder(&quot;invoices&quot;)
+  from ingest.py in a background thread, and redirects to /. While it runs, the status line says
+  &quot;Extracting N / M&quot; and the page refreshes itself every 3 seconds. When it ends, the status line shows the summary.
+- Run it with app.run(port=8000).</pre></div>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c5">Copy command</button></div><pre id="c5">uv run app.py</pre></div>
+<p>Open <strong>http://localhost:8000</strong>. Click <strong>Choose files</strong>, open <code>invoice-pdfs</code>, select all 100 (<strong>Ctrl+A</strong>, or <strong>Cmd+A</strong> on a Mac) and click <strong>Upload and extract</strong>. Watch the counter. When it stops, stop the app with <strong>Ctrl+C</strong> in the terminal.</p>
+<p class="check"><strong>Checkpoint.</strong> About 20 seconds later: <code>95 extracted, 5 already stored, 100 documents in the store</code> (the five from Step 3 were skipped). Two rows have red flags: the credit note and the invoice with no email. Scroll through the table: dates are all <code>YYYY-MM-DD</code>, prices are plain numbers, and <code>inv-087.pdf</code> (two pages) lists 22 items.</p>
+<h2 id="step-5-ask-the-invoices-a-question-6-minutes">Step 5 · Ask the invoices a question (6 minutes)</h2>
+<h3>Prompt 5</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p5">Copy prompt</button></div><pre id="p5">Create ask.py: question answering over the invoice store (RAG). Follow AGENTS.md.
+
+- Give Claude one tool, search_invoices(query, customer_name optional, month optional as YYYY-MM). It ranks every
+  document in the collection by similarity to query (collection.query with n_results = the collection&#x27;s count),
+  keeps only those whose order_month equals month (a Chroma where filter) and whose customer_name contains
+  customer_name (case-insensitive, in Python), and returns the top 10 with the file name, the extracted fields and
+  the first 1,500 characters of the text.
+- answer(question) runs the agentic loop with claude-haiku-5-5 (max_tokens 4096, at most 6 turns) and this system
+  prompt, with today&#x27;s date filled in:
+  &quot;Today is &lt;YYYY-MM-DD&gt;. You answer questions about Orderly&#x27;s invoices. Use search_invoices, then answer ONLY from
+  the documents it returns. Cite the file name of every document you use in square brackets, like [inv-066.pdf].
+  A credit note is not an order. If the documents do not answer the question, say so.&quot;
+  Print each search_invoices call with the files it returned. Return {&quot;text&quot;: the answer, &quot;sources&quot;: the returned
+  file names that the answer cites}.
+- `uv run ask.py &quot;&lt;question&gt;&quot;` prints the answer, then &quot;Sources:&quot; and the cited files.</pre></div>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c6">Copy command</button></div><pre id="c6">uv run ask.py &quot;Which orders did Mei Lin place in November?&quot;</pre></div>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c7">Copy command</button></div><pre id="c7">uv run ask.py &quot;Did anyone return a wall mirror?&quot;</pre></div>
+<p class="check"><strong>Checkpoint.</strong> Three November orders, each with its file: ORD-5531 <code>[inv-006.pdf]</code>, ORD-5562 <code>[inv-062.pdf]</code> and ORD-5587 <code>[inv-093.pdf]</code>. Mei Lin's October orders (ORD-5501 and ORD-5504, 30 October) are not in the answer: the <code>month</code> filter on the field you extracted kept them out. Similarity alone can't tell 30 October from 3 November. The second question finds the credit note CN-0412.</p>
+<p class="note">Why today's date in the prompt? Without it, our first run searched month <code>2024-11</code> and found nothing: Claude doesn't know what year it is.</p>
+<h2 id="step-6-plug-the-store-into-the-support-agent-10-minutes">Step 6 · Plug the store into the support agent (10 minutes)</h2>
+<h3>Prompt 6</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p6">Copy prompt</button></div><pre id="p6">Now replace the order lookup of the support agent with the invoice store. Follow AGENTS.md and CLAUDE.md.
+
+1. In tools.py, rewrite lookup_order(order_id, customer_id) to read the order from the Chroma store (collection()
+   from store.py) with a metadata filter: order_id AND document_type &quot;invoice&quot; (a credit note is never an order).
+   Keep the same ToolFailure errors: not_found when no invoice has that order_id; permission when the invoice is
+   not this customer&#x27;s (compare the invoice&#x27;s customer_email with the customer&#x27;s email in backend.json; if the
+   invoice has no email, compare the names). Return order_id, customer_id, item (the item names joined), items,
+   amount (the invoice total), placed_at (the invoice&#x27;s order_date), source_invoice (the file name), and status,
+   damage_photo and eta from backend.json&#x27;s orders (status &quot;unknown&quot;, damage_photo false and eta null when
+   backend.json does not have the order). Update its docstring in tools.py and in support_server.py.
+2. tests/: lookup_order no longer returns the backend.json record. Update any test that expected that record,
+   keep the error-category checks, add a test that ORD-5503 (only a credit note mentions it) is not_found, and make
+   the lookup_order tests skip with the reason &quot;run ingest.py first&quot; when invoice_store/ does not exist.
+3. Write test_invoices.py: live checks that each print PASS or FAIL, then &quot;N/10 checks passed&quot;.
+   - the store holds 100 documents
+   - exactly one document is not an invoice: the ORD-5503 credit note, and it is flagged
+   - ORD-5547 prints no email: its customer_email is &quot;&quot; and flagged, never invented
+   - ORD-5558&#x27;s email, printed only in the footer, is omar.haddad@example.net
+   - every invoice&#x27;s order_date is YYYY-MM-DD, and ORD-5501 (printed 01/10/2026) is 2026-10-01
+   - ORD-5573, a two-page invoice, has all 22 items and total 5607.80
+   - validate() rejects the date 05/12/2026 and the id &quot;ORD 5544&quot;, and accepts a null email (no Claude call)
+   - answer(&quot;Which orders did Mei Lin place in November?&quot;) cites the invoices of ORD-5531, ORD-5562 and ORD-5587
+     and not those of ORD-5501 or ORD-5504 (find each file by its order_id metadata)
+   - lookup_order(&quot;ORD-5501&quot;, &quot;C-1001&quot;) returns amount 120.0 and the file that holds ORD-5501
+   - lookup_order still raises permission for ORD-5502 with C-1001, and not_found for ORD-5503
+4. Add one line to CLAUDE.md naming extract.py, store.py, ingest.py, app.py and ask.py, and saying to run
+   `uv run test_invoices.py` after ingesting.</pre></div>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c8">Copy command</button></div><pre id="c8">uv run test_invoices.py</pre></div>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c9">Copy command</button></div><pre id="c9">uv run pytest -q</pre></div>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c10">Copy command</button></div><pre id="c10">uv run test_agent.py</pre></div>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c11">Copy command</button></div><pre id="c11">uv run agent.py &quot;meilin@example.com here. What exactly was in order ORD-5562 and what did I pay?&quot;</pre></div>
+<p class="check"><strong>Checkpoint.</strong> <code>10/10 checks passed</code>, every unit test passes, and <code>test_agent.py</code> still says <strong>9/9</strong>: the agent refunds the $120 lamp, escalates the $780 desk and says the monitor arm has shipped, now reading each order from its invoice. The last run answers with the bedside table ($149) and floor lamp ($135), $284 in total, from <code>inv-062.pdf</code>, an order that was never in <code>backend.json</code>.</p>
+<p>If a check fails, paste this:</p>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p7">Copy prompt</button></div><pre id="p7">test_invoices.py has a failing check. Run uv run test_invoices.py, show me which check fails and why, and fix the
+code, not the check. Then run it again.</pre></div>
+<h2 id="what-you-should-see">What you should see</h2>
+<p>From our run on 5 Dec 2026 (all of it is in <code>sample-output.txt</code>):</p>
+<pre class="plain">$ uv run ingest.py invoice-pdfs
+inv-007.pdf  invoice     ORD-5547  2026-11-09 Hannah Low         1 item(s)    210.00  retries 0  flags: missing_customer_email
+inv-041.pdf  credit_note ORD-5503  2026-10-12 Daniel Koh         1 item(s)     89.00  retries 1  flags: not_an_invoice:credit_note
+inv-087.pdf  invoice     ORD-5573  2026-11-12 Kumar Pillai       22 item(s)  5607.80  retries 0  flags: -
+...
+100 extracted, 0 already stored, 100 documents in the store; 2 flagged, 1 retries, 16.5 s, 121,996 input + 21,825 output tokens</pre>
+<p>We checked all 100 against the answer key we built the PDFs from: <strong>599 of 600 fields right</strong> (99.8%). The one miss is worth a minute of class time. <code>inv-095.pdf</code> prints <code>02.11.2026</code>, Claude wrote <code>2026-02-11</code>, and <strong>validation passed</strong>, because <code>2026-02-11</code> is a perfectly good ISO date. Validation catches the wrong *format*, never the wrong *meaning*. That is why you still sample extractions for human review, by document type and by field, even when the accuracy looks perfect.</p>
+<h2 id="on-the-exam">On the exam</h2>
+<ul><li><strong>Forced tool + nullable fields (4.3).</strong> <code>tool_choice</code> with a named tool guarantees JSON in your schema, but it doesn't make the values true. When a field can be absent, make it nullable, or Claude will fill it with something plausible.</li><li><strong>Retry the format, not the facts (4.4).</strong> Retry with the document, the failed extraction and the specific error when the format is wrong. When the data isn't in the document, a retry only invites a guess: leave it null and route it to a human (simulator Lab 22).</li><li><strong>100 documents nobody is waiting for (4.5).</strong> The Message Batches API costs half as much and returns within 24 hours. It suits the first pass; the few that fail validation go into a second, smaller batch with their errors. It doesn't suit anything a person is waiting for.</li><li><strong>Exact ids use filters; meaning uses similarity.</strong> <code>lookup_order</code> finds ORD-5501 with a metadata filter, not an embedding. <code>ask.py</code> uses similarity for the words and a filter for the month.</li></ul>
+<h2 id="run-it">Run it</h2>
+<p>From your project folder. Run them yourself in a terminal, or paste one into your coding tool's chat as "Run: &lt;command&gt; and show me the output."</p>
+<div class="tw"><table><tr><th>What</th><th>Command</th></tr><tr><td>Extract one PDF, no store</td><td><code>uv run extract.py invoice-pdfs/inv-074.pdf</code> (the order block is printed sideways)</td></tr><tr><td>Ingest a folder (skips PDFs already stored)</td><td><code>uv run ingest.py invoice-pdfs</code></td></tr><tr><td>The upload page</td><td><code>uv run app.py</code>, then <a href="http://localhost:8000">http://localhost:8000</a></td></tr><tr><td>Ask a question</td><td><code>uv run ask.py &quot;your question&quot;</code></td></tr><tr><td>The ten live checks</td><td><code>uv run test_invoices.py</code></td></tr><tr><td>Unit tests, then the agent's nine live checks</td><td><code>uv run pytest -q</code>, then <code>uv run test_agent.py</code></td></tr><tr><td>Start again with an empty store</td><td>delete the <code>invoice_store/</code> folder, then ingest again</td></tr></table></div>
+<p><strong>Try this.</strong> Ask <code>uv run ask.py &quot;What did Chen Yu buy?&quot;</code>. One of his four invoices, <code>inv-074.pdf</code>, prints his name in capitals and the order block sideways; the answer still lists it: ORD-5539, a S$1,890 sofa.</p>
+<h2 id="explain-it-back-with-your-trainer">Explain it back (with your trainer)</h2>
+<ul><li><strong>1.</strong> <code>inv-007.pdf</code> has no customer email, yet its footer prints <code>accounts@orderly.example.com</code>. What stopped Claude from using it: the schema, <code>validate()</code>, or both?</li><li><strong>2.</strong> Why does the credit note's negative price get a retry, while the missing email doesn't?</li><li><strong>3.</strong> <code>lookup_order</code> filters on <code>order_id</code> and <code>document_type</code>. What would go wrong if it used <code>collection.query</code> with the order id as the query text?</li><li><strong>4.</strong> Validation passed on <code>inv-095.pdf</code> with the wrong month. What would catch that in production?</li></ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="tw"><table><tr><th>You see</th><th>Fix prompt</th></tr><tr><td><code>Cannot convert Python object to MetadataValue</code></td><td>"Chroma metadata takes no None and no lists: store absent values as "" and items as a JSON string (AGENTS.md)."</td></tr><tr><td><code>temperature: Extra inputs are not permitted</code></td><td>"Haiku 5.5 rejects temperature, top_p and top_k. Remove them."</td></tr><tr><td>The first ingest seems to hang</td><td>Chroma is downloading its embedding model (about 80 MB). Wait; it happens once.</td></tr><tr><td><code>Address already in use</code> on port 8000</td><td>Stop the other <code>app.py</code> with Ctrl+C, or: "Run the app on port 8001."</td></tr><tr><td>The upload page shows nothing after Upload</td><td>"Start ingest_folder in a background thread and make the page refresh every 3 seconds while it runs."</td></tr><tr><td><code>Could not connect to tenant default_tenant</code> while uploading</td><td>"Open the Chroma PersistentClient once in store.py and reuse it (lru_cache)."</td></tr><tr><td>The upload page gives error 500: <code>&#x27;builtin_function_or_method&#x27; object is not iterable</code></td><td>"In the template, write r['items'], not r.items: Jinja reads r.items as the dict method."</td></tr><tr><td><code>ask.py</code> finds nothing for a month</td><td>"Put today's date in the ask.py system prompt."</td></tr><tr><td>An email that isn't in the PDF</td><td>"The customer_email field must be null when the document prints none. Never use Orderly's own address."</td></tr><tr><td><code>pytest</code> fails on <code>lookup_order</code> tests</td><td>Run <code>uv run ingest.py invoice-pdfs</code> first: the tests read the store.</td></tr><tr><td><code>test_agent.py</code> no longer says 9/9</td><td>"lookup_order must still return status, damage_photo and eta from backend.json, and keep the ToolFailure categories."</td></tr></table></div>
+<p class="next"><a href="lab.html?n=25">Next lab: Lab 25 &#9654;</a></p>
+<p class="note">7 prompts and 11 terminal commands on this page. Built from the lab's README.md.</p>
+</main>
+<footer class="powered-by">Powered by <a href="https://www.tertiaryinfotech.com/" target="_blank" rel="noopener">Tertiary Infotech Academy Pte Ltd</a></footer>
+<script>
+function fallbackCopy(text){const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(t);return ok}
+document.querySelectorAll('.copy').forEach(b=>{b.dataset.label=b.textContent;b.addEventListener('click',async()=>{
+  const text=document.getElementById(b.dataset.for).innerText; let ok=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true}}catch(e){}
+  if(!ok) ok=fallbackCopy(text);
+  b.textContent=ok?'Copied ✓':'Press Ctrl+C'; b.classList.add('done');
+  if(!ok){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.for));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  setTimeout(()=>{b.textContent=b.dataset.label;b.classList.remove('done')},1800);
+})});
+</script></body></html>

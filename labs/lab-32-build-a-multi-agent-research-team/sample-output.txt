@@ -1,0 +1,115 @@
+$ uv run test_research.py      (runs on the sample data in sources.json: needs no Firecrawl key, uses no credits)
+Scenario 1 · the narrow first plan (RULE_1_NARROW) on the sample data
+
+
+Coordinator turn 1: stop_reason=tool_use, 4 delegation(s)
+  -> search: 'Research topic: Impact of AI on creative industries. Your subtask: AI in digital art creat' (2 tool calls)
+       search_web({"query": "generative AI digital art creation artists survey adoption income"}) ok
+       search_web({"query": "AI art copyright lawsuit artists licensing 2024 2025"}) ok
+  -> search: 'Research topic: Impact of AI on creative industries. Your subtask: AI in graphic design. F' (2 tool calls)
+       search_web({"query": "AI in graphic design adoption productivity freelance demand"}) ok
+       search_web({"query": "generative AI graphic designers jobs survey 2025"}) ok
+  -> search: 'Research topic: Impact of AI on creative industries. Your subtask: AI in photography. Find' (2 tool calls)
+       search_web({"query": "AI in photography professional photographers income 2024 survey"}) ok
+       search_web({"query": "AI generated images stock photo market authenticity labeling photography"}) ok
+  -> documents: 'Read these two documents and extract every finding relevant to the impact of AI on creativ' (2 tool calls)
+       read_document({"name": "Halden-Rao-2026-Journal-of-Creative-Economies.pdf"}) ok
+       read_document({"name": "BrightCanvas-Customer-Benchmark-2026.pdf"}) ok
+  (4 subagent(s) in 6s)
+
+Coordinator turn 2: stop_reason=tool_use, 1 delegation(s)
+  -> synthesis: 'Research topic: Impact of AI on creative industries. Combine the findings below into one J' (0 tool calls)
+  (1 subagent(s) in 12s)
+
+Coordinator turn 3: stop_reason=tool_use, 1 delegation(s)
+  -> report: 'Write the final cited report on the research topic "Impact of AI on creative industries", ' (0 tool calls)
+  (1 subagent(s) in 10s)
+
+Coordinator turn 4: stop_reason=end_turn, 0 delegation(s)
+
+--- checks, Scenario 1 (the narrow plan) ---
+PASS  every subagent completed: each returned its JSON and no tool call failed
+PASS  yet the coverage check flags music, writing and film as never searched
+
+Scenario 2 · the team's rule 1 on the same sample data
+
+
+Coordinator turn 1: stop_reason=tool_use, 7 delegation(s)
+  -> search: 'Research topic: Impact of AI on creative industries. Your subarea: MUSIC AND AUDIO (record' (2 tool calls)
+       search_web({"query": "AI music streaming platforms generated tracks economic impact musicians labels"}) ok
+       search_web({"query": "AI music copyright lawsuit training data voice cloning likeness"}) ok
+  -> search: 'Research topic: Impact of AI on creative industries. Your subarea: WRITING, PUBLISHING, JO' (2 tool calls)
+       search_web({"query": "AI impact on writers, translators, publishing and journalism surveys 2024 2025"}) ok
+       search_web({"query": "AI copyright lawsuit authors training data books court ruling"}) ok
+  -> search: 'Research topic: Impact of AI on creative industries. Your subarea: FILM, TELEVISION, ANIMA' (2 tool calls)
+       search_web({"query": "AI film television WGA SAG-AFTRA AI provisions"}) ERROR timeout
+       search_web({"query": "generative AI animation VFX studio adoption production costs jobs"}) ERROR timeout
+  -> search: 'Research topic: Impact of AI on creative industries. Your subarea: VISUAL ARTS, ILLUSTRATI' (2 tool calls)
+       search_web({"query": "AI image generators visual artists lawsuit Andersen v. Stability AI Getty v. Stability"}) ok
+       search_web({"query": "stock photography AI generated images marketplace photographers illustrators design agencies survey"}) ok
+  -> search: 'Research topic: Impact of AI on creative industries. Your subarea: VIDEO GAMES, ADVERTISIN' (2 tool calls)
+       search_web({"query": "AI in video game development survey layoffs generative assets"}) ok
+       search_web({"query": "generative AI advertising agency creative production and fashion design tools"}) ok
+  -> search: 'Research topic: Impact of AI on creative industries. Your subarea: CROSS-CUTTING ECONOMICS' (2 tool calls)
+       search_web({"query": "generative AI creative workers employment earnings economics report 2024 2025"}) ok
+       search_web({"query": "AI copyright training data policy EU AI Act transparency Copyright Office UK consultation"}) ok
+  -> documents: 'Read these two documents fully and extract every finding relevant to the impact of AI on c' (2 tool calls)
+       read_document({"name": "Halden-Rao-2026-Journal-of-Creative-Economies.pdf"}) ok
+       read_document({"name": "BrightCanvas-Customer-Benchmark-2026.pdf"}) ok
+  (7 subagent(s) in 7s)
+
+Coordinator turn 2: stop_reason=tool_use, 1 delegation(s)
+  -> synthesis: 'Topic: Impact of AI on creative industries. Combine the findings below into one synthesis ' (0 tool calls)
+  (1 subagent(s) in 14s)
+
+Coordinator turn 3: stop_reason=tool_use, 1 delegation(s)
+  -> report: 'Write the final cited report on the topic "Impact of AI on creative industries" using the ' (0 tool calls)
+  (1 subagent(s) in 11s)
+
+Coordinator turn 4: stop_reason=end_turn, 0 delegation(s)
+
+--- checks, Scenario 2 (rule 1) ---
+PASS  a search ran for every sector: music, writing, film, visual arts
+PASS  two or more searches ran in parallel (same coordinator turn)
+PASS  every subagent used only its own tools
+PASS  the synthesis task carried the findings (3+ source URLs pasted in)
+PASS  the report task carried the synthesis (3+ source URLs pasted in)
+PASS  every source in report.json exists in sources.json
+PASS  the report cites sources from 3+ sectors
+PASS  the report lists the film search failure as a gap
+
+10/10 checks passed
+
+
+==========================================================================================
+LIVE CHECK against Firecrawl's MCP server, 5 Dec 2026 (https://mcp.firecrawl.dev/v2/mcp)
+We ran these WITHOUT an API key, on Firecrawl's keyless access, to check the client code.
+In class each learner uses their OWN free key from firecrawl.dev, in .env as FIRECRAWL_API_KEY.
+==========================================================================================
+
+1. list_tools on the server (first 150 characters of each description):
+TOOL firecrawl_scrape | Scrape one URL and return its content: markdown by default, or HTML, links, screenshots or branding data. Use it when the request identifies a page an
+TOOL firecrawl_search | Use this when you need current or specific information from the web: recent events, latest releases and versions, prices, people and companies, statis
+TOOL firecrawl_parse | Parse one supported document into markdown, HTML, links, summary, targeted answers, or JSON matching a schema. Supported inputs include common HTML, P
+
+2. One search subagent (agents.py run_subagent "search"), its only tool firecrawl_search from that server:
+  firecrawl_search {'query': 'AI in music production impact on creative industries survey report', 'objective': 'Find recent surveys or industry reports on how AI is affecting music production and creative industries.', 'limit': 5} ok 5 results
+  firecrawl_search {'query': 'generative AI music creators income jobs study 2024 2025', 'objective': 'Find studies or official data on the economic impact of generative AI on musicians and creative workers.', 'limit': 5} ok 5 results
+```json
+{
+  "area": "AI in music production",
+  "findings": [
+    {
+      "claim": "A CISAC-commissioned global economic study estimates that by 2028, 24% of music creator revenues will be at risk from generative AI, as the market for Gen AI music and audiovisual content rises to €64 billion.",
+      "source_url": "https://www.cisac.org/Newsroom/news-releases/global-economic-study-shows-human-creators-future-risk-generative-ai",
+      "source_title": "Global economic study shows human creators' future at risk from generative AI",
+      "published": "2 Dec 2024"
+    },
+    {
+      "claim": "UNESCO's Re|Shaping Policies for Creativity monitoring report, covering more than 120 countries, warns that generative AI is projected to drive significant income losses for artists by 2028.",
+      "source_url": "https://news.un.org/en/story/2026/02/1166989",
+      "source_title": "Artists face steep income decline due to AI, UNESCO finds | UN News",
+      "published": "unknown"
+    },
+    {
+      "claim": "In a UK APPG survey on AI and music, 83% of respondents agreed that if AI has been used to generate a song it must be clearly labelled, and 77% agreed that AI-generated music that fails to ac

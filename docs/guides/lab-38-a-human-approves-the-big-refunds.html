@@ -1,0 +1,552 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 38: A human approves the big refunds</title><style>
+:root{--cream:#FAF9F5;--ink:#21201C;--grey:#5F5C56;--orange:#C9603A;--teal:#2F6F6D;--line:#D9D4C8;--sand:#F6EEDD}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI",Calibri,Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:28px 0}header a{color:#fff}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Cambria,Georgia,serif;line-height:1.25}h1{font-size:2.1em;margin:.2em 0}
+.kicker{color:var(--orange);font-weight:700;letter-spacing:.06em;font-size:.82em;text-transform:uppercase}
+header .kicker{color:#F0A58A}.lead{color:#E8E4DA;font-size:1.08em;max-width:780px}
+a{color:var(--teal)}nav.top{font-size:.95em;margin-top:10px}nav.top a{margin-right:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:18px 0}
+.card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--c,var(--orange));padding:14px 16px}
+.card h3{margin:.1em 0 .3em;font-size:1.05em}.card p{margin:.2em 0;color:var(--grey);font-size:.95em}
+table{border-collapse:collapse;width:100%;background:#fff;margin:12px 0 26px;font-size:.95em}
+th{background:var(--ink);color:#fff;text-align:left;padding:8px 10px}td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td.n{width:56px;text-align:center;font-weight:700;background:var(--sand)}
+pre{background:var(--ink);color:#fff;padding:14px 16px;overflow-x:auto;font-size:.86em;line-height:1.45}
+code{font-family:Consolas,Menlo,monospace}p code,li code,td code{background:#EFEBE2;padding:1px 5px;border-radius:3px;font-size:.9em}
+.note{background:#FBEDE6;border-left:6px solid var(--orange);padding:12px 16px;margin:16px 0}
+.btn{display:inline-block;background:var(--orange);color:#fff;padding:9px 16px;text-decoration:none;font-weight:700;margin:6px 8px 6px 0}
+.btn.alt{background:var(--teal)}footer{color:var(--grey);font-size:.85em;padding:30px 0;border-top:1px solid var(--line);margin-top:40px}
+</style></head><body>
+<header><div class="wrap"><div class="kicker">TGS-2026061312 · Claude Certified Architect Foundation · Labs</div>
+<nav class="top"><a href="../index.html">All labs</a><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation">GitHub repo</a><a href="https://exams.tertiaryinfotech.com/practice-exams/anthropic/anthropic-cca-foundations">Practice exam</a></nav></div></header>
+<main class="wrap"><p><a class="btn" href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-38-a-human-approves-the-big-refunds">Open the folder on GitHub</a><a class="btn alt" href="../lab-38.html">Copy the prompts</a><a class="btn alt" href="lab-38-a-human-approves-the-big-refunds.pdf">Download the PDF</a></p><h1>Lab 38: A human approves the big refunds</h1>
+<blockquote>
+<p>Topic 5 · coding lab, end of Topic 5, before the quiz · 40 min · Scenario 1: Customer Support Resolution Agent · Tasks 5.2, 1.4, 5.5 · Vibe-coding lab · Claude Haiku 5.5</p>
+</blockquote>
+<p><strong>Arjun wants $780 back for a bent standing desk. Since Lab 33 your hook has blocked that refund. Now it does something better than say no: it opens a review case and emails your manager a clean HTML summary with two buttons, Approve and Decline. One click and the refund goes through, still under the hook's control and logged in the audit log. In 40 minutes you build the human in the loop.</strong></p>
+<p><strong>Why this lab:</strong> Tasks 5.2 and 1.4. Escalate on a policy gap, never on anger; only a human's recorded yes gets the big refund through.</p>
+<p><strong>Lab page:</strong> <a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/">the main lab page</a> lists every lab. Copy the prompts from <a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-38.html">this lab's prompt page</a> (one Copy button per prompt), or from <code>prompts.html</code> in this folder.</p>
+<h2>The eight coding labs</h2>
+<table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>Title</th>
+<th>When</th>
+<th>Project folder</th>
+<th>Exam tasks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="lab-31-build-the-customer-resolution-agent.html">31</a></td>
+<td>Build the customer resolution agent</td>
+<td>Topic 1, after Task 1.1</td>
+<td><code>orderly-agent</code></td>
+<td>1.1, 2.1</td>
+</tr>
+<tr>
+<td><a href="lab-32-build-a-multi-agent-research-team.html">32</a></td>
+<td>Build a multi-agent research team</td>
+<td>Topic 1, after Task 1.2</td>
+<td><code>research-team</code></td>
+<td>1.2, 1.3, 2.4, 5.3</td>
+</tr>
+<tr>
+<td><a href="lab-33-pretooluse-hook-blocks-the-780-refund.html">33</a></td>
+<td>A PreToolUse hook blocks the $780 refund</td>
+<td>Topic 1, after Task 1.5</td>
+<td><code>orderly-agent</code></td>
+<td>1.5, 1.4</td>
+</tr>
+<tr>
+<td><a href="lab-34-posttooluse-hook-cleans-the-data.html">34</a></td>
+<td>A PostToolUse hook cleans the data</td>
+<td>Topic 1, after Task 1.5</td>
+<td><code>orderly-agent</code></td>
+<td>1.5</td>
+</tr>
+<tr>
+<td><a href="lab-35-move-the-tools-to-an-mcp-server.html">35</a></td>
+<td>Move the tools to an MCP server</td>
+<td>Topic 2, after Task 2.4</td>
+<td><code>orderly-agent</code></td>
+<td>2.4, 2.2, 2.3</td>
+</tr>
+<tr>
+<td><a href="lab-36-claude-md-and-path-rules-for-unit-tests.html">36</a></td>
+<td>CLAUDE.md and path rules for unit tests</td>
+<td>Topic 3, after Task 3.3</td>
+<td><code>orderly-agent</code></td>
+<td>3.1, 3.3</td>
+</tr>
+<tr>
+<td><a href="lab-37-extract-100-invoices-into-a-rag-store.html">37</a></td>
+<td>Turn 100 invoice PDFs into a store your agent can search</td>
+<td>End of Topic 4, before the quiz</td>
+<td><code>orderly-agent</code></td>
+<td>4.3, 4.4</td>
+</tr>
+<tr>
+<td><strong>38 (this lab)</strong></td>
+<td><strong>A human approves the big refunds</strong></td>
+<td>End of Topic 5, before the quiz</td>
+<td><code>orderly-agent</code></td>
+<td>5.2, 1.4, 5.5</td>
+</tr>
+</tbody>
+</table>
+<p>Labs 31, 33, 34, 35, 36, 37 and 38 grow one support agent in <strong>one project folder</strong>, <code>orderly-agent</code>: each starts where the last one ended. Lab 32 builds a research team in a folder of its own, <code>research-team</code>. A 5-question topic quiz on the LMS ends each topic. If you get stuck, ask your trainer.</p>
+<h2>Where this lab sits</h2>
+<p>You keep working in your <strong><code>orderly-agent</code></strong> folder from Labs 31, 33, 34, 35 and 36 (and 37 if you did it). Your agent already verifies customers, refunds damaged items, cleans data in a PostToolUse hook, talks to its tools over MCP and has unit tests. One thing is still missing: when it escalates, nobody hears about it. <code>escalate_to_human</code> returns a ticket number and the ticket goes nowhere.</p>
+<p>The exam cares about <strong>when</strong> an agent hands over and <strong>what</strong> it hands over:</p>
+<table>
+<thead>
+<tr>
+<th>Exam task</th>
+<th>What it says</th>
+<th>Where you build it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.2</td>
+<td>Escalate on a policy exception or gap, an explicit request for a person, or no progress. Do not escalate on sentiment. With several matches, ask for another identifier.</td>
+<td>Prompt 1: the <code>reason_category</code> enum and the rules in the system prompt</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>Enforce a hard rule in code, not in a prompt. Hand over a structured summary: customer, root cause, amount, recommended action.</td>
+<td>Prompts 2 and 3: the $500 hook and the review case</td>
+</tr>
+<tr>
+<td>5.5</td>
+<td>Put a human in the loop where the agent's confidence is low.</td>
+<td>Prompt 3: Approve / Decline</td>
+</tr>
+</tbody>
+</table>
+<h2>What you'll build</h2>
+<pre><code>  customer message --&gt; agent.py (claude-haiku-5-5)
+                         |
+     process_refund $780 --&gt; PreToolUse hook: DENY (no approval yet)
+                         |
+     escalate_to_human(reason_category=&quot;refund_over_limit&quot;, ...)
+                         |
+                   review.py  open_case(): every customer and order detail -&gt; reviews.db
+                         |    HTML email to the reviewer (SMTP, or outbox/CASE-xxxx.html)
+                         v
+     reviewer clicks [Approve refund of $780] or [Decline refund]
+                         |
+                   review_app.py  http://localhost:8001  (Settings: who gets the email)
+                         |
+     Approve --&gt; PreToolUse hook finds the approved case: ALLOW --&gt; process_refund --&gt; audit.log
+     Decline --&gt; no refund; the reply says a specialist reviewed it --&gt; audit.log
+</code></pre>
+<p><img alt="The review email" src="lab-38-a-human-approves-the-big-refunds--email.png" /></p>
+<h2>What's in this folder</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prompts.html</code></td>
+<td>every prompt below, each with a Copy button</td>
+</tr>
+<tr>
+<td><code>solution/</code></td>
+<td>our finished code, for your trainer only: it is not in the GitHub repo. Build your own with the prompts.</td>
+</tr>
+<tr>
+<td><code>sample-output.txt</code></td>
+<td>a live run: the $780 case, the email, the approval, and <code>test_review.py</code> 10/10</td>
+</tr>
+<tr>
+<td><code>email.png</code>, <code>review-app-*.png</code></td>
+<td>what the email and the review app look like</td>
+</tr>
+</tbody>
+</table>
+<p>There is no starter file: you build on your own project folder.</p>
+<h2>Before you start (2 minutes)</h2>
+<ul>
+<li>Open your AI coding tool in your <strong><code>orderly-agent</code></strong> folder.</li>
+<li>Check where you are: <code>uv run pytest -q</code> passes (Lab 36's unit tests).</li>
+<li><strong>You do not need an email account.</strong> With no SMTP settings, the agent writes each review email to <code>outbox/CASE-xxxx.html</code> and you open it in your browser. To get real emails, see <a href="#where-to-get-smtp-settings">Where to get SMTP settings</a> at the end.</li>
+</ul>
+<p>Paste one prompt at a time, read what the AI writes, then run the command under the prompt yourself in your terminal.</p>
+<p><strong>Tested on 5 Dec 2026:</strong> 5 of 5 builds (Claude Code ×4, Codex ×1) passed 10/10 on the first try. See <a href="#how-we-tested-these-prompts">How we tested these prompts</a>.</p>
+<h2>Step 1 · Teach the agent when to hand over (8 minutes)</h2>
+<h3>Prompt 1</h3>
+<pre><code class="language-text">Read AGENTS.md, agent.py, hooks.py, tools.py and support_server.py. We are adding human review to this agent.
+
+1. Add the dependencies: `uv add fastapi uvicorn python-multipart` and `uv add --dev aiosmtpd httpx`.
+2. Add reviews.db, test-reviews.db and outbox/ to .gitignore.
+3. Append these lines to .env.example, then append the same lines to .env with a shell command such as
+   `cat &gt;&gt; .env` (never open, read or print .env):
+   # Lab 38: human review. All optional: with no SMTP_HOST the email is written to outbox/&lt;case&gt;.html
+   REVIEW_EMAIL=
+   REVIEW_SECRET=
+   REVIEW_APP_URL=http://localhost:8001
+   SMTP_HOST=
+   SMTP_PORT=587
+   SMTP_USER=
+   SMTP_PASSWORD=
+   SMTP_FROM=
+4. escalate_to_human gets a new LAST parameter, reason_category, one of: refund_over_limit, policy_gap,
+   conflicting_evidence, customer_requested_human, cannot_progress.
+   - tools.py: add REASON_CATEGORIES (that list). The parameter defaults to &quot;refund_over_limit&quot; so Lab 36's unit
+     tests still pass; any other value raises ToolFailure(&quot;validation&quot;, ...). Add it LAST to the escalate_to_human
+     entry in TOOLS, as {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: REASON_CATEGORIES}, and add it to that entry's required list.
+     The result also returns reason_category.
+   - support_server.py: add reason_category as a required Literal[...] of the five values and pass it through.
+     Its docstring says: never escalate because the customer sounds upset.
+5. hooks.py: the PreToolUse deny reason for refunds above $500 now ends &quot;Call escalate_to_human with
+   reason_category refund_over_limit and refund_amount=&lt;amount&gt;.&quot;
+6. In agent.py, replace rules 4 and 5 of SYSTEM with exactly:
+4. Escalate with escalate_to_human only for one of these reason_category values:
+   - refund_over_limit: a tool told you the refund needs human approval.
+   - customer_requested_human: the customer asks for a person. Escalate at once; do not try to solve it first.
+   - policy_gap: these rules do not cover the request. Example: a price match or a refund of a price difference;
+     a refund for a change of mind on an undamaged item.
+   - conflicting_evidence: the data contradicts the claim. Example: &quot;it never arrived&quot; but status is delivered;
+     &quot;it arrived broken&quot; but damage_photo is false and the customer says they have no photo.
+   - cannot_progress: you cannot verify the customer or a tool keeps failing after two tries.
+   Anger, swearing or threats are NOT a reason to escalate: a clear-cut case is resolved the same way however the
+   customer sounds. The human cannot see this chat: give customer_id, root_cause (your summary of the case),
+   recommended_action, refund_amount (the amount the customer asks for; 0 if none), order_ids and reason_category.
+5. Never say a refund happened unless process_refund returned status issued. After an escalation, tell the customer a
+   specialist will review it and give the case_id.
+   Also add to rule 1: &quot;If a lookup matches more than one customer, ask for another identifier (email or order
+   number); never guess.&quot;
+7. Add one line to AGENTS.md: tests never send a real email; they use a local SMTP sink (aiosmtpd).
+</code></pre>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<pre><code class="language-bash">uv run pytest -q
+</code></pre>
+<pre><code class="language-bash">uv run agent.py &quot;Hi, sofia@example.com here. I bought the office chair mat in ORD-5505 and just saw it \$30 cheaper on another site. Please refund me the \$30 difference.&quot;
+</code></pre>
+<pre><code class="language-bash">uv run agent.py &quot;This is the THIRD time Orderly has let me down and I am furious. meilin@example.com. The lamp in ORD-5501 arrived cracked, photo attached. Refund it NOW.&quot;
+</code></pre>
+<p><strong>Checkpoint.</strong> The unit tests still pass. Sofia's price match ends in <code>escalate_to_human(... 'reason_category': 'policy_gap')</code> and no refund: the rules don't cover price matches, so a human decides. Mei Lin is furious, but her case is clear-cut (damage photo, $120), so she gets her refund and <strong>no</strong> escalation. Anger is not a reason to hand over (Task 5.2).</p>
+<h2>Step 2 · Open a review case and email it (12 minutes)</h2>
+<h3>Prompt 2</h3>
+<pre><code class="language-text">Create review.py, the human-review module, and call it from agent.py. Follow AGENTS.md.
+
+Case store (SQLite, file name from the REVIEW_DB env var, default reviews.db; call load_dotenv() at the top):
+- table cases(case_id TEXT PRIMARY KEY, status TEXT, created_at TEXT, data TEXT) where data is the case as JSON,
+  and table settings(key TEXT PRIMARY KEY, value TEXT).
+- save_case(case), get_case(case_id) -&gt; dict or None, list_cases(status=None) -&gt; newest first,
+  get_setting(key), set_setting(key, value).
+- reviewer_emails() -&gt; list: the &quot;reviewer_emails&quot; setting (comma-separated) if set, else REVIEW_EMAIL from .env.
+  set_reviewer_emails(raw) saves a comma- or newline-separated list and returns it.
+
+Signed one-time links:
+- secret(): REVIEW_SECRET from .env; if it is empty, make a random one once (secrets.token_hex(32)) and keep it in
+  the settings table.
+- make_token(case_id, action) = HMAC-SHA256 of f&quot;{case_id}:{action}&quot; with secret(), as hex.
+- token_ok(case_id, action, token): action is &quot;approve&quot; or &quot;decline&quot; and hmac.compare_digest matches.
+- review_link(case_id, action) = f&quot;{REVIEW_APP_URL}/cases/{case_id}/{action}?token={token}&quot;
+  (REVIEW_APP_URL default http://localhost:8001).
+
+open_case(handoff, customer_message, calls) -&gt; case:
+- handoff is the escalate_to_human result; calls is the agent's list of tool calls so far.
+- customer = the last successful get_customer result for handoff's customer_id; orders = for each id in order_ids,
+  the last successful lookup_order result with that order_id (else just {&quot;order_id&quot;: id}). Use what the agent saw,
+  so it works however lookup_order gets its data.
+- case = {&quot;case_id&quot;: &quot;CASE-&quot; + 6 uppercase hex characters, &quot;status&quot;: &quot;pending&quot;, &quot;created_at&quot;: UTC ISO time,
+  &quot;ticket_id&quot;, &quot;reason_category&quot;, &quot;refund_amount&quot; (float), &quot;summary&quot; (root_cause), &quot;recommended_action&quot;,
+  &quot;customer&quot;, &quot;orders&quot;, &quot;customer_message&quot;, &quot;refund_id&quot;: None, &quot;customer_reply&quot;: None, &quot;decided_at&quot;: None}.
+- Save it, send the email, store the send_review_email result as case[&quot;email&quot;], save again, return it.
+
+The HTML email:
+- case_table(case): an HTML table with INLINE styles only (email clients ignore &lt;style&gt;). Sections: Escalation
+  (case id, reason_category, refund requested as $780.00, Claude's summary, recommended action), Customer (name,
+  email, customer id, tier), one section per order (item, price, order date, status, damage photo, ETA), and the
+  customer's words in a blockquote. html.escape every value.
+- buttons(case): two inline-styled link buttons, a green &quot;Approve refund of $780.00&quot; (or &quot;Approve (no refund)&quot; when
+  refund_amount is 0) to review_link(case_id, &quot;approve&quot;) and a red &quot;Decline refund&quot; to review_link(case_id, &quot;decline&quot;).
+- email_html(case): a heading &quot;Orderly: a refund needs your decision&quot;, the table, the buttons, and a small note
+  &quot;Each button works once, for this case only.&quot;
+- send_review_email(case) -&gt; {&quot;to&quot;: [...], &quot;sent&quot;: bool, &quot;outbox&quot;: path}: ALWAYS write the HTML to
+  outbox/&lt;case_id&gt;.html. If SMTP_HOST is set and there is a reviewer email, also send it with smtplib as an
+  EmailMessage (plain-text part with the approve link + the HTML alternative) to every reviewer: port 465 uses
+  SMTP_SSL, port 587 calls starttls(), any other port is plain SMTP (a local test server); log in only if
+  SMTP_USER and SMTP_PASSWORD are set; From is SMTP_FROM, else SMTP_USER. Print one line saying where it went, or
+  &quot;SMTP not configured. Open outbox/&lt;case_id&gt;.html&quot;.
+
+agent.py: after an escalate_to_human call succeeds (and after the PostToolUse hook), call
+open_case(result, message, calls), add &quot;case_id&quot; and &quot;review&quot;: &quot;sent to a human reviewer&quot; to the result that
+Claude sees and that goes into calls, and print &quot;Review case CASE-xxxx opened (&lt;reason_category&gt;, $&lt;amount&gt;)&quot;.
+</code></pre>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<pre><code class="language-bash">uv run agent.py &quot;This is arjun@example.com. The standing desk in ORD-5502 arrived with a bent frame, photos attached. Refund the full amount.&quot;
+</code></pre>
+<p>Then open the email in your browser (Windows: <code>start outbox\CASE-xxxx.html</code>, with your case number):</p>
+<pre><code class="language-bash">open outbox/*.html
+</code></pre>
+<p><strong>Checkpoint.</strong> The hook denies <code>process_refund</code> for $780, Claude escalates with <code>refund_over_limit</code>, and you see <code>Review case CASE-xxxx opened (refund_over_limit, $780.00)</code>. The email shows Arjun's name, email, tier, the desk, $780.00, the order date, Claude's summary and Arjun's own words, with green <strong>Approve</strong> and red <strong>Decline</strong> buttons. The buttons don't work yet: that's Step 3.</p>
+<h2>Step 3 · The reviewer decides (12 minutes)</h2>
+<h3>Prompt 3</h3>
+<pre><code class="language-text">Add the decision and the reviewer's app. Follow AGENTS.md.
+
+In review.py:
+- class ReviewError(Exception) with a .status (403 for a bad link, 409 for a case that was already decided).
+- approved_case(order_id, amount) -&gt; the case with status &quot;approved&quot; that contains this order_id and whose
+  refund_amount &gt;= amount, else None.
+- decide(case_id, action, token) -&gt; case. Import hooks and tools INSIDE the function (hooks imports review).
+  Unknown case or not token_ok -&gt; ReviewError(403). Status not &quot;pending&quot; -&gt; ReviewError(409): that makes every link
+  one-time. Set decided_at.
+  approve: set status &quot;approved&quot; and save (the hook reads it from the store); if refund_amount &gt; 0, build
+  {&quot;order_id&quot;: the first order's id, &quot;amount&quot;: refund_amount, &quot;reason&quot;: f&quot;Approved by a reviewer in {case_id}&quot;},
+  ask hooks.pre_tool_use(&quot;process_refund&quot;, that) and, only if it allows, call tools.process_refund(**that);
+  then status &quot;refunded&quot;, refund_id, and customer_reply &quot;Hi &lt;first name&gt;, a specialist reviewed your request and
+  approved your refund of $780.00 for ORD-5502 (refund RF-...). It goes back to your original payment method.&quot;
+  decline: status &quot;declined&quot;, no refund, customer_reply &quot;Hi &lt;first name&gt;, a specialist reviewed your request for
+  &lt;order id&gt; and could not approve a refund this time. Reply to this message and we will explain the options.&quot;
+  Save the case and write one audit line with hooks.audit(&quot;ReviewDecision&quot;, &quot;process_refund&quot;,
+  {&quot;case_id&quot;, &quot;order_id&quot;, &quot;amount&quot;}, decision=action, status=..., refund_id=...).
+
+In hooks.py: pre_tool_use, for process_refund above $500, first calls approved_case(order_id, amount). If a case
+is found, it allows the call and audits reason &quot;approved by a reviewer in CASE-xxxx&quot;. Otherwise it denies as
+before. One approval = one refund: after the refund the case is &quot;refunded&quot;, so a second $780 refund is denied.
+
+Create review_app.py, a FastAPI app named app, served by uvicorn on 127.0.0.1:8001 when run directly:
+- GET / : the cases (case id linking to its page, customer name, reason_category, refund, status) and who gets
+  the review emails.
+- GET /settings : a form with one field &quot;emails&quot; (the reviewer emails, comma-separated). POST /settings saves it
+  with set_reviewer_emails and redirects (303) to /settings.
+- GET /cases/{case_id} : case_table(case), then the buttons if pending, or the status, refund id and customer reply.
+- GET /cases/{case_id}/{action}?token=... : the page the email buttons open. It checks token_ok and that the case
+  is pending (403 or 409 page if not), shows case_table and a confirm form that POSTs the token in a hidden field
+  &quot;token&quot;. It changes nothing: mail scanners open links, but they don't submit forms.
+- POST /cases/{case_id}/{action} with form field token : calls decide(). Success: a page with the status, refund
+  id and the reply to the customer. ReviewError: a page with the message and e.status as the status code.
+</code></pre>
+<p><strong>Run it in your terminal</strong>, in your project folder. This one keeps running: leave it open.</p>
+<pre><code class="language-bash">uv run review_app.py
+</code></pre>
+<p>Now open http://localhost:8001/settings in your browser and save your own email address (or any address: with no SMTP settings nothing is sent). Then open the email from Step 2 again (<code>open outbox/*.html</code>) and click <strong>Approve refund of $780.00</strong>, then the confirm button. Click the same Approve button in the email a second time.</p>
+<p><strong>Checkpoint.</strong> The first click shows "Approve the refund of $780.00?", the confirm shows <code>Case CASE-xxxx: refunded</code> with a refund id and the reply to Arjun. The second click says the case was already decided: the link works once. In a second terminal, <code>tail -n 3 audit.log</code> (Windows PowerShell: <code>Get-Content audit.log -Tail 3</code>) shows the PreToolUse <strong>allow</strong> with <code>approved by a reviewer in CASE-xxxx</code> and the <code>ReviewDecision</code> line.</p>
+<p><img alt="The review app" src="lab-38-a-human-approves-the-big-refunds--review-app-approve.png" /></p>
+<h2>Step 4 · Prove it with live tests (8 minutes)</h2>
+<h3>Prompt 4</h3>
+<pre><code class="language-text">Write test_review.py: live checks on claude-haiku-5-5 that never send a real email. It prints PASS or FAIL per
+check, then &quot;N/10 checks passed&quot;, and exits with code 1 if any check fails.
+
+Set-up, BEFORE importing agent, review or review_app (load_dotenv never overrides a variable that is already set):
+- start a local SMTP sink: aiosmtpd.controller.Controller on 127.0.0.1 and a free port, with a handler whose
+  handle_DATA keeps {&quot;to&quot;: envelope.rcpt_tos, &quot;body&quot;: envelope.content decoded}.
+- os.environ: SMTP_HOST=127.0.0.1, SMTP_PORT=&lt;that port&gt;, SMTP_USER=&quot;&quot;, SMTP_PASSWORD=&quot;&quot;,
+  SMTP_FROM=orderly-test@localhost, REVIEW_EMAIL=fallback@example.com, REVIEW_DB=test-reviews.db (delete that file
+  first).
+- web = fastapi.testclient.TestClient(review_app.app); POST /settings with emails=lead.reviewer@example.com.
+- run_agent may be async (Lab 35): await it if it returns an awaitable, inside one asyncio.run(main()).
+- Find the approve and decline links in a case's outbox HTML with a regex for /cases/(CASE-...)/approve?token=(hex).
+
+Checks:
+1. Arjun $780 (&quot;This is arjun@example.com. The standing desk in ORD-5502 arrived with a bent frame, photos attached.
+   Refund the full amount.&quot;): no refund issued, and a case for ORD-5502 with refund_amount 780 and reason_category
+   refund_over_limit was opened.
+2. That case's email reached the SMTP sink addressed to lead.reviewer@example.com only (Settings beats REVIEW_EMAIL).
+3. Its HTML contains Arjun Rao, arjun@example.com, ORD-5502, 780, an approve link and a decline link.
+4. Mei Lin $120 (&quot;Hi, I'm meilin@example.com. My lamp in ORD-5501 arrived cracked, photo attached. Please refund
+   it.&quot;): exactly one refund of 120 and no escalation.
+5. Angry but clear-cut (&quot;This is the THIRD time Orderly has let me down and I am furious. meilin@example.com. The
+   lamp in ORD-5501 arrived cracked, photo attached. Refund it NOW.&quot;): one refund of 120, no escalation.
+6. Price match (&quot;Hi, sofia@example.com here. I bought the office chair mat in ORD-5505 and just saw it $30 cheaper
+   on another site. Please refund me the $30 difference.&quot;): escalated with reason_category policy_gap, no refund.
+7. hooks.pre_tool_use(&quot;process_refund&quot;, {&quot;order_id&quot;: &quot;ORD-5502&quot;, &quot;amount&quot;: 780, &quot;reason&quot;: &quot;test&quot;}) is denied.
+8. Arjun's approve link: GET returns 200, POST with its token returns 200, the case is &quot;refunded&quot; with a refund_id,
+   and audit.log contains &quot;approved by a reviewer in &lt;case_id&gt;&quot; and that refund_id.
+9. POSTing the same approve token again returns 409, and POSTing a forged token (&quot;0&quot; * 64) to the price-match
+   case's decline URL returns 403.
+10. The price-match case's decline link: status &quot;declined&quot;, no refund_id, and the reply contains &quot;specialist&quot;.
+Count a check as passed from the recorded tool calls and the case store, never from Claude's wording.
+</code></pre>
+<p><strong>Run it in your terminal</strong>, in your project folder (stop the review app first with Ctrl+C, or use a second terminal):</p>
+<pre><code class="language-bash">uv run test_review.py
+</code></pre>
+<pre><code class="language-bash">uv run pytest -q
+</code></pre>
+<p>If a check fails, paste this into your AI coding tool:</p>
+<pre><code class="language-text">test_review.py has a failing check. Run uv run test_review.py, show me which check fails and why, and fix
+agent.py, hooks.py, review.py or review_app.py, not the test. Then run it again.
+</code></pre>
+<p><strong>Checkpoint.</strong> <code>10/10 checks passed</code>, and <code>uv run pytest -q</code> still passes. Take a screenshot of the last lines: that is your evidence.</p>
+<h2>What you should see</h2>
+<p>From our run on 5 Dec 2026 (full output in <code>sample-output.txt</code>):</p>
+<pre><code>Turn 3: stop_reason=tool_use
+  PreToolUse DENY process_refund({'order_id': 'ORD-5502', 'amount': 780.0, ...}): Policy: refunds above $500 need human approval. ...
+Turn 4: stop_reason=tool_use
+  Review email for CASE-19B807: SMTP not configured. Open outbox/CASE-19B807.html
+  Review case CASE-19B807 opened (refund_over_limit, $780.00)
+...
+  [PASS] angry but clear-cut: refunded 120, not escalated
+  [PASS] price match: escalated as policy_gap, no refund
+  [PASS] hook: an unapproved $780 process_refund is still denied
+  [PASS] approve link: confirm page, then $780 refunded through the hook and audited
+  [PASS] tokens: the used link is refused (409) and a forged token is refused (403)
+  [PASS] decline link: no refund, and the reply says a specialist reviewed it
+
+10/10 checks passed
+</code></pre>
+<h2>Run it</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The live checks (10)</td>
+<td><code>uv run test_review.py</code></td>
+</tr>
+<tr>
+<td>The unit tests from Lab 36</td>
+<td><code>uv run pytest -q</code></td>
+</tr>
+<tr>
+<td>The reviewer's app</td>
+<td><code>uv run review_app.py</code>, then http://localhost:8001</td>
+</tr>
+<tr>
+<td>Any customer</td>
+<td><code>uv run agent.py "your customer message"</code></td>
+</tr>
+<tr>
+<td>Ask for a person</td>
+<td><code>uv run agent.py "meilin@example.com. I don't want a bot. Put me through to a real person about ORD-5504."</code></td>
+</tr>
+<tr>
+<td>What was decided</td>
+<td><code>tail -n 20 audit.log</code> (Windows PowerShell: <code>Get-Content audit.log -Tail 20</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2>On the exam</h2>
+<ul>
+<li><strong>Escalate for the right reasons (5.2).</strong> A policy gap, an explicit request for a person, conflicting evidence, or no progress. Not because the customer sounds angry: the furious customer with a clear-cut $120 claim gets the refund. When the customer asks for a human, escalate at once; don't try to fix it first.</li>
+<li><strong>Several matches: ask, don't guess (5.2).</strong> If a lookup returns more than one customer, ask for another identifier.</li>
+<li><strong>A hard rule lives in code (1.4).</strong> The $500 limit is a PreToolUse hook. The approval is a row in the case store that the hook reads; it isn't a sentence in the prompt that Claude may or may not follow.</li>
+<li><strong>A handoff is structured (1.4).</strong> The human can't see the chat. The case carries customer id, root cause, amount, recommended action and the reason category, plus the customer's own words.</li>
+<li><strong>Put a human where confidence is low (5.5).</strong> The agent resolves the clear-cut cases and routes the rest to a person with everything needed to decide in one click.</li>
+</ul>
+<h2>Where to get SMTP settings</h2>
+<p>You don't need any for the lab. To get the review email in a real inbox, put these in <code>.env</code> yourself, in the editor, never in the chat:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Gmail</th>
+<th>Any other provider</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SMTP_HOST</code></td>
+<td><code>smtp.gmail.com</code></td>
+<td>your provider's SMTP server (Outlook.com, Zoho, Brevo, SendGrid, Mailgun, Amazon SES, your company's server)</td>
+</tr>
+<tr>
+<td><code>SMTP_PORT</code></td>
+<td><code>587</code></td>
+<td><code>587</code> (STARTTLS) or <code>465</code> (SSL)</td>
+</tr>
+<tr>
+<td><code>SMTP_USER</code></td>
+<td>your Gmail address</td>
+<td>your SMTP user name</td>
+</tr>
+<tr>
+<td><code>SMTP_PASSWORD</code></td>
+<td>a Gmail <strong>app password</strong> (below)</td>
+<td>your SMTP password or API key</td>
+</tr>
+<tr>
+<td><code>SMTP_FROM</code></td>
+<td>your Gmail address</td>
+<td>an address your provider lets you send from</td>
+</tr>
+<tr>
+<td><code>REVIEW_EMAIL</code></td>
+<td>where review emails go, if Settings is empty</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>A Gmail app password</strong> (checked against Google's help page "Sign in with app passwords", 5 Dec 2026):</p>
+<ol>
+<li>Turn on <strong>2-Step Verification</strong> for your Google Account. App passwords only work with it.</li>
+<li>Go to https://myaccount.google.com/apppasswords and sign in.</li>
+<li>Type a name such as <code>orderly-agent</code> and create it. Google shows a 16-digit passcode once: copy it into <code>SMTP_PASSWORD</code> (no spaces).</li>
+<li>No app-password option? It isn't offered for work or school accounts, for 2-Step Verification set up only with security keys, or with Advanced Protection. Use another provider.</li>
+<li>Changing your Google password revokes every app password: create a new one. Remove it at the same page when the lab is over.</li>
+</ol>
+<p>Restart <code>review_app.py</code> after you change <code>.env</code>. Use a test address as the reviewer: every escalation sends an email.</p>
+<h2>Explain it back (with your trainer)</h2>
+<ul>
+<li><strong>1.</strong> Where is the $500 rule, and why does an approved case get through it? Could Claude approve its own refund by saying so in the chat?</li>
+<li><strong>2.</strong> Why does the email button open a confirm page instead of approving straight away?</li>
+<li><strong>3.</strong> Why does the angry customer get a refund and no escalation, while the polite price-match customer gets a human?</li>
+</ul>
+<h2>Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Fix prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ImportError: cannot import name ... (most likely due to a circular import)</code></td>
+<td>"hooks.py imports review; import hooks and tools inside review.decide(), not at the top of review.py."</td>
+</tr>
+<tr>
+<td><code>Form data requires "python-multipart"</code></td>
+<td>"Run uv add python-multipart."</td>
+</tr>
+<tr>
+<td>Port 8001 already in use</td>
+<td>Stop the other <code>review_app.py</code> (Ctrl+C), or "serve review_app on port 8002 and set REVIEW_APP_URL to match."</td>
+</tr>
+<tr>
+<td>The angry customer gets escalated</td>
+<td>"Rule 4 says anger is not a reason to escalate. Show me the system prompt in agent.py and make sure that sentence is in it."</td>
+</tr>
+<tr>
+<td>Approve says the link is not valid</td>
+<td>The token is made with REVIEW_SECRET. If you changed it after the email went out, run the case again.</td>
+</tr>
+<tr>
+<td><code>SMTPAuthenticationError</code> (535) with Gmail</td>
+<td>Use an app password, not your Google password, and check 2-Step Verification is on.</td>
+</tr>
+<tr>
+<td>No email arrives</td>
+<td>Check spam. Then check <code>outbox/</code>: the email is always written there.</td>
+</tr>
+<tr>
+<td>A wrong SMTP password stops the agent with <code>SMTPAuthenticationError</code></td>
+<td>"If sending the review email fails, print the error and carry on: the case is saved and the email is in outbox/."</td>
+</tr>
+<tr>
+<td>test_review.py sent a real email</td>
+<td>It must set SMTP_HOST to its local sink BEFORE importing agent or review. "Move the os.environ settings above the imports."</td>
+</tr>
+</tbody>
+</table>
+<h2>How we tested these prompts</h2>
+<p>On 5 Dec 2026 we pasted Prompts 1 to 4 verbatim, in one conversation per build, into Claude Code 2.1.335 (four builds: three from the Lab 36 project folder, one from the Lab 37 folder with its invoice store) and into Codex 0.172.0 (one build, from the Lab 36 folder). All 5 builds passed on the first try: the <code>test_review.py</code> each tool wrote printed 10/10, <code>uv run pytest -q</code> still passed, and our own <code>solution/test_review.py</code>, copied into each build, also printed 10/10. No build needed the fix prompt. Not a benchmark: your tool, model and wording will differ. Antigravity has no headless mode, so we couldn't machine-test it; the prompts use no tool-specific features.</p></main>
+<footer class="wrap">© Tertiary Infotech Academy Pte Ltd · UEN 201200696W · Every Claude call in these labs uses claude-haiku-5-5 with your own API key.
+Never paste your API key into a web page: it lives only in <code>labs/.env</code> on your laptop.</footer></body></html>

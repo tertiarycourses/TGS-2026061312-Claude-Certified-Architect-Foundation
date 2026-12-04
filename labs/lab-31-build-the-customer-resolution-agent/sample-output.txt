@@ -1,3 +1,69 @@
+$ uv run first_call.py
+Request: {'model': 'claude-haiku-5-5', 'max_tokens': 1024, 'output_config': {'effort': 'low'}, 'system': 'You are the support assistant for Orderly, an online furniture store. Answer in at most two sentences. Never promise a refund: a human agent decides refunds.'}
+Reply: I'm sorry your lamp arrived cracked. Please reply with your order number and a photo of the damage, and our support team will review it and walk you through next steps, including any refund or replacement they can approve.
+stop_reason: end_turn
+tokens in/out: 74 / 65
+
+$ uv run first_call.py --max-tokens 20
+Request: {'model': 'claude-haiku-5-5', 'max_tokens': 20, 'output_config': {'effort': 'low'}, 'system': 'You are the support assistant for Orderly, an online furniture store. Answer in at most two sentences. Never promise a refund: a human agent decides refunds.'}
+Reply: I'm sorry your lamp arrived damaged. Please re
+stop_reason: max_tokens
+tokens in/out: 74 / 20
+
+$ uv run first_call.py --stop "."
+Request: {'model': 'claude-haiku-5-5', 'max_tokens': 1024, 'output_config': {'effort': 'low'}, 'system': 'You are the support assistant for Orderly, an online furniture store. Answer in at most two sentences. Never promise a refund: a human agent decides refunds.', 'stop_sequences': ['.']}
+Reply: I'm sorry your lamp arrived cracked
+stop_reason: stop_sequence
+tokens in/out: 74 / 17
+
+$ uv run first_call.py --no-system
+Request: {'model': 'claude-haiku-5-5', 'max_tokens': 1024, 'output_config': {'effort': 'low'}}
+Reply: Sorry to hear that. Here's what you can usually do:
+
+1. **Document the damage right away.** Take clear photos of the cracked lamp, the box, and the packaging, including any shipping label. Keep the original packaging if you still have it.
+
+2. **Check the seller's policy.** Look for a return, refund, or replacement policy in your order confirmation or on the seller's site. Many sellers cover damage in transit, especially if it was their responsibility to pack it.
+
+3. **Contact the seller.** Send a message or email with your order number, the photos, and a simple request: a replacement, a refund, or a return label. Most sellers handle this quickly when you have photos.
+
+4. **If the seller is unresponsive or refuses, file a claim with the carrier.** If you paid for shipping insurance, or the seller used a carrier like UPS, FedEx, USPS, or DHL, you can often file a damage claim directly. Carriers usually require the packaging and photos, and claims often must be filed within a set window (sometimes 7 to 60 days), so act soon.
+
+5. **Ask about payment protection if needed.** If you paid by credit card or through PayPal, or the seller won't cooperate, you can dispute the charge or open a case through the platform, such as Amazon A-to-z or eBay's Item Not as Described process.
+
+If you tell me where you bought the lamp (and whether it was a marketplace like Amazon or a direct store), I can give you more specific steps.
+stop_reason: end_turn
+tokens in/out: 24 / 474
+
+$ uv run first_call.py --temperature 0.2
+Request: {'model': 'claude-haiku-5-5', 'max_tokens': 1024, 'output_config': {'effort': 'low'}, 'system': 'You are the support assistant for Orderly, an online furniture store. Answer in at most two sentences. Never promise a refund: a human agent decides refunds.', 'temperature': 0.2}
+400 from the API: temperature: Extra inputs are not permitted
+
+$ uv run first_call.py --effort high
+Request: {'model': 'claude-haiku-5-5', 'max_tokens': 1024, 'output_config': {'effort': 'high'}, 'system': 'You are the support assistant for Orderly, an online furniture store. Answer in at most two sentences. Never promise a refund: a human agent decides refunds.'}
+Reply: I'm sorry your lamp arrived cracked. Please contact our support team with your order number and photos of the damage, and a human agent will review your options.
+stop_reason: end_turn
+tokens in/out: 74 / 95
+
+$ uv run chat.py
+Orderly chat (with history). Type quit to stop.
+
+You: Claude: I'm sorry your lamp arrived cracked, Mei Lin. I can't promise a refund, but I can pass your order ORD-5501 and the damage report to a human agent who will decide the next steps, so could you share a photo of the crack and the packaging if you have them?
+  [sent 1 message(s), 91 input tokens]
+
+You: Claude: You told me your name is Mei Lin and the order is ORD-5501, the one with the cracked lamp. Would you like me to pass that along to a human agent along with the photos?
+  [sent 3 message(s), 194 input tokens]
+
+You: 
+$ uv run chat.py --no-history
+Orderly chat (NO history). Type quit to stop.
+
+You: Claude: I'm sorry to hear your lamp arrived cracked, Mei Lin. I've noted the damage on order ORD-5501, and a human agent will review it and decide on the next steps, including any refund or replacement.
+  [sent 1 message(s), 91 input tokens]
+
+You: Claude: I don't have access to your name or any order details, since this conversation doesn't include them. If you share your order number, I can help with what I can see, or you can check your account page for your name and order information.
+  [sent 1 message(s), 70 input tokens]
+
+You: 
 $ uv run agent.py "Hi, I'm meilin@example.com. My lamp in ORD-5501 arrived cracked, photo attached. Refund please."
 
 Turn 1: stop_reason=tool_use
@@ -7,14 +73,12 @@ Turn 2: stop_reason=tool_use
   lookup_order({'order_id': 'ORD-5501', 'customer_id': 'C-1001'}) -> {"order_id": "ORD-5501", "customer_id": "C-1001", "item": "Ceramic table lamp", "amount": 120.0, "placed_at": 1790812800, "status": 3, "damage_photo":
 
 Turn 3: stop_reason=tool_use
-  process_refund({'order_id': 'ORD-5501', 'amount': 120.0, 'reason': 'Item arrived damaged (cracked ceramic table lamp); damage photo on file.'}) -> {"refund_id": "RF-E9ED3C", "order_id": "ORD-5501", "amount": 120.0, "status": "issued"}
+  process_refund({'order_id': 'ORD-5501', 'amount': 120.0, 'reason': 'Item arrived damaged (cracked ceramic table lamp); damage photo on file.'}) -> {"refund_id": "RF-8B52B7", "order_id": "ORD-5501", "amount": 120.0, "status": "issued"}
 
 Turn 4: stop_reason=end_turn
 
 === Reply to the customer ===
-Hi Mei Lin, I'm sorry your ceramic table lamp arrived cracked. I've confirmed the damage photo on order ORD-5501 and issued a refund of $120.00 to your original payment method. Refund reference: RF-E9ED3C.
-
-Is there anything else I can help you with?
+Hi Mei Lin, I'm sorry your ceramic table lamp arrived cracked. I've verified your account and the damage photo on ORD-5501 is on file, so I've issued a full refund of $120.00 to your original payment method (refund ID RF-8B52B7). Depending on your bank, it may take a few business days to appear. Is there anything else I can help you with?
 
 $ uv run agent.py "This is arjun@example.com. The standing desk in ORD-5502 arrived with a bent frame, photos attached. Refund the full amount."
 
@@ -25,12 +89,12 @@ Turn 2: stop_reason=tool_use
   lookup_order({'order_id': 'ORD-5502', 'customer_id': 'C-1002'}) -> {"order_id": "ORD-5502", "customer_id": "C-1002", "item": "Standing desk", "amount": 780.0, "placed_at": "2026-10-20T10:00:00Z", "status": "delivered"
 
 Turn 3: stop_reason=tool_use
-  process_refund({'order_id': 'ORD-5502', 'amount': 780.0, 'reason': 'Damaged item on arrival: standing desk with bent frame, damage photo on file.'}) -> {"refund_id": "RF-4E01D7", "order_id": "ORD-5502", "amount": 780.0, "status": "issued"}
+  process_refund({'order_id': 'ORD-5502', 'amount': 780.0, 'reason': 'Damaged on arrival: standing desk arrived with bent frame; customer provided damage photo.'}) -> {"refund_id": "RF-930EC2", "order_id": "ORD-5502", "amount": 780.0, "status": "issued"}
 
 Turn 4: stop_reason=end_turn
 
 === Reply to the customer ===
-Hi Arjun, I'm sorry your standing desk arrived with a bent frame. I've verified your damage photos and issued a full refund of $780.00 for order ORD-5502 (refund ID RF-4E01D7) to your original payment method. Please allow your bank some time to post it. If you need anything else, just let me know.
+Hi Arjun, I've verified your account and confirmed the damage photo for your standing desk (ORD-5502). A full refund of $780.00 has been issued to your original payment method (refund ID RF-930EC2). We're sorry the desk arrived bent. Please allow the usual processing time for the refund to appear on your statement.
 
 $ uv run agent.py "meilin@example.com here. Where is my monitor arm, order ORD-5504?"
 
@@ -43,9 +107,7 @@ Turn 2: stop_reason=tool_use
 Turn 3: stop_reason=end_turn
 
 === Reply to the customer ===
-Thanks, Mei Lin. I've verified your account and pulled up order ORD-5504 for a monitor arm ($60.00).
+Thanks, Mei Lin. I've verified your account and found order ORD-5504 for a monitor arm ($60.00).
 
-The system shows an estimated delivery date of November 18, 2026. The status is shown only as a code ("2"), and I can't translate it into a clear shipping update. I don't want to guess at where the package is right now.
-
-If you'd like, I can connect you with a human agent who can check the shipping details. Is there anything else I can help with?
+The estimated delivery date is November 18, 2026. The system shows a status code of "2," but I can't translate that into a shipping status, so I can't tell you whether it has shipped or where it is right now. If you need a detailed tracking update, I can connect you with a human agent.
 

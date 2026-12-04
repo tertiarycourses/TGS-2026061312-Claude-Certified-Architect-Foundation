@@ -1,12 +1,12 @@
 # Lab 1: Watch one refund go round the loop
-> Day 1 · Topic 1: Agentic Architecture & Orchestration · Task statement 1.1 · Simulator 1: Customer Support Resolution Agent · About 15 minutes · Claude Haiku 5.5
+> Simulator lab · Topic 1: Agentic Architecture & Orchestration · Task statement 1.1 · Simulator 1: Customer Support Resolution Agent · About 15 minutes · Claude Haiku 5.5
 
 ## Goal
 Task statement 1.1: **Design and implement agentic loops for autonomous task execution.** You answer one exam-style question, then run the Customer Support Resolution Agent simulator once and watch the right answer work with a real Claude call.
 
 ## Open this lab
 
-- **The main lab page:** [https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/). It lists all 30 Day 1 labs, the two Day 2 bonus topics (Labs 31–35) and the practice exam, and holds the API key box.
+- **The main lab page:** [https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/). It lists the 30 simulator labs and the coding labs (31–38) under their topics, plus the practice exam, and holds the API key box.
 - **Run it live in your browser (nothing to install):** open [https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab.html?n=1](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab.html?n=1), paste your Anthropic API key into the sidebar once, then press **Simulate it live**. Every call uses `claude-haiku-5-5`. The scenario board above the code shows this lab's story as it runs.
 - **Or on the local Python simulator:** start it (double-click `labs/start-labs.command` on Mac or `labs\start-labs.cmd` on Windows), then open [http://localhost:8765/sim1?lab=1](http://localhost:8765/sim1?lab=1).
 - **In a terminal, one click:** double-click `run-lab.command` (Mac) or `run-lab.cmd` (Windows) in this folder. It runs `uv run support_agent.py --case CS-01` from `simulators/simulator-1-customer-support`.
@@ -26,7 +26,7 @@ A customer writes in: the ceramic lamp in ORD-5501 arrived cracked, and they wan
 Pick your answer before you run anything. The answer and the reasoning are at the end, under **Check your answer**.
 
 ## Before you start (once per laptop)
-- The course folder is on your laptop (Day 1 setup), and you have an Anthropic API key. It starts with `sk-ant-`.
+- The course folder is on your laptop (course set-up), and you have an Anthropic API key. It starts with `sk-ant-`.
 - The simulators are running. **Windows:** double-click `labs\start-labs.cmd`. **Mac:** double-click `labs/start-labs.command`. The first time, the window asks for your API key and saves it to `labs/.env`. Keep that window open during class.
 - Your browser opens the simulators at http://localhost:8765. If that port is busy the window prints another address, such as http://localhost:8766.
 

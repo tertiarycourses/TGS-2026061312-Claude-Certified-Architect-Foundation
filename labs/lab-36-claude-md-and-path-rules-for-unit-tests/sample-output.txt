@@ -1,0 +1,37 @@
+Lab 36 in Claude Code 2.1.335, 5 Dec 2026 (run 1 of 2). Paths shortened to orderly-agent/.
+
+> /clear
+> Which instruction files (CLAUDE.md, AGENTS.md, rules) are loaded in your context right now? ... (Prompt 2)
+Three instruction files are loaded in my context right now:
+
+1. **`~/.claude/CLAUDE.md`**: your private global rules. (its contents are the tester's own and are left out here)
+2. **`orderly-agent/CLAUDE.md`**: the project memory for the Orderly support agent. It describes `tools.py`, `support_server.py`, `agent.py` and `hooks.py`, and the test commands.
+3. **`orderly-agent/AGENTS.md`**: the project rules. It's loaded because the project `CLAUDE.md` imports it with `@AGENTS.md`. It sets the model (`claude-haiku-5-5`), says data comes only from `backend.json`, requires `uv run`, forbids opening `.env`, pins MCP SDK v2, and bans `print()` in the server.
+
+Nothing else is loaded:
+- **No `.claude/rules/` files** at user or project level.
+- **No skill files.** The skills are only listed by name and one-line description. A skill's `SKILL.md` is read only when that skill is invoked.
+
+> Write unit tests for tools.py in tests/test_tools.py.   (Prompt 3)
+(Claude writes tests/conftest.py and tests/test_tools.py)
+
+$ uv run pytest -q
+........................................................................ [ 94%]
+....                                                                     [100%]
+76 passed in 0.06s
+
+> Read tests/test_tools.py. Then list the instruction files loaded in your context again. ... (Prompt 4)
+I read `tests/test_tools.py`. It matches what I wrote last turn: it starts with the required docstring, imports from `tools` directly, and gets its fixtures from `tests/conftest.py`. Every failure case except `run_tool`'s uses `pytest.raises(ToolFailure)` and checks `errorCategory`.
+
+**Instruction files loaded now:**
+
+1. `~/.claude/CLAUDE.md`: your global user rules.
+2. `orderly-agent/CLAUDE.md`: the project memory.
+3. `orderly-agent/AGENTS.md`: the project rules, imported by `@AGENTS.md` in the project `CLAUDE.md`.
+4. **`orderly-agent/.claude/rules/testing.md`**: new.
+
+**Why `testing.md` loaded when it did:** it's a path-scoped rule. Its first line says the rules "load only when you work on files under tests/". The first three files load when the session starts. This one waits until a file under `tests/` is touched.
+
+It came in last turn, right after my first write of `tests/test_tools.py`. That's why my first draft broke its conventions and I had to rewrite it. Reading the file again this turn didn't load anything new, because the rule was already in context.
+
+I only see the rule's text, not whatever setting tells Claude Code which paths trigger it. So "files under tests/" comes from the rule's own wording, not from a setting I can see.

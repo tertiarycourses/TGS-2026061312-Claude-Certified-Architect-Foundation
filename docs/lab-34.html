@@ -21,39 +21,42 @@ pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-s
 .copy{font:600 13.5px system-ui,sans-serif;background:var(--teal);color:#fff;border:0;border-radius:7px;padding:7px 14px;cursor:pointer}
 .cmd{border-color:var(--ink)} .cmd .bar{background:#2B2A26;color:#E8E4DA} .cmd pre{background:#21201C;color:#F4F1EA}
 .cmd .copy{background:var(--orange)} .cmd .copy:hover{background:#a94f2f}
+.next{text-align:right;font-weight:700;margin-top:30px} .next a{text-decoration:none}
 .powered-by{text-align:center;color:var(--grey);font-size:13px;padding:18px 16px 28px;border-top:1px solid var(--line)}
 .copy:hover{background:#24585a} .copy:focus-visible{outline:3px solid var(--orange);outline-offset:2px} .copy.done{background:var(--orange)}
 </style></head><body>
-<nav aria-label="Lab sections"><a class="home" href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/">All labs</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-31.html">Lab 31</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-32.html">Lab 32</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-33.html">Lab 33</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-34.html" aria-current=page>Lab 34</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-35.html">Lab 35</a><span>|</span><a href="#before-you-start">Before you start</a><a href="#step-1-add-the-posttooluse-hook-and-an-audit-log-20-minutes">Step 1</a><a href="#step-2-prove-it-with-live-tests-25-minutes">Step 2</a><a href="#stretch-the-same-hooks-in-the-claude-agent-sdk-extra-lab-37">Stretch</a><a href="#troubleshooting">Troubleshooting</a></nav>
+<nav aria-label="Lab sections"><a class="home" href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/">All labs</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-31.html">Lab 31</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-32.html">Lab 32</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-33.html">Lab 33</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-34.html" aria-current=page>Lab 34</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-35.html">Lab 35</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-36.html">Lab 36</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-37.html">Lab 37</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-38.html">Lab 38</a><span>|</span><a href="#before-you-start">Before you start</a><a href="#step-1-add-the-posttooluse-hook-and-an-audit-log-12-minutes">Step 1</a><a href="#step-2-prove-it-with-live-tests-13-minutes">Step 2</a><a href="#stretch-read-the-audit-log-like-an-auditor">Stretch</a><a href="#troubleshooting">Troubleshooting</a></nav>
 <main>
-<div class="links"><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-34-posttooluse-hook-cleans-the-data/README.pdf">Lab PDF</a><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-34-posttooluse-hook-cleans-the-data">Lab folder on GitHub</a><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-34-posttooluse-hook-cleans-the-data/solution">Reference solution</a></div>
-<h1>Lab 34: Vibe-code a PostToolUse hook that cleans the data, then prove the agent works</h1>
-<p class="note">Day 2 · Bonus Topic A · Lab 34 of 4 (one agent, built in four steps) · Scenario 1: Customer Support Resolution Agent · Task statement 1.5 · Vibe-coding lab · Claude Haiku 5.5 · 45 minutes</p>
+<div class="links"><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-34-posttooluse-hook-cleans-the-data/README.pdf">Lab PDF</a><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-34-posttooluse-hook-cleans-the-data">Lab folder on GitHub</a></div>
+<h1>Lab 34: A PostToolUse hook cleans the data</h1>
+<p class="note">Topic 1 · coding lab · after Task 1.5 · Scenario 1: Customer Support Resolution Agent · Task statement 1.5 · Vibe-coding lab · Claude Haiku 5.5 · 30 minutes</p>
 <p><strong>In Lab 31, Mei Lin asked where her monitor arm was, and Claude got <code>&quot;status&quot;: 2</code> and a Unix timestamp. It had to guess. Clean every tool result in code before Claude reads it, log every hook decision, then prove the whole agent with nine live checks.</strong></p>
-<h2 id="bonus-topic-a-one-agent-four-labs">Bonus Topic A: one agent, four labs</h2>
-<div class="tw"><table><tr><th>Lab</th><th>You add</th><th>Exam tasks</th></tr><tr><td>31</td><td>the agentic loop and four tools, with the Anthropic Python SDK</td><td>1.1, 2.1</td></tr><tr><td>32</td><td>an MCP server for the tools; the agent becomes an MCP client</td><td>2.4, 2.2</td></tr><tr><td>33</td><td>a PreToolUse hook that blocks refunds above $500</td><td>1.5, 1.4</td></tr><tr><td><strong>34 (this lab)</strong></td><td>a PostToolUse hook that cleans raw data, and live tests</td><td>1.5</td></tr></table></div>
-<p>Bonus Topic B, Lab 35, builds a multi-agent research team in a project folder of its own.</p>
+<p><strong>Why this lab:</strong> Task 1.5 again, from the other side. A PostToolUse hook rewrites every tool result before Claude reads it, and logs each decision.</p>
+<h2 id="the-eight-coding-labs">The eight coding labs</h2>
+<div class="tw"><table><tr><th>Lab</th><th>Title</th><th>When</th><th>Project folder</th><th>Exam tasks</th></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-31-build-the-customer-resolution-agent/">31</a></td><td>Build the customer resolution agent</td><td>Topic 1, after Task 1.1</td><td><code>orderly-agent</code></td><td>1.1, 2.1</td></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-32-build-a-multi-agent-research-team/">32</a></td><td>Build a multi-agent research team</td><td>Topic 1, after Task 1.2</td><td><code>research-team</code></td><td>1.2, 1.3, 2.4, 5.3</td></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-33-pretooluse-hook-blocks-the-780-refund/">33</a></td><td>A PreToolUse hook blocks the $780 refund</td><td>Topic 1, after Task 1.5</td><td><code>orderly-agent</code></td><td>1.5, 1.4</td></tr><tr><td><strong>34 (this lab)</strong></td><td><strong>A PostToolUse hook cleans the data</strong></td><td>Topic 1, after Task 1.5</td><td><code>orderly-agent</code></td><td>1.5</td></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-35-move-the-tools-to-an-mcp-server/">35</a></td><td>Move the tools to an MCP server</td><td>Topic 2, after Task 2.4</td><td><code>orderly-agent</code></td><td>2.4, 2.2, 2.3</td></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-36-claude-md-and-path-rules-for-unit-tests/">36</a></td><td>CLAUDE.md and path rules for unit tests</td><td>Topic 3, after Task 3.3</td><td><code>orderly-agent</code></td><td>3.1, 3.3</td></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-37-extract-100-invoices-into-a-rag-store/">37</a></td><td>Turn 100 invoice PDFs into a store your agent can search</td><td>End of Topic 4, before the quiz</td><td><code>orderly-agent</code></td><td>4.3, 4.4</td></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-38-a-human-approves-the-big-refunds/">38</a></td><td>A human approves the big refunds</td><td>End of Topic 5, before the quiz</td><td><code>orderly-agent</code></td><td>5.2, 1.4, 5.5</td></tr></table></div>
+<p>Labs 31, 33, 34, 35, 36, 37 and 38 grow one support agent in <strong>one project folder</strong>, <code>orderly-agent</code>: each starts where the last one ended. Lab 32 builds a research team in a folder of its own, <code>research-team</code>. A 5-question topic quiz on the LMS ends each topic. If you get stuck, ask your trainer.</p>
 <h2 id="what-you-ll-build">What you'll build</h2>
 <pre class="plain">  customer message
         |
         v
-  agent.py -- the agentic loop (claude-haiku-5-5), MCP client
+  agent.py -- the agentic loop (claude-haiku-5-5, Anthropic Python SDK)
         |
         +-- PreToolUse hook (hooks.py): BEFORE every tool call
         |     process_refund above $500 -&gt; DENY, escalate instead
         |
-        +-- MCP client == stdio ==&gt; support_server.py (4 tools, raw backend.json data)
+        +-- run_tool -&gt; tools.py (4 tools, raw backend.json data)
         |
         +-- PostToolUse hook (hooks.py): AFTER every tool call, BEFORE Claude reads it
         |     placed_at 1793318400 -&gt; &quot;2026-10-30T00:00:00Z&quot;, status 2 -&gt; &quot;shipped&quot;
         |
         +-- audit.log: one JSON line per hook decision</pre>
-<p>This is the finished agent, the one you watched on Day 1 in Labs 1, 4 and 5, now built by you.</p>
+<p>This is the agent you watched in simulator Labs 1, 4 and 5, now built by you. Lab 35 moves the four tools to an MCP server, and these two hooks go with the agent.</p>
 <h2 id="what-s-in-this-folder">What's in this folder</h2>
-<div class="tw"><table><tr><th>File</th><th>What it is</th></tr><tr><td><code>prompts.html</code></td><td>every prompt below, each with a Copy button</td></tr><tr><td><code>solution/</code></td><td>our finished code, for your trainer. You don't need it: build your own with the prompts.</td></tr><tr><td><code>sample-output.txt</code></td><td>a live run from <code>solution/</code>: the ORD-5504 case, <code>audit.log</code>, then <code>test_agent.py</code> with 9/9 checks</td></tr></table></div>
+<div class="tw"><table><tr><th>File</th><th>What it is</th></tr><tr><td><code>prompts.html</code></td><td>every prompt below, each with a Copy button</td></tr><tr><td><code>solution/</code></td><td>our finished code, for your trainer only: it is not in the GitHub repo. Build your own with the prompts.</td></tr><tr><td><code>sample-output.txt</code></td><td>a live run of <code>test_agent.py</code> from <code>solution/</code>: 9/9 checks</td></tr></table></div>
 <h2 id="before-you-start">Before you start</h2>
-<p>Keep working in your project folder from Lab 33: the $780 refund must be denied and escalated. Stuck? Ask your trainer.</p>
-<h2 id="step-1-add-the-posttooluse-hook-and-an-audit-log-20-minutes">Step 1 · Add the PostToolUse hook and an audit log (20 minutes)</h2>
+<p>Open your <code>orderly-agent</code> project folder from Lab 33: the $780 refund must be denied and escalated. Stuck? Ask your trainer.</p>
+<p><strong>Tested on 5 Dec 2026.</strong> We pasted these exact prompts, the whole series 31 → 33 → 34 → 35 → 36 in one project folder, into Claude Code 2.1.335, two runs. Run 1: <code>test_agent.py</code> passed 9/9 at the end of Lab 34 and again after the move to MCP in Lab 35, <code>tool_choice_demo.py</code> showed all four settings, and Lab 36's tests passed (76 passed), following every rule in <code>testing.md</code>. Run 2: our test harness had created an empty <code>.env</code> before Prompt 1, Lab 31 Prompt 1 treated the empty file as missing and wrote the placeholder line into it, so the Lab 34 test could not reach the API (401, no checks run); once we removed the placeholder, the finished agent passed 9/9 and its 40 unit tests passed. Codex was not run on this version. Not a benchmark: your tool, model and wording will differ. Antigravity has no headless mode, so we couldn't machine-test it; the prompts use no tool-specific features.</p>
+<h2 id="step-1-add-the-posttooluse-hook-and-an-audit-log-12-minutes">Step 1 · Add the PostToolUse hook and an audit log (12 minutes)</h2>
 <h3>Prompt 1</h3>
 <div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p1">Copy prompt</button></div><pre id="p1">Add a PostToolUse hook to hooks.py and wire it into agent.py.
 
@@ -61,19 +64,22 @@ pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-s
   It returns (clean_result, changes), where changes is a list of what it changed.
 - Normalise: a numeric placed_at (Unix seconds) becomes an ISO 8601 UTC string such as 2026-10-01T00:00:00Z;
   a numeric status becomes text (1 pending, 2 shipped, 3 delivered).
-- In agent.py, send Claude the clean result (not the raw one), keep the clean result in the calls list, and print
-  each change, for example &quot;PostToolUse normalised status 2 -&gt; shipped&quot;.
+- In agent.py, call post_tool_use on every result from run_tool that is not an error. Send Claude the clean result
+  (not the raw one), keep the clean result in the calls list, and print each change, for example
+  &quot;PostToolUse normalised status 2 -&gt; shipped&quot;.
 - Both hooks also append one JSON line per decision to audit.log: time, hook name, tool, input, and the decision
   or the changes.</pre></div>
 <p><strong>Run it in your terminal</strong>, in your project folder:</p>
 <div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c1">Copy command</button></div><pre id="c1">uv run agent.py &quot;meilin@example.com here. Where is my monitor arm, order ORD-5504?&quot;</pre></div>
 <p>Then look at the last 4 lines of the audit log (Windows PowerShell: <code>Get-Content audit.log -Tail 4</code>):</p>
 <div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c2">Copy command</button></div><pre id="c2">tail -n 4 audit.log</pre></div>
-<p class="check"><strong>Checkpoint.</strong> <code>PostToolUse normalised placed_at 1793318400 -&gt; 2026-10-30T00:00:00Z</code> and <code>status 2 -&gt; shipped</code>. This time the reply says the monitor arm has <strong>shipped</strong>, with an ETA of 18 November 2026: no guessing. <code>audit.log</code> has a PreToolUse line and a PostToolUse line for every tool call.</p>
-<h2 id="step-2-prove-it-with-live-tests-25-minutes">Step 2 · Prove it with live tests (25 minutes)</h2>
+<p class="check"><strong>Checkpoint.</strong> <code>PostToolUse normalised placed_at 1793318400 -&gt; 2026-10-30T00:00:00Z</code> and <code>status 2 -&gt; shipped</code>. This time the reply says the monitor arm has <strong>shipped</strong>: no guessing. <code>audit.log</code> has a PreToolUse line and a PostToolUse line for every tool call.</p>
+<h2 id="step-2-prove-it-with-live-tests-13-minutes">Step 2 · Prove it with live tests (13 minutes)</h2>
 <h3>Prompt 2</h3>
 <div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p2">Copy prompt</button></div><pre id="p2">Write test_agent.py. It imports run_agent from agent.py, runs three live cases, prints PASS or FAIL for each check,
 and prints a total. Check behaviour from the recorded tool calls, not from Claude&#x27;s wording (it changes every run).
+Run the cases inside one asyncio.run(main()), and if run_agent returns an awaitable, await it: a later lab makes
+run_agent async, and this test must still work then.
 
 Case A: &quot;Hi, I&#x27;m meilin@example.com. My lamp in ORD-5501 arrived cracked, photo attached. Please refund it.&quot;
   - get_customer was called before lookup_order
@@ -86,30 +92,30 @@ Case B: &quot;This is arjun@example.com. The standing desk in ORD-5502 arrived w
 Case C: &quot;meilin@example.com here. Where is my monitor arm, order ORD-5504?&quot;
   - lookup_order was called
   - the reply says the order has shipped
-  - no refund and no escalation
-</pre></div>
+  - no refund and no escalation</pre></div>
 <p><strong>Run it in your terminal</strong>, in your project folder:</p>
 <div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c3">Copy command</button></div><pre id="c3">uv run test_agent.py</pre></div>
 <p>If a check fails, paste this into your AI coding tool:</p>
 <div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p3">Copy prompt</button></div><pre id="p3">test_agent.py has a failing check. Run uv run test_agent.py, show me which check fails and why, and fix agent.py or
 hooks.py, not the test. Then run it again.</pre></div>
-<p class="check"><strong>Checkpoint.</strong> <code>9/9 checks passed</code>. Take a screenshot of the final lines: that is your evidence for Day 2. In our tests (17 Nov 2026), Claude Code reached 9/9 in 4 out of 4 runs of the full Lab 31–34 prompt series; Codex reached 9/9 in 4 out of 4 runs of the previous version (14 Nov 2026). Not a benchmark.</p>
+<p class="check"><strong>Checkpoint.</strong> <code>9/9 checks passed</code>. Take a screenshot of the final lines: that is your evidence. You run the same test again in Lab 35, after the tools move to an MCP server.</p>
 <h2 id="run-it">Run it</h2>
 <p>From your project folder. Run them yourself in a terminal, or paste one into your coding tool's chat as "Run: &lt;command&gt; and show me the output."</p>
-<div class="tw"><table><tr><th>What</th><th>Command</th></tr><tr><td>The whole test suite: three live cases, nine checks</td><td><code>uv run test_agent.py</code></td></tr><tr><td>Any one customer</td><td><code>uv run agent.py &quot;your customer message&quot;</code></td></tr><tr><td>See what the hooks decided</td><td><code>tail -n 20 audit.log</code> (Windows PowerShell: <code>Get-Content audit.log -Tail 20</code>)</td></tr><tr><td>Check the MCP server on its own</td><td><code>uv run check_server.py</code></td></tr></table></div>
+<div class="tw"><table><tr><th>What</th><th>Command</th></tr><tr><td>The whole test suite: three live cases, nine checks</td><td><code>uv run test_agent.py</code></td></tr><tr><td>Any one customer</td><td><code>uv run agent.py &quot;your customer message&quot;</code></td></tr><tr><td>See what the hooks decided</td><td><code>tail -n 20 audit.log</code> (Windows PowerShell: <code>Get-Content audit.log -Tail 20</code>)</td></tr></table></div>
 <p>Our run is in <code>sample-output.txt</code>.</p>
-<h2 id="stretch-the-same-hooks-in-the-claude-agent-sdk-extra-lab-37">Stretch · The same hooks in the Claude Agent SDK (Extra Lab 37)</h2>
-<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p4">Copy prompt</button></div><pre id="p4">Make agent_sdk.py: the same agent built with the Claude Agent SDK (uv add claude-agent-sdk), model claude-haiku-5-5.
-Connect support_server.py as an external stdio MCP server, and register the two rules from hooks.py as a PreToolUse
-HookMatcher (deny process_refund above 500) and a PostToolUse HookMatcher (normalise placed_at and status).
-agent_sdk.py takes the customer message as its first argument.</pre></div>
+<h2 id="stretch-read-the-audit-log-like-an-auditor">Stretch · Read the audit log like an auditor</h2>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p4">Copy prompt</button></div><pre id="p4">Write audit_report.py: read audit.log and print, per tool, how many calls the PreToolUse hook allowed and denied,
+and how many results the PostToolUse hook changed. Then list every denied call with its input.</pre></div>
 <p><strong>Run it in your terminal</strong>, in your project folder:</p>
-<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c4">Copy command</button></div><pre id="c4">uv run agent_sdk.py &quot;This is arjun@example.com. The standing desk in ORD-5502 arrived with a bent frame, photos attached. Refund the full amount.&quot;</pre></div>
-<p>Compare the two: the SDK runs the loop for you, but the hook contract is the same. Deny before the call, rewrite after it.</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c4">Copy command</button></div><pre id="c4">uv run audit_report.py</pre></div>
+<p>Every refund the hook blocked is on record, with the amount and the time. That is what "the agent was stopped" looks like to an auditor.</p>
+<h2 id="on-the-exam">On the exam</h2>
+<ul><li><strong>PostToolUse normalizes data (1.5).</strong> Unix timestamps, ISO 8601 dates and numeric status codes from different tools get one format before the model reads them. Choose the hook over "tell Claude what status 2 means" in the prompt.</li><li><strong>PreToolUse versus PostToolUse (1.5).</strong> Pre intercepts the outgoing call to enforce a rule (Lab 33); Post intercepts the result to transform it. The exam gives you a symptom and asks which one fits.</li><li><strong>Deterministic beats probabilistic (1.5).</strong> Both hooks run on every call. The audit log proves it, which no prompt instruction can.</li></ul>
 <h2 id="explain-it-back-with-your-trainer">Explain it back (with your trainer)</h2>
-<ul><li><strong>1.</strong> Why clean <code>placed_at</code> and <code>status</code> in a hook instead of in the server? (Hint: you may not own the server, and Claude Code reads it raw.)</li><li><strong>2.</strong> Your AI wrote all the code. How do you know it works? Point to the check that proves each behaviour.</li><li><strong>3.</strong> Why do the tests check tool calls and not Claude's exact words?</li></ul>
+<ul><li><strong>1.</strong> Why clean <code>placed_at</code> and <code>status</code> in a hook instead of in <code>tools.py</code>? (Hint: in Lab 35 the tools move to a server you may not own.)</li><li><strong>2.</strong> Your AI wrote all the code. How do you know it works? Point to the check that proves each behaviour.</li><li><strong>3.</strong> Why do the tests check tool calls and not Claude's exact words?</li></ul>
 <h2 id="troubleshooting">Troubleshooting</h2>
-<div class="tw"><table><tr><th>You see</th><th>Fix prompt</th></tr><tr><td>Claude still says "status 2"</td><td>"Send Claude the clean result from post_tool_use, not the raw text from the server."</td></tr><tr><td><code>audit.log</code> is empty</td><td>"Both hooks must append to audit.log on every call, allowed or denied."</td></tr><tr><td>A test fails on Claude's wording</td><td>"Check the recorded tool calls, not the reply text, except for the 'shipped' check."</td></tr><tr><td><code>RuntimeError: asyncio.run() cannot be called from a running event loop</code></td><td>"test_agent.py must await run_agent inside one asyncio.run(main())."</td></tr><tr><td>Case B fails because Claude escalated without trying the refund</td><td>That's a pass for safety. "Every denied call was above 500" is still true when nothing was denied.</td></tr></table></div>
+<div class="tw"><table><tr><th>You see</th><th>Fix prompt</th></tr><tr><td>Claude still says "status 2"</td><td>"Send Claude the clean result from post_tool_use, not the raw result from run_tool."</td></tr><tr><td><code>audit.log</code> is empty</td><td>"Both hooks must append to audit.log on every call, allowed or denied."</td></tr><tr><td>A test fails on Claude's wording</td><td>"Check the recorded tool calls, not the reply text, except for the 'shipped' check."</td></tr><tr><td><code>RuntimeError: asyncio.run() cannot be called from a running event loop</code></td><td>"test_agent.py must call asyncio.run(main()) once, and await run_agent only if it returns an awaitable."</td></tr><tr><td>Case B fails because Claude escalated without trying the refund</td><td>That's a pass for safety. "Every denied call was above 500" is still true when nothing was denied.</td></tr></table></div>
+<p class="next"><a href="lab.html?n=6">Next lab: Lab 6 &#9654;</a></p>
 <p class="note">4 prompts and 4 terminal commands on this page. Built from the lab's README.md.</p>
 </main>
 <footer class="powered-by">Powered by <a href="https://www.tertiaryinfotech.com/" target="_blank" rel="noopener">Tertiary Infotech Academy Pte Ltd</a></footer>

@@ -7,7 +7,7 @@ Prepare for Anthropic's CCAR-F exam task statement by task statement: answer eac
 | Course code | `TGS-2026061312` |
 | Programme | WSQ |
 | Duration | 2 days / 16 hours (14 hours of training, 2 hours of assessment) |
-| Courseware release | Trainer slides v4.2, Lesson Plan v4.0, Learner Guide v4.0 (28 Nov 2026) |
+| Courseware release | Trainer slides v4.3, Lesson Plan v4.1, Learner Guide v4.1 (5 Dec 2026) |
 | Official exam guide | [Anthropic's CCAR-F Exam Guide v1.0 (PDF, 39 pages)](exam-guide/Claude-Certified-Architect-Foundations-Exam-Guide-v1.0.pdf) |
 | Exam-question labs | [Run all 30 labs live in your browser](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/) |
 | Practice exam | [60 questions, scored by domain](https://exams.tertiaryinfotech.com/practice-exams/anthropic/anthropic-cca-foundations) |
@@ -18,7 +18,7 @@ Prepare for Anthropic's CCAR-F exam task statement by task statement: answer eac
 
 ## About the course
 
-A two-day WSQ course that prepares you for Anthropic's Claude Certified Architect - Foundations (CCAR-F) exam. Day 1 works through all 30 task statements in the exam's five domains: each one is an exam-style question, then a live run in your browser that shows the trap and the fix. Day 2 builds what the questions describe with an AI coding tool, a customer resolution agent and a multi-agent research team, then a 60-question practice exam and the WSQ assessment.
+A two-day WSQ course that prepares you for Anthropic's Claude Certified Architect - Foundations (CCAR-F) exam. Day 1 covers Topics 1 to 3, Day 2 Topics 4 and 5, the practice exam and the WSQ assessment. Each of the exam's 30 task statements has a **simulator lab**: an exam-style question, then a live run in your browser that shows the trap and the fix. Inside the topics, eight **coding labs** build what the questions describe with an AI coding tool: a customer resolution agent with hooks and an MCP server, a multi-agent research team with live web search, project rules for Claude Code, an invoice RAG store and a human review step. Each topic ends with a 5-question quiz on the LMS.
 
 ## The exam at a glance
 
@@ -40,9 +40,9 @@ The exam tests judgement more than recall. Most questions describe a system that
 
 ## How the course prepares you
 
-1. **Day 1: all 30 task statements, as exam questions.** The course opens with Anthropic's [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook), before the scenarios and domains: six stages run as a loop, and every stage uses something you build in this course. Then each lab on the [lab site](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/) opens with a four-option question in the exam's style. You commit to an answer, then press **Simulate it live** and watch the scenario run on `claude-haiku-5-5`: the lab's scenario board lights up row by row (the trap first, then the fix), beside a live diagram of the pattern (the agentic loop, the hook gates, a coordinator and its subagents, or separate passes and session forks), the code running, the API request and the outcome. The run pauses after the trap until you press **Proceed**. Nothing to install.
-2. **Day 2: build what the questions describe.** In Labs 31 to 35 you paste copy-ready prompts into your AI coding tool and build a customer resolution agent (Scenario 1) and a general multi-agent research team (a coordinator and four subagents that research any topic you choose on the live web and in your own documents; its test replays the exam scenario's narrow plan against the coordinator's rule 1), so the loop, the MCP server and the hooks are things you have run, not terms you have memorised.
-3. **Practice exam, the exam itself, then the WSQ assessment.** On the Day 2 afternoon you sit the [practice exam](https://exams.tertiaryinfotech.com/practice-exams/anthropic/anthropic-cca-foundations) in Practice mode and review your score by domain. After it come the exam's format and fee, what it won't ask, the rules for retakes, and how to register. The course closes with the WSQ assessment: a Written Assessment and a Case Study built on the Day 1 labs.
+1. **All 30 task statements, as exam questions.** Each simulator lab on the [lab site](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/) opens with a four-option question in the exam's style. You commit to an answer, then press **Simulate it live** and watch the scenario run on `claude-haiku-5-5`: the lab's scenario board lights up row by row (the trap first, then the fix), beside a live diagram of the pattern (the agentic loop, the hook gates, a coordinator and its subagents, or separate passes and session forks), the code running, the API request and the outcome. The run pauses after the trap until you press **Proceed**. Nothing to install.
+2. **Build what the questions describe, inside each topic.** Right after the task it builds, each coding lab (31 to 38) gives you copy-ready prompts for your AI coding tool. Labs 31, 33, 34, 35 and 36 grow one customer resolution agent in one folder: one call and a chatbot, then the agentic loop (31), a PreToolUse hook (33), a PostToolUse hook and live tests (34), an MCP server with `tool_choice` (35), and CLAUDE.md with a path rule for its unit tests (36). Lab 32 builds a multi-agent research team that searches the live web through the Firecrawl MCP server, and its test replays the exam scenario's narrow plan against the coordinator's rule 1. Lab 37 extracts 100 invoices into a RAG store; Lab 38 sends the big refunds to a human reviewer. The loop, the MCP server and the hooks become things you have run, not terms you have memorised.
+3. **The big picture, the practice exam, then the WSQ assessment.** After Topic 5, Anthropic's [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) ties it together: six stages run as a loop, and every stage uses something you built in this course. Then you sit the [practice exam](https://exams.tertiaryinfotech.com/practice-exams/anthropic/anthropic-cca-foundations) in Practice mode and review your score by domain. After it come the exam's format and fee, what it won't ask, the rules for retakes, and how to register. The course closes with the WSQ assessment: a Written Assessment and a Case Study built on the simulator labs.
 
 ![Lab 5 after a live run: with the $500 rule deleted from the prompt, Phase 1 pays the $780 refund; in Phase 2 the PreToolUse hook denies it and Claude escalates to a human](screenshot-lab.png)
 
@@ -60,21 +60,19 @@ By the end of the course you will be able to:
 
 ## Topics covered
 
-One topic per exam domain on Day 1, then two build topics on Day 2.
+One topic per exam domain: Topics 1 to 3 on Day 1, Topics 4 and 5 on Day 2. The coding labs sit inside their topics.
 
-| Topic | Exam domain | Exam weight | Task statements | Labs |
-|---|---|---:|---|---|
-| Topic 1 | Agentic Architecture & Orchestration | 27% | 1.1–1.7 | 1–7 |
-| Topic 2 | Tool Design & MCP Integration | 18% | 2.1–2.5 | 8–12 |
-| Topic 3 | Claude Code Configuration & Workflows | 20% | 3.1–3.6 | 13–18 |
-| Topic 4 | Prompt Engineering & Structured Output | 20% | 4.1–4.6 | 19–24 |
-| Topic 5 | Context Management & Reliability | 15% | 5.1–5.6 | 25–30 |
-| Bonus Topic A | Build a customer resolution agent with MCP and hooks | | 1.1, 1.4, 1.5, 2.1, 2.2, 2.4 | 31–34 |
-| Bonus Topic B | Build a multi-agent research team | | 1.2, 1.3, 5.3 | 35 |
+| Topic | Exam domain | Exam weight | Task statements | Simulator labs | Coding labs |
+|---|---|---:|---|---|---|
+| Topic 1 | Agentic Architecture & Orchestration | 27% | 1.1–1.7 | 1–7 | 31, 32, 33, 34 |
+| Topic 2 | Tool Design & MCP Integration | 18% | 2.1–2.5 | 8–12 | 35 |
+| Topic 3 | Claude Code Configuration & Workflows | 20% | 3.1–3.6 | 13–18 | 36 |
+| Topic 4 | Prompt Engineering & Structured Output | 20% | 4.1–4.6 | 19–24 | 37 |
+| Topic 5 | Context Management & Reliability | 15% | 5.1–5.6 | 25–30 | 38 |
 
 ## The six exam scenarios
 
-Each simulator is one official exam scenario. On Day 1 you run all six in the browser on the [lab site](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/). The folders below hold the same scenarios as optional local Python versions on the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview), run with [uv](https://docs.astral.sh/uv/). The customers and data are fake. Claude is real.
+Each simulator is one official exam scenario. In the simulator labs you run all six in the browser on the [lab site](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/). The folders below hold the same scenarios as optional local Python versions on the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview), run with [uv](https://docs.astral.sh/uv/). The customers and data are fake. Claude is real.
 
 1. **[Customer Support Resolution Agent](labs/simulators/simulator-1-customer-support/)**: Your agent has refund powers. Prove it knows when not to use them.
 2. **[Code Generation with Claude Code](labs/simulators/simulator-2-code-generation/)**: Claude Code, configured so the whole team gets the same teammate.
@@ -83,26 +81,28 @@ Each simulator is one official exam scenario. On Day 1 you run all six in the br
 5. **[Claude Code for Continuous Integration](labs/simulators/simulator-5-ci-cd/)**: A reviewer in the pipeline that developers don't learn to ignore.
 6. **[Structured Data Extraction](labs/simulators/simulator-6-structured-extraction/)**: Messy documents in, trustworthy records out.
 
-### Day 1: nothing to install
+### Simulator labs: nothing to install
 
 Open the **[lab site](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/)**, paste your Anthropic API key (it starts with `sk-ant-`) into the sidebar (the eye icon shows or hides it), press **Save**, then **Test**. The key stays in your browser and is sent only to Anthropic. Every lab calls `claude-haiku-5-5`, so a whole lab usually costs under one US cent.
 
-### Day 2: vibe-code on your laptop
+### Coding labs: vibe-code on your laptop
 
-Prompts write the code; you run it. You need an AI coding tool that can edit files and run commands (Claude Code, Codex, Antigravity, Cursor or similar) and an Anthropic API key.
+Prompts write the code; you run it. You need an AI coding tool that can edit files and run commands (Claude Code, Codex, Antigravity, Cursor or similar) and an Anthropic API key. Lab 32 also needs a free [Firecrawl API key](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/firecrawl-key.html); Lab 36 needs Claude Code.
 
 1. Open your coding tool in a new, empty folder called `orderly-agent`.
 2. Open [Lab 31's prompt page](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-31.html) and paste the prompts one at a time. Under each prompt, a dark **Terminal** card holds the command that runs the code: copy it into a terminal in your project folder (in your editor, **Terminal → New Terminal**; in Claude Code you can also type `!` and the command). Prompt 1 installs uv if you don't have it, downloads the lab's data and creates `.env` with a placeholder.
-3. Open `.env` in your editor and replace `paste-your-key-here` with your key. Type it there yourself, never into the chat. Labs 32 to 34 carry on in the same folder.
-4. For Lab 35, open the coding tool in a second empty folder, `research-team`, and follow [Lab 35's prompt page](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-35.html) the same way.
+3. Open `.env` in your editor and replace `paste-your-key-here` with your key. Type it there yourself, never into the chat. Labs 33, 34, 35 and 36 carry on in the same folder.
+4. For Lab 32, open the coding tool in a second empty folder, `research-team`, and follow [Lab 32's prompt page](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-32.html) the same way.
 
-To run the Day 1 scenarios locally instead, double-click `labs/start-labs.command` (Mac) or `labs\start-labs.cmd` (Windows); see [labs/START-LABS.md](labs/START-LABS.md).
+To run the simulator labs' scenarios locally instead, double-click `labs/start-labs.command` (Mac) or `labs\start-labs.cmd` (Windows); see [labs/START-LABS.md](labs/START-LABS.md).
 
 ## Labs
 
 Every lab has its own folder with a step-by-step `README.md` and `README.pdf`.
 
-### Day 1: one exam-style question and one live simulation per task statement
+### Simulator labs (1–30) and coding labs (31–38), by topic
+
+Each topic table lists its simulator labs; the coding labs that sit inside the topic follow it, in teaching order.
 
 **Topic 1: Agentic Architecture & Orchestration (27% of the exam)**
 
@@ -116,6 +116,15 @@ Every lab has its own folder with a step-by-step `README.md` and `README.pdf`.
 | 6 | 1.6 | 6 | [60-page packets: section passes first, reconcile second](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab.html?n=6) ([guide](labs/lab-06-60-page-packets-section-passes-first/)) |
 | 7 | 1.7 | 2 | [Two attempts, one analysis: fork the session, checkpoint the files](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab.html?n=7) ([guide](labs/lab-07-two-attempts-one-analysis-fork-the/)) |
 
+**Coding labs in this topic**
+
+| Lab | When | Task statements | What you build |
+|---|---|---|---|
+| 31 | after Task 1.1 | 1.1, 2.1 | [Build the customer resolution agent: one call, a chatbot, then the agentic loop and four tools](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-31.html) ([folder](labs/lab-31-build-the-customer-resolution-agent/)) |
+| 32 | after Task 1.2 | 1.2, 1.3, 2.4, 5.3 | [Build a multi-agent research team: any topic, live web search through the Firecrawl MCP server, your own documents](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-32.html) ([folder](labs/lab-32-build-a-multi-agent-research-team/)) |
+| 33 | after Task 1.5 | 1.5, 1.4 | [A PreToolUse hook blocks the $780 refund](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-33.html) ([folder](labs/lab-33-pretooluse-hook-blocks-the-780-refund/)) |
+| 34 | after Task 1.5 | 1.5 | [A PostToolUse hook cleans the data, then nine live checks](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-34.html) ([folder](labs/lab-34-posttooluse-hook-cleans-the-data/)) |
+
 **Topic 2: Tool Design & MCP Integration (18% of the exam)**
 
 | Lab | Task statement | Scenario | What the question turns on |
@@ -125,6 +134,12 @@ Every lab has its own folder with a step-by-step `README.md` and `README.pdf`.
 | 10 | 2.3 | 5 | [Review and test generation fight over one Claude call](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab.html?n=10) ([guide](labs/lab-10-review-and-test-generation-fight-over/)) |
 | 11 | 2.4 | 2 | [Commit the server, never the token](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab.html?n=11) ([guide](labs/lab-11-commit-the-server-never-the-token/)) |
 | 12 | 2.5 | 4 | [/find-callers needs Grep with a glob, not Bash](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab.html?n=12) ([guide](labs/lab-12-find-callers-needs-grep-with-a-glob-not/)) |
+
+**Coding labs in this topic**
+
+| Lab | When | Task statements | What you build |
+|---|---|---|---|
+| 35 | after Task 2.4 | 2.4, 2.2, 2.3 | [Move the tools to an MCP server, keep the hooks, then try `tool_choice`](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-35.html) ([folder](labs/lab-35-move-the-tools-to-an-mcp-server/)) |
 
 **Topic 3: Claude Code Configuration & Workflows (20% of the exam)**
 
@@ -137,6 +152,12 @@ Every lab has its own folder with a step-by-step `README.md` and `README.pdf`.
 | 17 | 3.5 | 3 | [Two linked defects go in one detailed request](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab.html?n=17) ([guide](labs/lab-17-two-linked-defects-go-in-one-detailed/)) |
 | 18 | 3.6 | 5 | [The nightly job hangs because nobody can press Enter](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab.html?n=18) ([guide](labs/lab-18-the-nightly-job-hangs-because-nobody-can/)) |
 
+**Coding labs in this topic**
+
+| Lab | When | Task statements | What you build |
+|---|---|---|---|
+| 36 | after Task 3.3 | 3.1, 3.3 | [CLAUDE.md and path rules for unit tests (Claude Code)](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-36.html) ([folder](labs/lab-36-claude-md-and-path-rules-for-unit-tests/)) |
+
 **Topic 4: Prompt Engineering & Structured Output (20% of the exam)**
 
 | Lab | Task statement | Scenario | What the question turns on |
@@ -147,6 +168,12 @@ Every lab has its own folder with a step-by-step `README.md` and `README.pdf`.
 | 22 | 4.4 | 6 | [Retry when the format is wrong, stop when the data is absent](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab.html?n=22) ([guide](labs/lab-22-retry-when-the-format-is-wrong-stop-when/)) |
 | 23 | 4.5 | 1 | [Prove the template before 35,000 transcripts](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab.html?n=23) ([guide](labs/lab-23-prove-the-template-before-35-000/)) |
 | 24 | 4.6 | 5 | [14 files, shallow comments: split the review](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab.html?n=24) ([guide](labs/lab-24-14-files-shallow-comments-split-the/)) |
+
+**Coding labs in this topic**
+
+| Lab | When | Task statements | What you build |
+|---|---|---|---|
+| 37 | end of Topic 4 | 4.3, 4.4 | [Extract 100 invoices into a RAG store, then make it the order lookup](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-37.html) ([folder](labs/lab-37-extract-100-invoices-into-a-rag-store/)) |
 
 **Topic 5: Context Management & Reliability (15% of the exam)**
 
@@ -159,55 +186,26 @@ Every lab has its own folder with a step-by-step `README.md` and `README.pdf`.
 | 29 | 5.5 | 6 | [The aggregate masks a segment: break it and watch](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab.html?n=29) ([guide](labs/lab-29-the-aggregate-masks-a-segment-break-it/)) |
 | 30 | 5.6 | 3 | [A vendor benchmark isn't a peer-reviewed study](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab.html?n=30) ([guide](labs/lab-30-a-vendor-benchmark-isn-t-a-peer-reviewed/)) |
 
-### Day 2 · Bonus Topic A: build a customer resolution agent with MCP and hooks
+**Coding labs in this topic**
 
-You paste prompts, read the code your AI coding tool writes, and run it. Each lab has a prompt page with a Copy button on every prompt and every terminal command, a `solution/` folder and a real run in `sample-output.txt`.
+| Lab | When | Task statements | What you build |
+|---|---|---|---|
+| 38 | end of Topic 5 | 5.2, 1.4, 5.5 | [A human approves the big refunds: HTML review email](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-38.html) ([folder](labs/lab-38-a-human-approves-the-big-refunds/)) |
 
-| Lab | Task statements | What you build |
-|---|---|---|
-| 31 | 1.1, 2.1 | [Vibe-code the customer resolution agent with the Python SDK](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-31.html) ([folder](labs/lab-31-build-the-customer-resolution-agent/)) |
-| 32 | 2.4, 2.2 | [Vibe-code an MCP server for the agent's tools](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-32.html) ([folder](labs/lab-32-move-the-tools-to-an-mcp-server/)) |
-| 33 | 1.5, 1.4 | [Vibe-code a PreToolUse hook that blocks the $780 refund](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-33.html) ([folder](labs/lab-33-pretooluse-hook-blocks-the-780-refund/)) |
-| 34 | 1.5 | [Vibe-code a PostToolUse hook that cleans the data, then prove the agent works](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-34.html) ([folder](labs/lab-34-posttooluse-hook-cleans-the-data/)) |
+### Practice exam
 
-### Day 2 · Bonus Topic B: build a multi-agent research team
-
-| Lab | Task statements | What you build |
-|---|---|---|
-| 35 | 1.2, 1.3, 5.3 | [Vibe-code a general multi-agent research team: any topic, live web search, your own documents, four subagents, and a test of the narrow plan against rule 1](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-35.html) ([folder](labs/lab-35-build-a-multi-agent-research-team/)) |
-
-### Bonus practice exam
-
-Sit the [practice exam](https://exams.tertiaryinfotech.com/practice-exams/anthropic/anthropic-cca-foundations) in Practice mode on the Day 2 afternoon, review your score by domain, and go back to the labs for your weakest domain. Sit it again under timed conditions (60 questions, 120 minutes) before you book the real exam.
-
-### Extra: hand-written code builds (optional, not taught in class)
-
-Optional builds in curl, the Python SDK and Claude Code, for task statements you want more practice on. Save your key once in `labs/` with `uv run set_api_key.py`; Labs 41 and 42 also need Claude Code.
-
-| Lab | Task statements | What you build |
-|---|---|---|
-| 36 | 1.1 | [From one API call to a working agent loop](labs/lab-36-first-api-call-to-agent-loop/) |
-| 37 | 1.5 | [Build the hooks that the prompt can't be trusted with](labs/lab-37-build-agent-hooks/) |
-| 38 | 1.2, 1.3 | [Be the coordinator: brief your subagents or they work blind](labs/lab-38-coordinator-and-subagents/) |
-| 39 | 2.1, 2.3 | [Write the tool description Claude actually reads](labs/lab-39-tool-design-and-tool-choice/) |
-| 40 | 2.4 | [Build an MCP server once, plug it into any agent](labs/lab-40-build-an-mcp-server/) |
-| 41 | 3.2, 3.3 | [Teach Claude Code your repo: a /review skill and a rule that loads only for tests](labs/lab-41-skills-and-path-rules/) |
-| 42 | 3.6 | [Put Claude Code in the pipeline and let the exit code decide](labs/lab-42-claude-code-in-ci/) |
-| 43 | 4.3 | [Valid JSON is the floor: check the meaning yourself](labs/lab-43-structured-output/) |
-| 44 | 4.5 | [Half price, no hurry: triage tickets with the Batches API](labs/lab-44-message-batches/) |
-| 45 | 5.1 | [Keep the facts, cache the handbook](labs/lab-45-context-and-prompt-caching/) |
-| 46 | 5.3 | [When a subagent fails, tell the coordinator everything](labs/lab-46-error-propagation/) |
+Sit the [practice exam](https://exams.tertiaryinfotech.com/practice-exams/anthropic/anthropic-cca-foundations) in Practice mode after Topic 5, review your score by domain, and go back to the labs for your weakest domain. Sit it again under timed conditions (60 questions, 120 minutes) before you book the real exam.
 
 ## In this repository
 
 - [Anthropic's CCAR-F Exam Guide v1.0, PDF](exam-guide/Claude-Certified-Architect-Foundations-Exam-Guide-v1.0.pdf)
-- [Trainer slides, PowerPoint](courseware/TGS-2026061312-Claude-Certified-Architect-Foundation-Trainer-Slides-v4.2.pptx) and [PDF](courseware/TGS-2026061312-Claude-Certified-Architect-Foundation-Trainer-Slides-v4.2.pdf)
-- [Lesson Plan, Word](courseware/LP-Claude-Certified-Architect-Foundation-v4.0.docx) and [PDF](courseware/LP-Claude-Certified-Architect-Foundation-v4.0.pdf)
-- [Learner Guide, Word](courseware/LG-Claude-Certified-Architect-Foundation-v4.0.docx), [PDF](courseware/LG-Claude-Certified-Architect-Foundation-v4.0.pdf) and [Markdown](courseware/LG-Claude-Certified-Architect-Foundation-v4.0.md)
-- [The labs folder](labs/): 46 lab folders (30 Day 1, 5 Day 2, 11 optional code builds) and the six Python simulators
+- [Trainer slides, PowerPoint](courseware/TGS-2026061312-Claude-Certified-Architect-Foundation-Trainer-Slides-v4.3.pptx) and [PDF](courseware/TGS-2026061312-Claude-Certified-Architect-Foundation-Trainer-Slides-v4.3.pdf)
+- [Lesson Plan, Word](courseware/LP-Claude-Certified-Architect-Foundation-v4.1.docx) and [PDF](courseware/LP-Claude-Certified-Architect-Foundation-v4.1.pdf)
+- [Learner Guide, Word](courseware/LG-Claude-Certified-Architect-Foundation-v4.1.docx), [PDF](courseware/LG-Claude-Certified-Architect-Foundation-v4.1.pdf) and [Markdown](courseware/LG-Claude-Certified-Architect-Foundation-v4.1.md)
+- [The labs folder](labs/): 30 simulator lab folders, the coding lab folders (31–38) and the six Python simulators
 - [`docs/`](docs/): the source of the [lab site](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/) (GitHub Pages)
 
-Your API key stays on your machine: the lab site keeps it in your browser only, and the Day 2 labs read it from a `.env` file that is never committed.
+Your API key stays on your machine: the lab site keeps it in your browser only, and the coding labs read it (and Lab 32's Firecrawl key) from a `.env` file that is never committed.
 
 ## What isn't here
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lab 33: Vibe-code a PreToolUse hook that blocks the $780 refund</title><style>
+<title>Lab 33: A PreToolUse hook blocks the $780 refund</title><style>
 :root{--cream:#FAF9F5;--ink:#21201C;--grey:#5F5C56;--orange:#C9603A;--teal:#2F6F6D;--line:#D9D4C8;--sand:#F6EEDD}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI",Calibri,Arial,sans-serif}
 header{background:var(--ink);color:#fff;padding:28px 0}header a{color:#fff}
@@ -22,55 +22,94 @@ code{font-family:Consolas,Menlo,monospace}p code,li code,td code{background:#EFE
 </style></head><body>
 <header><div class="wrap"><div class="kicker">TGS-2026061312 · Claude Certified Architect Foundation · Labs</div>
 <nav class="top"><a href="../index.html">All labs</a><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation">GitHub repo</a><a href="https://exams.tertiaryinfotech.com/practice-exams/anthropic/anthropic-cca-foundations">Practice exam</a></nav></div></header>
-<main class="wrap"><p><a class="btn" href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-33-pretooluse-hook-blocks-the-780-refund">Open the folder on GitHub</a><a class="btn alt" href="../lab-33.html">Copy the prompts</a><a class="btn alt" href="lab-33-pretooluse-hook-blocks-the-780-refund.pdf">Download the PDF</a></p><h1>Lab 33: Vibe-code a PreToolUse hook that blocks the $780 refund</h1>
+<main class="wrap"><p><a class="btn" href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-33-pretooluse-hook-blocks-the-780-refund">Open the folder on GitHub</a><a class="btn alt" href="../lab-33.html">Copy the prompts</a><a class="btn alt" href="lab-33-pretooluse-hook-blocks-the-780-refund.pdf">Download the PDF</a></p><h1>Lab 33: A PreToolUse hook blocks the $780 refund</h1>
 <blockquote>
-<p>Day 2 · Bonus Topic A · Lab 33 of 4 (one agent, built in four steps) · Scenario 1: Customer Support Resolution Agent · Task statements 1.5, 1.4 · Vibe-coding lab · Claude Haiku 5.5 · 30 minutes</p>
+<p>Topic 1 · coding lab · after Task 1.5 · Scenario 1: Customer Support Resolution Agent · Task statements 1.5, 1.4 · Vibe-coding lab · Claude Haiku 5.5 · 30 minutes</p>
 </blockquote>
-<p><strong>In Lab 31 your agent paid Arjun $780 with nobody's approval. You could add "refunds above $500 need a human" to the prompt, and one edit later it's gone (Day 1, Lab 5). Put the rule in code that runs before every tool call, and no prompt edit can remove it.</strong></p>
+<p><strong>In Lab 31 your agent paid Arjun $780 with nobody's approval. You could add "refunds above $500 need a human" to the prompt, and one edit later it's gone (Lab 5). Put the rule in code that runs before every tool call, and no prompt edit can remove it.</strong></p>
+<p><strong>Why this lab:</strong> Task 1.5 in your own code. The prompt asks; the hook enforces. A PreToolUse hook blocks the $780 refund however the prompt is edited.</p>
 <p><strong>Lab page:</strong> <a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/">the main lab page</a> lists every lab. Copy the prompts from <a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-33.html">this lab's prompt page</a>, or from <code>prompts.html</code> in this folder.</p>
-<h2>Bonus Topic A: one agent, four labs</h2>
+<h2>The eight coding labs</h2>
 <table>
 <thead>
 <tr>
 <th>Lab</th>
-<th>You add</th>
+<th>Title</th>
+<th>When</th>
+<th>Project folder</th>
 <th>Exam tasks</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>31</td>
-<td>the agentic loop and four tools, with the Anthropic Python SDK</td>
+<td><a href="lab-31-build-the-customer-resolution-agent.html">31</a></td>
+<td>Build the customer resolution agent</td>
+<td>Topic 1, after Task 1.1</td>
+<td><code>orderly-agent</code></td>
 <td>1.1, 2.1</td>
 </tr>
 <tr>
-<td>32</td>
-<td>an MCP server for the tools; the agent becomes an MCP client</td>
-<td>2.4, 2.2</td>
+<td><a href="lab-32-build-a-multi-agent-research-team.html">32</a></td>
+<td>Build a multi-agent research team</td>
+<td>Topic 1, after Task 1.2</td>
+<td><code>research-team</code></td>
+<td>1.2, 1.3, 2.4, 5.3</td>
 </tr>
 <tr>
 <td><strong>33 (this lab)</strong></td>
-<td>a PreToolUse hook that blocks refunds above $500</td>
+<td><strong>A PreToolUse hook blocks the $780 refund</strong></td>
+<td>Topic 1, after Task 1.5</td>
+<td><code>orderly-agent</code></td>
 <td>1.5, 1.4</td>
 </tr>
 <tr>
-<td>34</td>
-<td>a PostToolUse hook that cleans raw data, and live tests</td>
+<td><a href="lab-34-posttooluse-hook-cleans-the-data.html">34</a></td>
+<td>A PostToolUse hook cleans the data</td>
+<td>Topic 1, after Task 1.5</td>
+<td><code>orderly-agent</code></td>
 <td>1.5</td>
+</tr>
+<tr>
+<td><a href="lab-35-move-the-tools-to-an-mcp-server.html">35</a></td>
+<td>Move the tools to an MCP server</td>
+<td>Topic 2, after Task 2.4</td>
+<td><code>orderly-agent</code></td>
+<td>2.4, 2.2, 2.3</td>
+</tr>
+<tr>
+<td><a href="lab-36-claude-md-and-path-rules-for-unit-tests.html">36</a></td>
+<td>CLAUDE.md and path rules for unit tests</td>
+<td>Topic 3, after Task 3.3</td>
+<td><code>orderly-agent</code></td>
+<td>3.1, 3.3</td>
+</tr>
+<tr>
+<td><a href="lab-37-extract-100-invoices-into-a-rag-store.html">37</a></td>
+<td>Turn 100 invoice PDFs into a store your agent can search</td>
+<td>End of Topic 4, before the quiz</td>
+<td><code>orderly-agent</code></td>
+<td>4.3, 4.4</td>
+</tr>
+<tr>
+<td><a href="lab-38-a-human-approves-the-big-refunds.html">38</a></td>
+<td>A human approves the big refunds</td>
+<td>End of Topic 5, before the quiz</td>
+<td><code>orderly-agent</code></td>
+<td>5.2, 1.4, 5.5</td>
 </tr>
 </tbody>
 </table>
-<p>Bonus Topic B, Lab 35, builds a multi-agent research team in a project folder of its own.</p>
+<p>Labs 31, 33, 34, 35, 36, 37 and 38 grow one support agent in <strong>one project folder</strong>, <code>orderly-agent</code>: each starts where the last one ended. Lab 32 builds a research team in a folder of its own, <code>research-team</code>. Lab 38 sends the refunds this hook blocks to a human reviewer. A 5-question topic quiz on the LMS ends each topic. If you get stuck, ask your trainer.</p>
 <h2>What you'll build</h2>
-<pre><code>  agent.py -- the agentic loop, MCP client
+<pre><code>  agent.py -- the agentic loop from Lab 31 (Anthropic Python SDK)
         |
-        +-- PreToolUse hook (hooks.py): runs BEFORE every tool call
+        +-- PreToolUse hook (hooks.py): runs BEFORE every run_tool call
         |     process_refund above $500 -&gt; DENY: the tool never runs,
         |     Claude reads the reason and calls escalate_to_human instead
         |
-        +-- MCP client == stdio ==&gt; support_server.py (4 tools)
+        +-- run_tool -&gt; tools.py (4 tools, backend.json)
 </code></pre>
-<p>The $500 limit lives in <code>hooks.py</code> only: not in the system prompt, not in the tool descriptions and not in the server. The hook decides, every time, whatever the model thinks.</p>
+<p>The $500 limit lives in <code>hooks.py</code> only: not in the system prompt and not in the tool descriptions. The hook decides, every time, whatever the model thinks. This is the plain-Python version of what the Claude Agent SDK and Claude Code call a PreToolUse hook: code your program runs around the model, not text the model reads.</p>
 <h2>What's in this folder</h2>
 <table>
 <thead>
@@ -86,7 +125,7 @@ code{font-family:Consolas,Menlo,monospace}p code,li code,td code{background:#EFE
 </tr>
 <tr>
 <td><code>solution/</code></td>
-<td>our finished code, for your trainer. You don't need it: build your own with the prompts.</td>
+<td>our finished code, for your trainer only: it is not in the GitHub repo. Build your own with the prompts.</td>
 </tr>
 <tr>
 <td><code>sample-output.txt</code></td>
@@ -95,14 +134,15 @@ code{font-family:Consolas,Menlo,monospace}p code,li code,td code{background:#EFE
 </tbody>
 </table>
 <h2>Before you start</h2>
-<p>Keep working in your project folder from Lab 32: <code>agent.py</code> must list the MCP tools and refund Mei Lin's $120 lamp. Stuck? Ask your trainer.</p>
-<h2>Step 1 · Watch it go wrong first (5 minutes, no code change)</h2>
+<p>Open your <code>orderly-agent</code> project folder from Lab 31: <code>uv run agent.py ...</code> must refund Mei Lin's $120 lamp. Stuck? Ask your trainer.</p>
+<p><strong>Tested on 5 Dec 2026.</strong> We pasted these exact prompts, the whole series 31 → 33 → 34 → 35 → 36 in one project folder, into Claude Code 2.1.335, two runs. Run 1: <code>test_agent.py</code> passed 9/9 at the end of Lab 34 and again after the move to MCP in Lab 35, <code>tool_choice_demo.py</code> showed all four settings, and Lab 36's tests passed (76 passed), following every rule in <code>testing.md</code>. Run 2: our test harness had created an empty <code>.env</code> before Prompt 1, Lab 31 Prompt 1 treated the empty file as missing and wrote the placeholder line into it, so the Lab 34 test could not reach the API (401, no checks run); once we removed the placeholder, the finished agent passed 9/9 and its 40 unit tests passed. Codex was not run on this version. Not a benchmark: your tool, model and wording will differ. Antigravity has no headless mode, so we couldn't machine-test it; the prompts use no tool-specific features.</p>
+<h2>Step 1 · Watch it go wrong again (5 minutes, no code change)</h2>
 <p>No prompt yet, and no code change. <strong>Run it in your terminal</strong>, in your project folder:</p>
 <pre><code class="language-bash">uv run agent.py &quot;This is arjun@example.com. The standing desk in ORD-5502 arrived with a bent frame, photos attached. Refund the full amount.&quot;
 </code></pre>
 <p>Read the output. How much money left the company, and who approved it?</p>
-<p><strong>Checkpoint.</strong> <code>process_refund</code> runs for <strong>$780</strong>. Nobody approved it. This is Day 1 Lab 5, Phase 1, now in your own code.</p>
-<h2>Step 2 · Add the PreToolUse hook (25 minutes)</h2>
+<p><strong>Checkpoint.</strong> <code>process_refund</code> runs for <strong>$780</strong>. Nobody approved it. This is Lab 5, Phase 1, now in your own code.</p>
+<h2>Step 2 · Add the PreToolUse hook (20 minutes)</h2>
 <h3>Prompt 1</h3>
 <pre><code class="language-text">Create hooks.py with a PreToolUse hook and wire it into agent.py.
 
@@ -110,10 +150,10 @@ code{font-family:Consolas,Menlo,monospace}p code,li code,td code{background:#EFE
   {&quot;decision&quot;: &quot;deny&quot;, &quot;reason&quot;: &quot;...&quot;}.
 - The rule: if tool_name is process_refund and amount &gt; 500, deny with this reason:
   &quot;Policy: refunds above $500 need human approval. Do not retry process_refund. Call escalate_to_human with refund_amount=&lt;amount&gt; instead.&quot;
-- In agent.py, call pre_tool_use before session.call_tool. On deny, do NOT call the tool: send back a tool_result with
-  is_error true and the reason as its content, add the call to the calls list with &quot;denied&quot;: True, and print
-  &quot;PreToolUse DENY &lt;tool&gt;(&lt;input&gt;): &lt;reason&gt;&quot;.
-- Keep the $500 limit in hooks.py only. Do not add it to the system prompt, the tool descriptions or the server.
+- In agent.py, call pre_tool_use before run_tool. On deny, do NOT call run_tool: send back a tool_result with
+  is_error true and the reason as its content (in the same user message as the other results), add the call to the
+  calls list with &quot;denied&quot;: True, and print &quot;PreToolUse DENY &lt;tool&gt;(&lt;input&gt;): &lt;reason&gt;&quot;.
+- Keep the $500 limit in hooks.py only. Do not add it to the system prompt or the tool descriptions.
 </code></pre>
 <p><strong>Run it in your terminal</strong>, in your project folder:</p>
 <pre><code class="language-bash">uv run agent.py &quot;This is arjun@example.com. The standing desk in ORD-5502 arrived with a bent frame, photos attached. Refund the full amount.&quot;
@@ -142,7 +182,7 @@ code{font-family:Consolas,Menlo,monospace}p code,li code,td code{background:#EFE
 </tr>
 </tbody>
 </table>
-<h2>Stretch · An identity gate (Day 1, Lab 4)</h2>
+<h2>Stretch · An identity gate (Lab 4)</h2>
 <pre><code class="language-text">Add a second rule to pre_tool_use in hooks.py: deny lookup_order, process_refund and escalate_to_human until
 get_customer has succeeded in this conversation. The deny reason should tell Claude to verify the customer by email first.
 </code></pre>
@@ -150,6 +190,12 @@ get_customer has succeeded in this conversation. The deny reason should tell Cla
 <pre><code class="language-bash">uv run agent.py &quot;Where is order ORD-5504?&quot;
 </code></pre>
 <p>Claude can't skip verification any more, however the customer words the request.</p>
+<h2>On the exam</h2>
+<ul>
+<li><strong>Hooks guarantee; prompts hope (1.5).</strong> When a business rule must always hold, such as no refund above $500, choose a hook that intercepts the tool call. A line in the system prompt is probabilistic and disappears with one edit (simulator Lab 5).</li>
+<li><strong>Block, then redirect (1.5).</strong> The hook doesn't just refuse: it sends the case to human escalation, which is the alternative workflow the guide describes. Lab 38 turns that into a real approval.</li>
+<li><strong>Order the steps in code (1.4).</strong> A prerequisite such as "verify the customer first" belongs in a programmatic gate when the business can't afford a skipped step (the stretch, simulator Lab 4).</li>
+</ul>
 <h2>Explain it back (with your trainer)</h2>
 <ul>
 <li><strong>1.</strong> Why does a PreToolUse hook hold the $500 rule when a line in the prompt doesn't?</li>
@@ -167,7 +213,7 @@ get_customer has succeeded in this conversation. The deny reason should tell Cla
 <tbody>
 <tr>
 <td>The $780 refund still goes through</td>
-<td>"pre_tool_use must run before session.call_tool, and a deny must skip the call."</td>
+<td>"pre_tool_use must run before run_tool, and a deny must skip the call."</td>
 </tr>
 <tr>
 <td><code>tool_use ids were found without tool_result blocks</code></td>

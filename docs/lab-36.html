@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 36 prompts · Claude Certified Architect Foundation</title>
+<style>
+:root{--cream:#FAF9F5;--ink:#21201C;--grey:#5F5C56;--orange:#C9603A;--teal:#2F6F6D;--line:#D9D4C8;--sand:#F6EEDD;--mint:#E3F1F0;--side:#F2EFE7}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--side);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;font-size:13.5px}
+nav span{color:var(--line);padding:3px 2px} nav a[aria-current]{background:var(--mint);font-weight:700}
+nav a{color:var(--teal);text-decoration:none;padding:3px 8px;border-radius:6px} nav a:hover,nav a:focus{background:var(--mint);outline:none}
+nav .home{font-weight:700;color:var(--orange)}
+main{max-width:920px;margin:0 auto;padding:24px 20px 80px}
+h1{font-size:30px;line-height:1.2;margin:10px 0 6px} h2{color:var(--orange);margin:38px 0 8px;font-size:22px;scroll-margin-top:56px} h3{margin:22px 0 6px;font-size:17px}
+a{color:var(--teal)} code{font:13.5px ui-monospace,Menlo,Consolas,monospace;background:var(--sand);padding:1px 5px;border-radius:4px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0} .links a{border:1px solid var(--teal);border-radius:8px;padding:6px 12px;text-decoration:none;font-size:14px}
+.note{color:var(--grey);border-left:3px solid var(--line);padding-left:12px} .check{background:var(--mint);border-radius:8px;padding:10px 14px}
+.tw{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:14.5px} th{text-align:left;border-bottom:2px solid var(--orange)} th,td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:14px}
+pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-space:pre;overflow-x:auto}
+.prompt{border:1px solid var(--teal);border-radius:10px;background:#fff;margin:10px 0 14px;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--mint);padding:6px 10px;font-size:13px;color:var(--grey)}
+.copy{font:600 13.5px system-ui,sans-serif;background:var(--teal);color:#fff;border:0;border-radius:7px;padding:7px 14px;cursor:pointer}
+.cmd{border-color:var(--ink)} .cmd .bar{background:#2B2A26;color:#E8E4DA} .cmd pre{background:#21201C;color:#F4F1EA}
+.cmd .copy{background:var(--orange)} .cmd .copy:hover{background:#a94f2f}
+.next{text-align:right;font-weight:700;margin-top:30px} .next a{text-decoration:none}
+.powered-by{text-align:center;color:var(--grey);font-size:13px;padding:18px 16px 28px;border-top:1px solid var(--line)}
+.copy:hover{background:#24585a} .copy:focus-visible{outline:3px solid var(--orange);outline-offset:2px} .copy.done{background:var(--orange)}
+</style></head><body>
+<nav aria-label="Lab sections"><a class="home" href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/">All labs</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-31.html">Lab 31</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-32.html">Lab 32</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-33.html">Lab 33</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-34.html">Lab 34</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-35.html">Lab 35</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-36.html" aria-current=page>Lab 36</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-37.html">Lab 37</a><a href="https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-38.html">Lab 38</a><span>|</span><a href="#before-you-start">Before you start</a><a href="#step-1-write-the-project-memory-and-the-path-rule-7-minutes">Step 1</a><a href="#step-2-ask-what-claude-code-can-see-3-minutes">Step 2</a><a href="#step-3-ask-for-tests-without-the-rules-12-minutes">Step 3</a><a href="#step-4-ask-again-3-minutes">Step 4</a><a href="#troubleshooting">Troubleshooting</a></nav>
+<main>
+<div class="links"><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-36-claude-md-and-path-rules-for-unit-tests/README.pdf">Lab PDF</a><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-36-claude-md-and-path-rules-for-unit-tests">Lab folder on GitHub</a></div>
+<h1>Lab 36: CLAUDE.md and path rules for unit tests</h1>
+<p class="note">Topic 3 · coding lab · after Task 3.3 · Scenario 1: Customer Support Resolution Agent · Task statements 3.1, 3.3 · Vibe-coding lab · Claude Code · 30 minutes</p>
+<p><strong>Write your team's testing rules once, in a file that loads only when Claude Code touches a test. Then ask for unit tests without mentioning a single rule, and watch every test follow them: the names, the error checks, even the first line of the file.</strong></p>
+<p><strong>Why this lab:</strong> Task 3.3 in your own project. A <code>.claude/rules/</code> file with a <code>paths:</code> glob loads only when Claude Code works on a matching file, and every test it writes follows it.</p>
+<h2 id="the-eight-coding-labs">The eight coding labs</h2>
+<div class="tw"><table><tr><th>Lab</th><th>Title</th><th>When</th><th>Project folder</th><th>Exam tasks</th></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-31-build-the-customer-resolution-agent/">31</a></td><td>Build the customer resolution agent</td><td>Topic 1, after Task 1.1</td><td><code>orderly-agent</code></td><td>1.1, 2.1</td></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-32-build-a-multi-agent-research-team/">32</a></td><td>Build a multi-agent research team</td><td>Topic 1, after Task 1.2</td><td><code>research-team</code></td><td>1.2, 1.3, 2.4, 5.3</td></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-33-pretooluse-hook-blocks-the-780-refund/">33</a></td><td>A PreToolUse hook blocks the $780 refund</td><td>Topic 1, after Task 1.5</td><td><code>orderly-agent</code></td><td>1.5, 1.4</td></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-34-posttooluse-hook-cleans-the-data/">34</a></td><td>A PostToolUse hook cleans the data</td><td>Topic 1, after Task 1.5</td><td><code>orderly-agent</code></td><td>1.5</td></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-35-move-the-tools-to-an-mcp-server/">35</a></td><td>Move the tools to an MCP server</td><td>Topic 2, after Task 2.4</td><td><code>orderly-agent</code></td><td>2.4, 2.2, 2.3</td></tr><tr><td><strong>36 (this lab)</strong></td><td><strong>CLAUDE.md and path rules for unit tests</strong></td><td>Topic 3, after Task 3.3</td><td><code>orderly-agent</code></td><td>3.1, 3.3</td></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-37-extract-100-invoices-into-a-rag-store/">37</a></td><td>Turn 100 invoice PDFs into a store your agent can search</td><td>End of Topic 4, before the quiz</td><td><code>orderly-agent</code></td><td>4.3, 4.4</td></tr><tr><td><a href="https://github.com/tertiarycourses/TGS-2026061312-Claude-Certified-Architect-Foundation/tree/master/labs/lab-38-a-human-approves-the-big-refunds/">38</a></td><td>A human approves the big refunds</td><td>End of Topic 5, before the quiz</td><td><code>orderly-agent</code></td><td>5.2, 1.4, 5.5</td></tr></table></div>
+<p>Labs 31, 33, 34, 35, 36, 37 and 38 grow one support agent in <strong>one project folder</strong>, <code>orderly-agent</code>: each starts where the last one ended. Lab 32 builds a research team in a folder of its own, <code>research-team</code>. A 5-question topic quiz on the LMS ends each topic. If you get stuck, ask your trainer.</p>
+<h2 id="three-places-claude-code-reads-instructions-from">Three places Claude Code reads instructions from</h2>
+<div class="tw"><table><tr><th>File</th><th>Who it is for</th><th>When it loads</th></tr><tr><td><code>~/.claude/CLAUDE.md</code></td><td>only you, on every project</td><td>every session</td></tr><tr><td><code>./CLAUDE.md</code> (here it imports <code>@AGENTS.md</code>)</td><td>your team: it lives in git</td><td>every session in this project</td></tr><tr><td><code>.claude/rules/testing.md</code> with <code>paths: tests/**/*.py</code></td><td>your team, for one kind of file</td><td>only when Claude reads or edits a file that matches the path</td></tr></table></div>
+<p>A rule that applies to tests only belongs in the third place. It costs no context while Claude works on <code>agent.py</code>, and it can't be forgotten when Claude works on a test. That's Tasks 3.1 and 3.3 in one folder.</p>
+<h2 id="what-you-ll-build">What you'll build</h2>
+<pre class="plain">  orderly-agent/
+    CLAUDE.md                     @AGENTS.md + what the project is and how to test it    (always loaded)
+    AGENTS.md                     the rules every coding tool reads                       (always loaded)
+    .claude/rules/testing.md      paths: tests/**/*.py -&gt; the unit-test conventions       (loads on tests/ only)
+    tests/test_tools.py           written by Claude Code, following testing.md
+    pyproject.toml                pytest as a dev dependency, testpaths = [&quot;tests&quot;]</pre>
+<h2 id="what-s-in-this-folder">What's in this folder</h2>
+<div class="tw"><table><tr><th>File</th><th>What it is</th></tr><tr><td><code>prompts.html</code></td><td>every prompt below, each with a Copy button</td></tr><tr><td><code>solution/</code></td><td>our finished code, for your trainer only: it is not in the GitHub repo. Build your own with the prompts.</td></tr><tr><td><code>sample-output.txt</code></td><td>our run: the instruction files Claude Code listed before and after it touched <code>tests/</code>, and <code>pytest</code></td></tr></table></div>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li><strong>This lab needs Claude Code</strong>, because path-scoped rules in <code>.claude/rules/</code> are a Claude Code feature. Other tools have their own version: Cursor reads <code>.cursor/rules/*.mdc</code> with <code>globs:</code>, and Codex merges the <code>AGENTS.md</code> files from the repository root down to the folder you start it in (a <code>tests/AGENTS.md</code> applies when you work from <code>tests/</code>). The idea is the same; the file names and the trigger differ.</li><li>Open your <code>orderly-agent</code> project folder from Lab 35 in Claude Code: <code>uv run test_agent.py</code> must say 9/9. Stuck? Ask your trainer.</li></ul>
+<p><strong>Tested on 5 Dec 2026</strong> in Claude Code 2.1.335, two runs, at the end of the Lab 31-35 series. Both times Prompt 2 listed <code>CLAUDE.md</code> and <code>AGENTS.md</code> (and the user's own <code>~/.claude/CLAUDE.md</code>) but not <code>testing.md</code>; both test files followed every rule in <code>testing.md</code> (76 and 40 tests, all passing, no API calls); and both times Prompt 4 listed <code>testing.md</code> as new, loaded after Claude worked on files under <code>tests/</code>. Not a benchmark.</p>
+<h2 id="step-1-write-the-project-memory-and-the-path-rule-7-minutes">Step 1 · Write the project memory and the path rule (7 minutes)</h2>
+<h3>Prompt 1</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p1">Copy prompt</button></div><pre id="p1">Set up project memory and a path-scoped testing rule for this project. Don&#x27;t write any tests yet.
+
+1. Keep CLAUDE.md&#x27;s first line @AGENTS.md. Under it add a short section &quot;# Orderly support agent (Claude Code project memory)&quot;:
+   tools.py holds the four support tools; support_server.py serves them over MCP; agent.py is the agentic loop with
+   the PreToolUse and PostToolUse hooks in hooks.py. Run the unit tests with `uv run pytest -q`; run the live agent
+   tests with `uv run test_agent.py`.
+2. Create .claude/rules/testing.md with this exact content:
+---
+paths:
+  - &quot;tests/**/*.py&quot;
+---
+# Unit-test rules (they load only when you work on files under tests/)
+
+- Use pytest. Shared fixtures go in tests/conftest.py.
+- Unit tests never call the Anthropic API, never start the MCP server and never read .env.
+- Test the functions in tools.py directly: `from tools import ...`.
+- Name every test test_&lt;function&gt;_&lt;behaviour&gt;, for example test_lookup_order_wrong_customer.
+- Every failure case uses pytest.raises(ToolFailure) and asserts the errorCategory.
+- Start every test file with this docstring: &quot;&quot;&quot;Unit tests. Conventions: .claude/rules/testing.md&quot;&quot;&quot;
+3. Run `uv add --dev pytest`.
+4. In pyproject.toml add [tool.pytest.ini_options] with pythonpath = [&quot;.&quot;] and testpaths = [&quot;tests&quot;]
+   (so pytest never collects test_agent.py, which makes live API calls).</pre></div>
+<p class="check"><strong>Checkpoint.</strong> <code>CLAUDE.md</code>, <code>.claude/rules/testing.md</code> and the <code>[tool.pytest.ini_options]</code> block exist. Read <code>testing.md</code> yourself: those six lines are the only place the conventions are written.</p>
+<p>Now type <strong><code>/clear</code></strong> in Claude Code. It starts a fresh conversation in the same folder, so Claude forgets that it just wrote the rule. Only the files can tell it.</p>
+<h2 id="step-2-ask-what-claude-code-can-see-3-minutes">Step 2 · Ask what Claude Code can see (3 minutes)</h2>
+<h3>Prompt 2</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p2">Copy prompt</button></div><pre id="p2">Which instruction files (CLAUDE.md, AGENTS.md, rules) are loaded in your context right now? List each path.
+Don&#x27;t open or search any file to answer: tell me only what is already loaded.</pre></div>
+<p class="check"><strong>Checkpoint.</strong> Claude names <code>CLAUDE.md</code> and <code>AGENTS.md</code> (plus your own <code>~/.claude/CLAUDE.md</code> if you have one). It does <strong>not</strong> name <code>.claude/rules/testing.md</code>: nothing under <code>tests/</code> has been touched yet, so the rule hasn't loaded.</p>
+<h2 id="step-3-ask-for-tests-without-the-rules-12-minutes">Step 3 · Ask for tests, without the rules (12 minutes)</h2>
+<h3>Prompt 3</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p3">Copy prompt</button></div><pre id="p3">Write unit tests for tools.py in tests/test_tools.py.</pre></div>
+<p>That's the whole prompt. Don't add any conventions. <strong>Run it in your terminal</strong>, in your project folder:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c1">Copy command</button></div><pre id="c1">uv run pytest -q</pre></div>
+<p class="check"><strong>Checkpoint.</strong> All tests pass (ours: <code>31 passed</code>, in a hundredth of a second, because no test calls the API). Open <code>tests/test_tools.py</code> and tick off the rules you never typed:</p>
+<ul><li>the first line is <code>&quot;&quot;&quot;Unit tests. Conventions: .claude/rules/testing.md&quot;&quot;&quot;</code>;</li><li>every test is named <code>test_&lt;function&gt;_&lt;behaviour&gt;</code>, such as <code>test_lookup_order_wrong_customer</code>;</li><li>every failure case uses <code>pytest.raises(ToolFailure)</code> and checks the <code>errorCategory</code>;</li><li>nothing imports <code>anthropic</code>, starts <code>support_server.py</code> or reads <code>.env</code>.</li></ul>
+<p>If a test fails, paste this into Claude Code:</p>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p4">Copy prompt</button></div><pre id="p4">uv run pytest -q has a failing test. Show me which one and why. If tools.py is right, fix the test, following .claude/rules/testing.md.</pre></div>
+<h2 id="step-4-ask-again-3-minutes">Step 4 · Ask again (3 minutes)</h2>
+<h3>Prompt 4</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p5">Copy prompt</button></div><pre id="p5">Read tests/test_tools.py. Then list the instruction files loaded in your context again. Which one is new, and why did it load now?</pre></div>
+<p class="check"><strong>Checkpoint.</strong> This time Claude lists <code>.claude/rules/testing.md</code> too, and says it loaded because a file matching <code>tests/**/*.py</code> was read or written. A rule with <code>paths:</code> waits for a matching file; <code>CLAUDE.md</code> is always there. In our runs the rule arrived right after Claude's first write to <code>tests/</code>, and in one run Claude then rewrote its first draft to match it: the rule shapes the file even when it loads mid-task.</p>
+<h2 id="run-it">Run it</h2>
+<p>From your project folder. Run them yourself in a terminal, or with <code>!</code> in Claude Code.</p>
+<div class="tw"><table><tr><th>What</th><th>Command</th></tr><tr><td>The unit tests: fast, free, no API calls</td><td><code>uv run pytest -q</code></td></tr><tr><td>The live agent tests from Lab 34: nine checks, real API calls</td><td><code>uv run test_agent.py</code></td></tr><tr><td>See which memory files Claude Code loaded</td><td><code>/memory</code> in Claude Code</td></tr></table></div>
+<h2 id="on-the-exam">On the exam</h2>
+<ul><li><strong>Path-scoped rules (3.3).</strong> A <code>.claude/rules/</code> file with a <code>paths:</code> glob in its YAML frontmatter loads only when Claude Code works on a matching file, so the test rules cost no context while you edit <code>agent.py</code>.</li><li><strong>Globs beat folder CLAUDE.md files (3.3).</strong> When the convention follows a file type spread across the tree, such as <code>**/*.test.tsx</code>, choose one glob rule over a CLAUDE.md in every folder (simulator Lab 15).</li><li><strong>Where each instruction lives (3.1).</strong> <code>~/.claude/CLAUDE.md</code> is yours alone; the project's <code>CLAUDE.md</code> is shared through git. A rule a teammate never sees is usually in the wrong file.</li></ul>
+<h2 id="explain-it-back-with-your-trainer">Explain it back (with your trainer)</h2>
+<ul><li><strong>1.</strong> You put a rule in <code>~/.claude/CLAUDE.md</code>. Does your teammate get it when they clone the repo? Where should a team rule go instead?</li><li><strong>2.</strong> Why does the testing rule live in <code>.claude/rules/</code> with <code>paths:</code>, and not in <code>CLAUDE.md</code>?</li><li><strong>3.</strong> Before Step 4, Claude did not have <code>testing.md</code> loaded, yet the tests followed it. When did it load?</li><li><strong>4.</strong> Why does <code>testpaths = [&quot;tests&quot;]</code> matter in this project?</li></ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="tw"><table><tr><th>You see</th><th>Fix prompt</th></tr><tr><td><code>pytest</code> runs <code>test_agent.py</code> and makes live calls</td><td>"Set testpaths = ["tests"] under [tool.pytest.ini_options] in pyproject.toml."</td></tr><tr><td><code>ModuleNotFoundError: No module named &#x27;tools&#x27;</code></td><td>"Set pythonpath = ["."] under [tool.pytest.ini_options] in pyproject.toml."</td></tr><tr><td>The tests ignore the conventions</td><td>Check the frontmatter yourself: <code>paths:</code> must be the first thing in the file, between two <code>---</code> lines, with the glob in quotes. Then <code>/clear</code> and ask again.</td></tr><tr><td>Claude lists testing.md in Step 2</td><td>It opened or searched files to answer. Run <code>/clear</code> and ask again with "don't open or search any file".</td></tr><tr><td>You use Cursor or Codex</td><td>Put the same six lines in <code>.cursor/rules/testing.mdc</code> with <code>globs: tests/**/*.py</code>, or in <code>tests/AGENTS.md</code> for Codex (start Codex in <code>tests/</code>).</td></tr></table></div>
+<p class="next"><a href="lab.html?n=16">Next lab: Lab 16 &#9654;</a></p>
+<p class="note">5 prompts and 1 terminal commands on this page. Built from the lab's README.md.</p>
+</main>
+<footer class="powered-by">Powered by <a href="https://www.tertiaryinfotech.com/" target="_blank" rel="noopener">Tertiary Infotech Academy Pte Ltd</a></footer>
+<script>
+function fallbackCopy(text){const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(t);return ok}
+document.querySelectorAll('.copy').forEach(b=>{b.dataset.label=b.textContent;b.addEventListener('click',async()=>{
+  const text=document.getElementById(b.dataset.for).innerText; let ok=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true}}catch(e){}
+  if(!ok) ok=fallbackCopy(text);
+  b.textContent=ok?'Copied ✓':'Press Ctrl+C'; b.classList.add('done');
+  if(!ok){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.for));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  setTimeout(()=>{b.textContent=b.dataset.label;b.classList.remove('done')},1800);
+})});
+</script></body></html>
