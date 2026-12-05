@@ -31,7 +31,7 @@
   "topic": 1,
   "after": 2,
   "folder": "research-team",
-  "what": "A coordinator and four subagents research any topic; live web search through the Firecrawl MCP server",
+  "what": "Four steps: the tools (Firecrawl's MCP search tool), a search subagent and a writer, a coordinator that sends one search per area; research any topic",
   "minutes": 45,
   "why": "Task 1.2 in your own code. The coordinator's plan decides what gets researched: with the narrow plan every subagent succeeds and the report still misses three sectors.",
   "when": "after Task 1.2",

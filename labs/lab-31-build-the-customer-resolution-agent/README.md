@@ -26,8 +26,8 @@ Labs 31, 33, 34, 35, 36, 37 and 38 grow one support agent in **one project folde
 ## What you'll build
 
 ```
-  31.1  first_call.py   one request, one reply: model, max_tokens, system prompt, effort, stop sequence
-  31.2  chat.py         a chatbot: the history list you send IS its memory
+  31.1  hello.py        type a prompt, get one answer back: one HTTP request
+  31.2  chat.py         a chatbot: the history list you resend IS its memory
   31.3  customer message
               |
               v
@@ -48,7 +48,7 @@ Simulator Lab 1 showed you the loop, and Lab 8 showed why tool descriptions matt
 | `starter/.env.example` | the one line your `.env` needs |
 | `prompts.html` | every prompt below, each with a Copy button |
 | `solution/` | our finished code, for your trainer only: it is not in the GitHub repo. Build your own with the prompts. |
-| `sample-output.txt` | a live run of `solution/`: every `first_call.py` setting, both chat modes, and the agent on three customers |
+| `sample-output.txt` | a live run of `solution/`: `hello.py`, `chat.py`, and the agent on three customers |
 
 ## Before you start (5 minutes)
 
@@ -66,7 +66,7 @@ Every Claude call your code makes uses `claude-haiku-5-5` and your key: a run co
 - When something is wrong, **paste the error back** and say what you expected, naming the file and the behaviour.
 - **You run the code yourself.** A prompt writes the code; the command under **Run it in your terminal** runs it, with its own Copy button. Open a terminal in your project folder: in VS Code, Cursor, Windsurf or Antigravity, **Terminal → New Terminal**; in Claude Code you can also type `!` and then the command. If the output doesn't match the Checkpoint, paste it back into the chat.
 
-**Tested on 5 Dec 2026.** We pasted these exact prompts, the whole series 31 → 33 → 34 → 35 → 36 in one project folder, into Claude Code 2.1.335, two runs. Run 1: `test_agent.py` passed 9/9 at the end of Lab 34 and again after the move to MCP in Lab 35, `tool_choice_demo.py` showed all four settings, and Lab 36's tests passed (76 passed), following every rule in `testing.md`. Run 2: our test harness had created an empty `.env` before Prompt 1, Lab 31 Prompt 1 treated the empty file as missing and wrote the placeholder line into it, so the Lab 34 test could not reach the API (401, no checks run); once we removed the placeholder, the finished agent passed 9/9 and its 40 unit tests passed. Codex was not run on this version. Not a benchmark: your tool, model and wording will differ. Antigravity has no headless mode, so we couldn't machine-test it; the prompts use no tool-specific features.
+**Tested on 5 Dec 2026.** Lab 31 alone, after `hello.py` and `chat.py` were simplified: we pasted Prompts 1 to 5 into Claude Code 2.1.335 four times and Codex 0.172.0 four times, each in a fresh folder. All eight runs passed our 19 checks first time: `hello.py` 13 to 15 lines and `chat.py` 16 to 21, no functions or flags; a second `hello.py` run forgot Mei Lin; `chat.py` remembered her with 4 messages in the list; the agent refunded the $120 lamp. Earlier, we pasted these prompts, the whole series 31 → 33 → 34 → 35 → 36 in one project folder, into Claude Code 2.1.335, two runs. Run 1: `test_agent.py` passed 9/9 at the end of Lab 34 and again after the move to MCP in Lab 35, `tool_choice_demo.py` showed all four settings, and Lab 36's tests passed (76 passed), following every rule in `testing.md`. Run 2: our test harness had created an empty `.env` before Prompt 1, Lab 31 Prompt 1 treated the empty file as missing and wrote the placeholder line into it, so the Lab 34 test could not reach the API (401, no checks run); once we removed the placeholder, the finished agent passed 9/9 and its 40 unit tests passed. Codex was not run on this version. Not a benchmark: your tool, model and wording will differ. Antigravity has no headless mode, so we couldn't machine-test it; the prompts use no tool-specific features.
 
 ## Step 1 · Set up the project (5 minutes)
 
@@ -102,96 +102,67 @@ Then show me the file tree, and tell me to open .env in the editor and replace p
 
 > Why AGENTS.md? It is the shared rules file that Codex, Antigravity, Cursor and most other coding agents read. Claude Code reads CLAUDE.md, and `@AGENTS.md` imports the same rules. Write a rule once and every tool follows it (Lab 13; Lab 36 goes further).
 
-## Step 2 · Lab 31.1: one call, every setting on a flag (12 minutes)
+## Step 2 · Lab 31.1: hello, Claude (10 minutes)
 
-One request, one reply. No loop, no tools, no memory. Every setting you can send is a flag, so you change one thing and watch what it does.
+Type a prompt, get one answer back. That is one HTTP request: your code POSTs your message to `https://api.anthropic.com/v1/messages`, with your key in a header, and Claude's reply comes back. No loop, no tools, no memory.
 
 ### Prompt 2
 
 ```text
-Create first_call.py: ONE Claude call with the anthropic Python SDK, no loop, no tools. Follow AGENTS.md.
+Create hello.py: I type a prompt and get one answer back from Claude. Follow AGENTS.md. Keep it as short as a
+teaching example: about 15 lines, top to bottom, no functions, no argparse, a short comment on the key lines.
 
-- Load ANTHROPIC_API_KEY from .env with python-dotenv.
-- System prompt: "You are the support assistant for Orderly, an online furniture store. Answer in at most two
-  sentences. Never promise a refund: a human agent decides refunds."
-- Command-line flags with argparse:
-  question (optional positional, default "My lamp arrived cracked. What can I do?")
-  --model (default claude-haiku-5-5)
-  --max-tokens (default 1024)
-  --effort low|medium|high|xhigh|max (default low), sent as output_config={"effort": ...}
-  --no-system (send no system prompt)
-  --stop TEXT (send it as stop_sequences=[TEXT])
-  --temperature FLOAT. Send it with extra_body={"temperature": ...} so the API, not the SDK, answers.
-- Print the request settings (everything except messages), then the reply text, stop_reason and the
-  input/output token counts. If the reply has no text, print "(no text: the token budget ran out)".
-- If the API returns a 400 error, print "400 from the API:" and its error message, then exit. Don't retry.
+- Load .env with python-dotenv and create the Anthropic client.
+- Read my prompt with input("You: ").
+- Send it as the only user message with client.messages.create (model claude-haiku-5-5, max_tokens 1024).
+- Print "Claude: " and the reply: join the text blocks of response.content (Claude may return a thinking block first).
+- Then print the token counts, like: 26 tokens in, 47 tokens out
 ```
 
-**Run it in your terminal**, one line at a time, and read each reply:
+**Run it in your terminal** three times. Each time, type the line under it and press Enter:
 
 ```bash
-uv run first_call.py
+uv run hello.py
 ```
 
-```bash
-uv run first_call.py --max-tokens 20
-```
+1. `Hi Claude! In one sentence, what is an API?`
+2. `Hi, I'm Mei Lin. My order is ORD-5501.`
+3. `What is my name and which order did I mention?`
 
-```bash
-uv run first_call.py --stop "."
-```
+**Checkpoint.** Run 1 answers in one sentence, about 26 tokens in and 47 out: you pay for both. Run 3 says it has no record of your name or order. Each request stands alone: the API kept nothing from run 2.
 
-```bash
-uv run first_call.py --no-system
-```
+Three things went into every request: `model` (which Claude answers), `max_tokens` (the most it may write) and `messages` (the conversation, here just your prompt). The reply's `content` is a list of blocks, and the answer is in its text blocks.
 
-```bash
-uv run first_call.py --temperature 0.2
-```
+**Try one change.** Ask your AI tool: *In hello.py, set max_tokens to 20 and also print response.stop_reason.* Run it with question 1: the answer stops mid-sentence and `stop_reason` is `max_tokens` (a full answer ends with `end_turn`). Your agent's loop in Step 5 runs on that same field.
 
-**Checkpoint.** Compare the five runs:
+## Step 3 · Lab 31.2: a chatbot that remembers (10 minutes)
 
-| Run | What you see | Why |
-|---|---|---|
-| default | two sentences, no refund promised, `stop_reason: end_turn` | the system prompt sets the role and the rules |
-| `--max-tokens 20` | the reply stops mid-word, `stop_reason: max_tokens` | `max_tokens` is a hard cap, and Haiku 5.5's thinking counts against it |
-| `--stop "."` | the reply ends before its first full stop, `stop_reason: stop_sequence` | Claude stops the moment it writes the stop text |
-| `--no-system` | a long, generic list: "check the seller's policy", carriers, PayPal | without a system prompt Claude doesn't know it works for Orderly |
-| `--temperature 0.2` | `400 from the API: temperature: Extra inputs are not permitted` | Haiku 5.5 takes no sampling parameters. You steer it with the system prompt, `effort`, `max_tokens` and stop sequences. |
-
-Try `--effort high` too: same question, more thinking tokens, a similar answer. Effort buys reasoning, not length.
-
-## Step 3 · Lab 31.2: a chatbot that remembers (8 minutes)
-
-Claude remembers nothing between calls. A chatbot "remembers" because your code sends the whole conversation every time.
+If the API keeps nothing, how does a chatbot remember? Your code resends the whole conversation every turn.
 
 ### Prompt 3
 
 ```text
-Create chat.py: a terminal chatbot with the same system prompt as first_call.py. Follow AGENTS.md.
+Create chat.py: a terminal chatbot that remembers the conversation. Follow AGENTS.md. Keep it as short as hello.py:
+top to bottom, no functions, no argparse, a short comment on the key lines.
 
-- Keep a list called history. For each line I type: append {"role": "user", ...}, call Claude
-  (claude-haiku-5-5, max_tokens 1024, output_config={"effort": "low"}) with the whole history,
-  then append the assistant turn (the whole response.content) and print "Claude: " and the reply.
-- After each reply print how many messages were sent and the input token count, like:
-  [sent 3 message(s), 194 input tokens]
-- quit or exit (or end of input) stops the chat.
-- A --no-history flag sends ONLY my latest message on every call, so I can see what Claude forgets.
+- SYSTEM_PROMPT = "You are the support assistant for Orderly, an online furniture store. Answer in at most two
+  sentences. Never promise a refund: a human agent decides refunds."
+- Keep a list called history. In a loop: read my line with input("You: "); /bye stops the chat.
+- Append my line as {"role": "user", "content": ...}, call client.messages.create with model claude-haiku-5-5,
+  system=SYSTEM_PROMPT, messages=history and max_tokens 1000, then append Claude's turn as
+  {"role": "assistant", "content": response.content}.
+- Print "Claude: " and the reply (the text blocks, as in hello.py), then a line like: 4 messages in the list, 188 tokens in
 ```
 
-**Run it in your terminal.** Type the two lines below, one at a time, then `quit`. Then do the same with `--no-history`.
+**Run it in your terminal.** Type the two lines below, one at a time, then `/bye`.
 
 ```bash
 uv run chat.py
 ```
 
-```bash
-uv run chat.py --no-history
-```
-
 Type: `Hi, I'm Mei Lin. My lamp in ORD-5501 arrived cracked.` then `What is my name and which order did I mention?`
 
-**Checkpoint.** With history, Claude answers "Mei Lin, ORD-5501" and the second call sends **3 messages** (about 194 input tokens). With `--no-history` it says it doesn't have your name or order: it sent **1 message**. The model has no memory; the `messages` list is the memory, and it grows with every turn. The agent you build next keeps the same list, with tool calls in it.
+**Checkpoint.** Claude answers "Mei Lin, ORD-5501": the question that stumped run 3 of `hello.py`. After turn 1 the list holds **2 messages** (91 tokens in); after turn 2 it holds **4**, and turn 2 sent about 188 tokens because it carried your first line and Claude's reply. The system prompt kept each answer to two sentences, with no refund promised. The model has no memory: the `history` list is the memory, and it grows, and costs more, every turn. The agent you build next keeps the same list, with tool calls in it.
 
 ## Step 4 · Lab 31.3: write the four tools (12 minutes)
 
@@ -288,9 +259,8 @@ From your project folder. Run them yourself in a terminal, or paste one into you
 
 | What | Command |
 |---|---|
-| One call, default settings | `uv run first_call.py` |
-| One call, one setting changed | `uv run first_call.py --max-tokens 20` (or `--stop "."`, `--no-system`, `--effort high`, `--temperature 0.2`) |
-| The chatbot, with and without memory | `uv run chat.py` / `uv run chat.py --no-history` |
+| One prompt, one answer | `uv run hello.py` |
+| The chatbot that remembers | `uv run chat.py` |
 | Check the tools on their own | `uv run check_tools.py` |
 | Run the agent on any message | `uv run agent.py "your customer message"` |
 | Mei Lin's $120 lamp | `uv run agent.py "Hi, I'm meilin@example.com. My lamp in ORD-5501 arrived cracked, photo attached. Refund please."` |
@@ -306,8 +276,8 @@ From your project folder. Run them yourself in a terminal, or paste one into you
 
 ## Explain it back (with your trainer)
 
-- **1.** `--temperature 0.2` came back as a 400. Which four settings do you still have to steer Haiku 5.5, and which one would you change to get shorter answers?
-- **2.** In `chat.py --no-history`, where did "Mei Lin" go? What does that tell you about where an agent's memory lives?
+- **1.** Which three things did every `hello.py` request carry, and which field of the reply tells your code whether Claude finished?
+- **2.** Run 3 of `hello.py` didn't know "Mei Lin", but `chat.py` did. What did `chat.py` send that `hello.py` didn't? What does that tell you about where an agent's memory lives?
 - **3.** Which line in `agent.py` decides whether the loop goes round again? What else stops it?
 - **4.** Why does every `tool_result` go back in one user message, and why must a failed tool still send one?
 - **5.** The system prompt says nothing about a $500 limit, yet Orderly has one. Would adding it to the prompt be enough? (Lab 33 answers this.)
@@ -317,9 +287,10 @@ From your project folder. Run them yourself in a terminal, or paste one into you
 | You see | Fix prompt |
 |---|---|
 | `authentication_error` / 401 | Check `.env` yourself: one line, no quotes, no spaces. Don't paste the key into the chat. |
-| `TypeError: ... unexpected keyword argument 'temperature'` | "Send temperature through extra_body, so the API answers instead of the SDK." |
 | `stop_reason=max_tokens` or an empty reply in agent.py | "Set max_tokens to 4096 (Haiku 5.5 thinks before it answers)." |
-| `chat.py` forgets with history on | "Append every user turn AND the whole assistant response.content to history, and send all of history." |
+| `chat.py` forgets your name | "Append every user turn AND the whole assistant response.content to history, and send all of history." |
+| The code is long: argparse, functions, classes | "Make it a short top-to-bottom script like the prompt asks: no functions, no argparse." |
+| `'ThinkingBlock' object has no attribute 'text'` | "Print the text blocks of response.content, not content[0]: Claude may think first." |
 | `tool_use ids were found without tool_result blocks` | "Send every tool_result in one user message right after the assistant turn." |
 | The loop never stops | "Stop when stop_reason is not tool_use, and after 10 turns at most." |
 | Claude invents an order | "Tools must read backend.json only. Check AGENTS.md." |

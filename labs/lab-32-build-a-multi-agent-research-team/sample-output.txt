@@ -1,115 +1,294 @@
-$ uv run test_research.py      (runs on the sample data in sources.json: needs no Firecrawl key, uses no credits)
-Scenario 1 · the narrow first plan (RULE_1_NARROW) on the sample data
+Lab 32 sample output: our runs of solution/ on claude-haiku-5-5, 5 December 2026.
+
+How these were made: the machine we tested on had no Firecrawl key, so firecrawl_search was served by a local
+test server that offers Firecrawl's own firecrawl_search definition and replays real Firecrawl search results
+we recorded the same day. Everything else (the coordinator, the subagents, every Claude call) ran live. In class
+every search is live with your own key, so your areas, sources and numbers will differ; the shape should not:
+one turn of parallel searches, one writer task, a report with a source URL for every finding.
+
+The runs below, in order:
+  1. Step 2   uv run tools.py                       one firecrawl_search through the MCP client
+  2. Step 3   uv run agents.py search "..."         one search subagent on its own
+  3. Step 5   uv run coordinator.py "AI impact on the healthcare industry"
+  4. Step 6   RULE_1 changed to the narrow plan, then "Impact of AI on creative industries"
+  5. Step 6   RULE_1 back, the same topic: the coordinator's first turn only (see the note there)
+
+==========================================================================================================
+$ uv run tools.py
+Tool from Firecrawl's server: firecrawl_search
+is_error: False
+{"success": true, "data": {"web": [{"url": "https://www.musicbusinessworldwide.com/80-of-people-want-ai-music-labeled-says-deezer-ipsos-survey-as-37-of-americans-now-see-ai-as-a-valuable-tool-for-musicians-down-from-54-in-2025/", "title": "80% of people want AI music labeled, says Deezer/Ipsos survey", "description": "Deezer/Ipsos second annual AI music study (17 Nov 2026): the share of US respondents who see AI as a valuable tool for musicians fell from 54% in 2025 to 37%; 69% think AI use by musicians might lead to a loss of creativity; 97% could not tell fully AI-generated music from human-made music in the 2025 blind test."}, {"url": "https://www.digitalmusicnews.com/2026/11/19/ai-music-kill-switch-survey/", "title": "More Than 80% of Americans Want an AI Music 'Kill Switch,' UMG Research Finds", "description": "Deezer finds 41% of listeners want to filter out AI music entirely; UMG  ...
+
+==========================================================================================================
+$ uv run agents.py search "Research how AI is changing medical imaging."
+  firecrawl_search: AI changing medical imaging radiology study results ok
+  firecrawl_search: FDA AI-enabled medical device list radiology authorizations number ok
+- Imaging and radiology is the most widely deployed clinical AI use case: 90% of surveyed organizations report at least partial deployment (n=38), but only 19% report a high degree of success. https://pmc.ncbi.nlm.nih.gov/articles/PMC12202002/
+- Medical imaging is a top AI use case in an industry survey: 38% overall and 61% among medtech, tools and diagnostics companies, versus 34% for diagnostic testing. https://www.nvidia.com/content/dam/en-zz/Solutions/lp/survey-report/healthcare-state-of-ai-report-2026-4559650-web.pdf
+- 75% of US health systems use or plan to use an AI platform in 2026, per a survey; this is general health AI, not imaging-specific. https://www.fiercehealthcare.com/ai-and-machine-learning/75-us-healthcare-systems-use-plan-use-ai-platform-2026
+
+Gaps: Both searches returned the same five results, so I found no clinical-accuracy studies, no FDA count of radiology AI authorizations, and no data on workflow or productivity effects in imaging. The findings above are adoption surveys, not evidence of clinical outcomes. The NVIDIA report is also vendor-produced, so treat its figures with caution.
+
+==========================================================================================================
+$ uv run coordinator.py "AI impact on the healthcare industry"
+
+Turn 1: 6 delegation(s)
+  -> search: 'Research topic: AI impact on the healthcare industry. Your area: CLINI'  [firecrawl_search ok, firecrawl_search ok]
+  -> search: 'Research topic: AI impact on the healthcare industry. Your area: DRUG '  [firecrawl_search ok, firecrawl_search ok]
+  -> search: 'Research topic: AI impact on the healthcare industry. Your area: ADMIN'  [firecrawl_search ok, firecrawl_search ok]
+  -> search: 'Research topic: AI impact on the healthcare industry. Your area: CLINI'  [firecrawl_search ok, firecrawl_search ok]
+  -> search: 'Research topic: AI impact on the healthcare industry. Your area: REGUL'  [firecrawl_search ok, firecrawl_search ok]
+  -> search: 'Research topic: AI impact on the healthcare industry. Your area: ECONO'  [firecrawl_search ok, firecrawl_search ok]
+  (9s for this turn's subagents)
+
+Turn 2: 1 delegation(s)
+  -> writer: 'Write and save a research report on: AI impact on the healthcare indus'  [save_report ok]
+  (25s for this turn's subagents)
+
+Turn 3: 0 delegation(s)
+The report covers AI's impact on healthcare across six areas: clinical diagnostics and imaging, drug discovery, administrative and payer operations, clinical documentation and LLM tools, regulation and governance, and economics and workforce. It is saved as report.md, and it labels which figures are verified, which are secondary or vendor-sourced, and where date conflicts or evidence gaps remain. Several areas are thin, including measured clinical outcomes, payer AI controversies, and liability, so treat those sections as preliminary.
+
+$ cat report.md
+# AI Impact on the Healthcare Industry: Research Report
+
+## Summary
+Evidence on AI in healthcare is strongest for adoption surveys and FDA device counts, and weakest for outcomes. Imaging and documentation tools are widely piloted, but few sources report measured clinical, financial, or safety results. Drug-discovery success claims and market forecasts are largely vendor-sourced, secondary, or unverified. Several sources carry 2026 dates outside the 2023–2025 window and are labelled as such. Research was limited to two searches per area, and most primary sources were not opened.
+
+## Area 1: Clinical Diagnostics and Medical Imaging
+
+**Verified (primary sources identified, not all opened)**
+- Imaging/radiology is the most widely deployed clinical AI use case: 90% of surveyed organizations report at least partial deployment (n=38), but only 19% report a high degree of success. Publication date not shown; appears to be 2025. Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC12202002/
+- FDA AI-enabled device list: over 1,600 AI-enabled devices authorized, stated as of September 2026 (**2026 date, outside the 2023–2025 window**). Source: https://www.fda.gov/medical-devices/digital-health-center-excellence/artificial-intelligence-enabled-medical-devices
+- CRS report IF13245 (PDF dated June 10, 2026, **2026 date, outside window**): about 1,450 AI-enabled devices authorized, mostly radiology, cardiology, and neurology. Source: https://www.congress.gov/crs_external_products/IF/PDF/IF13245/IF13245.1.pdf
+
+**Secondary or unverified (vendor or secondary sources)**
+- NVIDIA vendor survey (2026, **vendor-sourced, outside window**): medical imaging a top use case, 38% overall and 61% among medtech/tools/diagnostics companies; diagnostic testing 34%. Source: https://www.nvidia.com/content/dam/en-zz/Solutions/lp/survey-report/healthcare-state-of-ai-report-2026-4559650-web.pdf
+- JAMA Netw Open (2024 AHA IT Supplement): 31.5% of hospitals were current generative AI users in EHR; 24.7% planned adoption within a year. Known only secondhand via https://intuitionlabs.ai/articles/ai-adoption-us-hospitals-survey-data. Not opened at the primary source.
+
+**Missing**
+- Measured trial performance (e.g., mammography, pathology).
+- Bias and generalizability evidence.
+- Deployment failure evidence.
+
+**Date conflicts**
+- FDA count (over 1,600, September 2026) and CRS count (about 1,450, June 10, 2026) come from different dates and are not comparable. They must not be merged.
+- The 90% / n=38 survey and the Area 4 Poon et al. survey (43 systems) cite the same PMC URL but report different sample sizes. Reconcile against the paper before use.
+
+## Area 2: Drug Discovery and Pharma R&D
+
+**Verified**
+- None independently verified in this research.
+
+**Secondary or unverified**
+- GENESIS-IPF Phase IIa (listed as Nature Medicine, 2025; 71 patients, 22 sites, 12 weeks): 60 mg once-daily arm mean FVC change +98.4 mL (95% CI 10.9–185.9) vs −20.3 mL placebo. **Secondary page; verify against the paper.** Source: https://www.noah.bio/insight/421b9c9f-c7c6-4b2f-ad23-463b67624a0f
+- About 90% of clinical-stage candidates fail to reach approval; a review states AI-assisted candidates show a broadly comparable rate. Undated. Source: https://www.mdpi.com/1424-8247/19/6/916
+- Headline claim of 90% Phase I success for AI-designed drugs: **unverified**, snippet dated September 2026 (**outside window**), no supporting numbers. Source: https://www.2minutemedicine.com/ai-designed-drugs-hit-90-phase-i-success-rate-in-trials/
+- Drug Target Review 2026 outlook (**2026, forecast, not evidence**): AI-designed drugs entering pivotal trials; Phase III results will be the first large test. Source: https://www.drugtargetreview.com/ai-in-drug-discovery-predictions-for-2026/1865962.article
+
+**Missing**
+- Verified timeline and cost figures.
+- Primary data on Insilico rentosertib or Recursion programmes.
+- Evidence on target identification, trial design, or patient recruitment.
+
+**Date conflicts**
+- The 2025 Nature Medicine date for GENESIS-IPF is from a secondary page and should be checked against the paper.
+
+## Area 3: Administrative Operations, Revenue Cycle, and Payers
+
+**Verified**
+- None independently verified in this research.
+
+**Secondary or unverified**
+- STAT article (URL dated 2026-12-03, **outside window**): scribes and billing tools drive hospital generative AI adoption. No percentage visible. Source: https://www.statnews.com/2026/12/03/hospital-use-of-generative-ai-explosive-growth-health-tech/
+- Health Affairs Scholar (2022 data): 18.7% of US hospitals used any AI across five operational categories. Secondary only, via https://intuitionlabs.ai/articles/ai-adoption-us-hospitals-survey-data. Original: https://academic.oup.com/healthaffairsscholar/article/2/10/qxae123/7775605
+
+**Missing**
+- Savings or productivity figures for coding, denials, prior authorization, claims, and scheduling.
+- Payer AI controversies (UnitedHealth/naviHealth nH Predict, Cigna PXDX): unverified and unsourced.
+- US administrative cost share figure.
+
+**Date conflicts**
+- The Health Affairs Scholar data year (2022) and the article identifier (qxae123, suggesting 2024 publication) should be checked against the original.
+
+## Area 4: Clinical Documentation and Generative AI / LLM Tools
+
+**Verified**
+- Poon et al., JAMIA (May 2025; fall 2024 survey of 43 large US health systems): all 43 reported ambient AI notes activity, the only one of 37 use cases with no system at zero; 14% fully deployed, 47% in limited areas; 53% reported high success with AI for documentation. Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC12202002/ (sample size conflicts with Area 1; see above)
+
+**Secondary or unverified**
+- Yang & Graetz, AJMC: nearly two-thirds of Epic hospitals adopted ambient AI; higher uptake among larger, not-for-profit, higher-workload, and financially stronger hospitals. Publication date not shown. Source: https://www.ajmc.com/view/ambient-ai-tool-adoption-in-us-hospitals-and-associated-factors
+- JAMA Netw Open (published Dec 2025, 2024 data): 31.5% of hospitals current generative AI users; 24.7% planned. Secondary only: https://intuitionlabs.ai/articles/ai-adoption-us-hospitals-survey-data
+- Doximity 2026 report (**vendor-sourced, 2026, outside window**; secondary via writevoice): 29% of US physicians surveyed Nov 2025–Jan 2026 used voice documentation tools, up from 20% in Mar–Apr 2025. Secondary: https://www.writevoice.io/statistics/ai-in-healthcare-statistics/ Primary: https://www.doximity.com/reports/state-of-ai-medicine-report/2026
+
+**Missing**
+- Measured time-savings or burnout RCT/cohort data.
+- LLM patient-message error rates.
+- LLM clinical decision support benchmarks vs real-world accuracy.
+- Patient chatbot safety and hallucination documentation.
+- Ambient scribe safety incident data.
+
+**Date conflicts**
+- The Doximity survey windows (Mar–Apr 2025 and Nov 2025–Jan 2026) are different periods and should not be presented as a single trend without noting this.
+- JAMA Netw Open is dated Dec 2025 here, but Area 2 of the brief lists the same survey as 2024 data; the 2024 refers to data year only.
+
+## Area 5: Regulation, Liability, and Governance
+
+**Verified**
+- FDA and CRS device figures as in Area 1 (dates conflict; see above).
+- CRS (secondary to the report itself): AI tools are used for financial, administrative, and clinical purposes, challenging regulators to balance oversight and access to low-risk products. Source: https://www.congress.gov/crs_external_products/IF/PDF/IF13245/IF13245.1.pdf
+
+**Secondary or unverified**
+- EU AI Act medical device classification timelines (e.g., Annex I, August 2027) come from the research brief and are **unverified**.
+
+**Missing**
+- Source on FDA PCCP (predetermined change control plan) guidance.
+- Source on HHS/ONC HTI-1 transparency rules.
+- State-law sources on AI in insurance utilization review or patient communications.
+- EU AI Act medical classification source.
+- Liability and malpractice sources.
+
+**Date conflicts**
+- The August 2027 EU AI Act date is from the brief and is not confirmed by a source.
+
+## Area 6: Economics, Investment, Adoption, and Workforce
+
+**Verified**
+- None independently verified in this research.
+
+**Secondary or unverified (vendor or secondary sources)**
+- Menlo Ventures, "2026: The State of AI in Healthcare" (**VC vendor with portfolio interests, 2026, outside window**): healthcare AI spend grew 2.5x to $3.7B; AI drug discovery spend rose from $30M to $700M; incumbents took 68% of new scribing dollars and hold 46% market share. Source: https://menlovc.com/perspective/2026-the-state-of-ai-in-healthcare/
+- Market forecasts diverge (**paid syndicated reports; methodology not visible; long-range endpoints low-credibility**):
+  - Grand View Research: $36.7B (2025) to $505.6B (2033), CAGR 38.9%. Source: https://www.grandviewresearch.com/industry-analysis/artificial-intelligence-ai-healthcare-market
+  - Global Market Insights: $36.5B (2025), $52.19B (2026), $722.59B (2035), CAGR 34.79%. Source: https://www.gminsights.com/industry-analysis/healthcare-artificial-intelligence-market
+- AMA 2026 physician survey (**secondary, via Doximity social post**): 81% of physicians use AI in practice, more than double 2023. The same post's headline says 85% use weekly. Source: https://www.facebook.com/doximity/posts/a-year-ago-half-of-physicians-used-ai-at-work-weekly-today-its-85-and-more-than-/1629901662500592/
+- Medical Economics (undated, qualitative): survey respondents rank people management ahead of AI as the top skills gap; practices paying for shortfall in burnout. Source: https://www.medicaleconomics.com/view/burnout-and-consolidation-we-re-expecting-too-little-of-ai
+- Forbes/athenahealth (2024-04-01, **vendor-authored**): 26% of physicians believe AI could help solve burnout. Source: https://www.forbes.com/sites/athenahealth/2024/04/01/revolutionizing-care-ais-role-in-reducing-physician-burnout/
+
+**Missing**
+- Rock Health funding totals.
+- AHA, Bain, or KLAS data.
+- Primary AMA release.
+- ROI evidence.
+- Patient trust surveys (Pew, KFF).
+- Workforce labour studies.
+
+**Date conflicts**
+- AMA figures conflict: 81% "use AI" vs 85% "weekly use" in the same post. Verify against the AMA primary release.
+- Global Market Insights 2026 value ($52.19B) and Grand View 2025 value ($36.7B) are from different publishers and cannot be reconciled without methodology.
+- Forbes/athenahealth (2024) and Medical Economics (undated) are older or undated, and should not be presented as current.
+
+## Gaps
+- No primary-source verification for most figures; most primary sources were not opened.
+- No measured trial performance for imaging or pathology AI.
+- No bias, generalizability, or deployment failure evidence.
+- No verified drug-discovery timelines, costs, or primary trial data beyond a single secondary page.
+- No savings or productivity figures for administrative AI; payer controversies unsourced.
+- No measured time-savings, burnout, or safety data for ambient scribes or LLM tools.
+- No FDA PCCP, HHS/ONC HTI-1, state-law, EU AI Act, or liability sources.
+- No Rock Health, AHA, Bain/KLAS, primary AMA, Pew, or KFF data.
+- Date conflicts above remain unresolved; 2026-dated sources are outside the 2023–2025 window and are labelled as such.
+
+## Cross-Cutting Caveat
+The research ran only two searches per area. Many results were duplicates, and most primary sources were not opened. Figures marked secondary, vendor-sourced, or unverified should not be cited as fact.
 
 
-Coordinator turn 1: stop_reason=tool_use, 4 delegation(s)
-  -> search: 'Research topic: Impact of AI on creative industries. Your subtask: AI in digital art creat' (2 tool calls)
-       search_web({"query": "generative AI digital art creation artists survey adoption income"}) ok
-       search_web({"query": "AI art copyright lawsuit artists licensing 2024 2025"}) ok
-  -> search: 'Research topic: Impact of AI on creative industries. Your subtask: AI in graphic design. F' (2 tool calls)
-       search_web({"query": "AI in graphic design adoption productivity freelance demand"}) ok
-       search_web({"query": "generative AI graphic designers jobs survey 2025"}) ok
-  -> search: 'Research topic: Impact of AI on creative industries. Your subtask: AI in photography. Find' (2 tool calls)
-       search_web({"query": "AI in photography professional photographers income 2024 survey"}) ok
-       search_web({"query": "AI generated images stock photo market authenticity labeling photography"}) ok
-  -> documents: 'Read these two documents and extract every finding relevant to the impact of AI on creativ' (2 tool calls)
-       read_document({"name": "Halden-Rao-2026-Journal-of-Creative-Economies.pdf"}) ok
-       read_document({"name": "BrightCanvas-Customer-Benchmark-2026.pdf"}) ok
-  (4 subagent(s) in 6s)
+==========================================================================================================
+# RULE_1 changed to the exam scenario's narrow plan:
+#   1. Split the topic into three search tasks: AI in digital art creation; AI in graphic design; AI in photography.
+$ uv run coordinator.py "Impact of AI on creative industries"
 
-Coordinator turn 2: stop_reason=tool_use, 1 delegation(s)
-  -> synthesis: 'Research topic: Impact of AI on creative industries. Combine the findings below into one J' (0 tool calls)
-  (1 subagent(s) in 12s)
+Turn 1: 3 delegation(s)
+  -> search: 'Research topic context: "Impact of AI on creative industries". Your su'  [firecrawl_search ok, firecrawl_search ok]
+  -> search: 'Research topic context: "Impact of AI on creative industries". Your su'  [firecrawl_search ok, firecrawl_search ok]
+  -> search: 'Research topic context: "Impact of AI on creative industries". Your su'  [firecrawl_search ok, firecrawl_search ok]
+  (6s for this turn's subagents)
 
-Coordinator turn 3: stop_reason=tool_use, 1 delegation(s)
-  -> report: 'Write the final cited report on the research topic "Impact of AI on creative industries", ' (0 tool calls)
-  (1 subagent(s) in 10s)
+Turn 2: 1 delegation(s)
+  -> writer: 'Topic: Impact of AI on creative industries. Write and save a report co'  [save_report ok]
+  (15s for this turn's subagents)
 
-Coordinator turn 4: stop_reason=end_turn, 0 delegation(s)
+Turn 3: 0 delegation(s)
+I split the topic into three parallel searches (digital art, graphic design, photography) and passed their findings to a writer, which saved the report as report.md. The report covers each sub-area, but the search returned almost no credible evidence beyond one low-reliability survey, so it is mostly a documented list of gaps and recommended follow-up searches.
 
---- checks, Scenario 1 (the narrow plan) ---
-PASS  every subagent completed: each returned its JSON and no tool call failed
-PASS  yet the coverage check flags music, writing and film as never searched
+$ cat report.md
+# AI and the Creative Industries: Digital Art, Graphic Design, and Photography (Evidence-Limited)
 
-Scenario 2 · the team's rule 1 on the same sample data
+## Summary
+
+The search phase produced very little credible evidence. One low-credibility, secondhand survey reports that 57% of gallery respondents use AI for emails and communications. That concerns gallery administration, not artist creation. Graphic design and photography returned no usable evidence: the design-related sources were a survey call with no results and vendor marketing. Most claims about AI's effects on these industries are therefore unsupported by this research.
+
+**Status key:** "Supported" means a finding from this research backs the claim. "Not supported" means no usable evidence was found.
+
+## 1. AI in Digital Art Creation
+
+**Status: Not supported.** No credible evidence was found on artist adoption, creation practices, or income.
+
+- Artsy "AI Survey 2026" (secondary report via LinkedIn post): 57% of gallery respondents use AI to draft or edit emails and other communications; 28% report other uses (snippet cut off, not verified). Relevance is gallery administration only, not artists or digital art creation. Credibility is low because the underlying survey could not be opened. Date per title: 2026. Source: https://www.linkedin.com/posts/arun-kakar-788161109_the-artsy-ai-survey-2026-what-galleries-activity-7440404571283353600-KIGt
+
+**Gaps:**
+- Working illustrators and concept artists: income effects and surveys (2023–2025). None found.
+- Andersen v. Stability AI and other training-data/copyright disputes: search returned unrelated FDA pages; no court update.
+- Not searched: Getty Images v. Stability AI; Midjourney/DeviantArt artist adoption; academic papers on AI art markets; prize controversies such as the 2022 Colorado State Fair case.
+
+## 2. AI in Graphic Design
+
+**Status: Not supported.** No credible evidence was found on designer adoption, employment, freelance rates, or agency use.
+
+- Reddit r/graphic_design post announcing a survey on Gen-AI's impact on graphic designers. No results were reported, so it is not usable as evidence. Source: https://www.reddit.com/r/graphic_design/comments/1kkpexc/participation_needed_quick_survey_on_genais/
+- Ropewalk "Best AI Tools for Graphic Designers in 2026": vendor marketing with no economic or survey data. Not relied on. Source: https://ropewalk.ai/blog/best-ai-tools-graphic-designers-2026
+
+**Gaps:**
+- Designer surveys on AI use and job impact.
+- Adobe Firefly, Canva Magic Studio, and Figma AI usage figures.
+- Graphic designer employment or freelance rate data (BLS, Upwork, Fiverr).
+- Brand and agency adoption figures.
+- Academic papers on AI in graphic design workflows.
+
+## 3. AI in Photography
+
+**Status: Not supported.** The searches returned no findings in this sub-area.
+
+**Gaps:**
+- Stock agency policies on AI uploads (Getty, Shutterstock, Adobe Stock).
+- Stock photo market size and contributor income.
+- Photographer adoption surveys.
+- In-camera and phone AI authenticity controversies (e.g., Samsung moon photo, Pixel generative edits).
+- C2PA/Content Credentials adoption by camera makers or platforms.
+- Photo contest and press photo AI disqualifications, including the Sony World Photography Awards case (not searched).
+- Synthetic media disclosure law (EU AI Act Article 50; US state laws).
+
+## Cross-Cutting: Evidence Limits
+
+- Only one item contains a numeric claim. It is secondhand, unverified, and concerns gallery administration.
+- No source supports a claim in more than one sub-area.
+- The search phase was thin. Absence of evidence here is not evidence that effects are absent.
+- Unverified background (not sourced from this research; treat as unconfirmed): AI image tools have been widely marketed to creative professionals, and training-data copyright litigation is ongoing. None of this is confirmed by the findings in this report.
+
+## Recommended Follow-Up Searches
+
+1. Open the primary Artsy AI Survey 2026 report and verify the 57% and 28% figures and their question wording.
+2. Check current docket status of Andersen v. Stability AI and Getty Images v. Stability AI.
+3. Retrieve US Copyright Office reports on AI and copyrightability.
+4. Search for illustrator and concept artist income or survey data, 2023–2025.
+5. Retrieve stock agency AI upload policies (Getty, Shutterstock, Adobe Stock).
+6. Search for C2PA/Content Credentials adoption by camera makers and platforms.
+7. Retrieve the text of EU AI Act Article 50 and current US state synthetic media laws.
+8. Look up photo contest disqualification cases (Sony World Photography Awards; 2022 Colorado State Fair).
+9. Search for Adobe Firefly, Canva, and Figma AI usage data, and for BLS, Upwork, or Fiverr designer data.
+10. Search academic literature on AI in graphic design workflows and AI art markets.
 
 
-Coordinator turn 1: stop_reason=tool_use, 7 delegation(s)
-  -> search: 'Research topic: Impact of AI on creative industries. Your subarea: MUSIC AND AUDIO (record' (2 tool calls)
-       search_web({"query": "AI music streaming platforms generated tracks economic impact musicians labels"}) ok
-       search_web({"query": "AI music copyright lawsuit training data voice cloning likeness"}) ok
-  -> search: 'Research topic: Impact of AI on creative industries. Your subarea: WRITING, PUBLISHING, JO' (2 tool calls)
-       search_web({"query": "AI impact on writers, translators, publishing and journalism surveys 2024 2025"}) ok
-       search_web({"query": "AI copyright lawsuit authors training data books court ruling"}) ok
-  -> search: 'Research topic: Impact of AI on creative industries. Your subarea: FILM, TELEVISION, ANIMA' (2 tool calls)
-       search_web({"query": "AI film television WGA SAG-AFTRA AI provisions"}) ERROR timeout
-       search_web({"query": "generative AI animation VFX studio adoption production costs jobs"}) ERROR timeout
-  -> search: 'Research topic: Impact of AI on creative industries. Your subarea: VISUAL ARTS, ILLUSTRATI' (2 tool calls)
-       search_web({"query": "AI image generators visual artists lawsuit Andersen v. Stability AI Getty v. Stability"}) ok
-       search_web({"query": "stock photography AI generated images marketplace photographers illustrators design agencies survey"}) ok
-  -> search: 'Research topic: Impact of AI on creative industries. Your subarea: VIDEO GAMES, ADVERTISIN' (2 tool calls)
-       search_web({"query": "AI in video game development survey layoffs generative assets"}) ok
-       search_web({"query": "generative AI advertising agency creative production and fashion design tools"}) ok
-  -> search: 'Research topic: Impact of AI on creative industries. Your subarea: CROSS-CUTTING ECONOMICS' (2 tool calls)
-       search_web({"query": "generative AI creative workers employment earnings economics report 2024 2025"}) ok
-       search_web({"query": "AI copyright training data policy EU AI Act transparency Copyright Office UK consultation"}) ok
-  -> documents: 'Read these two documents fully and extract every finding relevant to the impact of AI on c' (2 tool calls)
-       read_document({"name": "Halden-Rao-2026-Journal-of-Creative-Economies.pdf"}) ok
-       read_document({"name": "BrightCanvas-Customer-Benchmark-2026.pdf"}) ok
-  (7 subagent(s) in 7s)
+==========================================================================================================
+# RULE_1 back to the broad rule, the same topic. Only the coordinator's first turn is shown: in this run the
+# replayed search results for these areas were mostly off-topic (a limit of our test server, not of Firecrawl),
+# so the report it wrote is not a fair sample. What matters here is the plan: six areas, film, music and publishing among them.
+$ uv run coordinator.py "Impact of AI on creative industries"
 
-Coordinator turn 2: stop_reason=tool_use, 1 delegation(s)
-  -> synthesis: 'Topic: Impact of AI on creative industries. Combine the findings below into one synthesis ' (0 tool calls)
-  (1 subagent(s) in 14s)
-
-Coordinator turn 3: stop_reason=tool_use, 1 delegation(s)
-  -> report: 'Write the final cited report on the topic "Impact of AI on creative industries" using the ' (0 tool calls)
-  (1 subagent(s) in 11s)
-
-Coordinator turn 4: stop_reason=end_turn, 0 delegation(s)
-
---- checks, Scenario 2 (rule 1) ---
-PASS  a search ran for every sector: music, writing, film, visual arts
-PASS  two or more searches ran in parallel (same coordinator turn)
-PASS  every subagent used only its own tools
-PASS  the synthesis task carried the findings (3+ source URLs pasted in)
-PASS  the report task carried the synthesis (3+ source URLs pasted in)
-PASS  every source in report.json exists in sources.json
-PASS  the report cites sources from 3+ sectors
-PASS  the report lists the film search failure as a gap
-
-10/10 checks passed
-
-
-==========================================================================================
-LIVE CHECK against Firecrawl's MCP server, 5 Dec 2026 (https://mcp.firecrawl.dev/v2/mcp)
-We ran these WITHOUT an API key, on Firecrawl's keyless access, to check the client code.
-In class each learner uses their OWN free key from firecrawl.dev, in .env as FIRECRAWL_API_KEY.
-==========================================================================================
-
-1. list_tools on the server (first 150 characters of each description):
-TOOL firecrawl_scrape | Scrape one URL and return its content: markdown by default, or HTML, links, screenshots or branding data. Use it when the request identifies a page an
-TOOL firecrawl_search | Use this when you need current or specific information from the web: recent events, latest releases and versions, prices, people and companies, statis
-TOOL firecrawl_parse | Parse one supported document into markdown, HTML, links, summary, targeted answers, or JSON matching a schema. Supported inputs include common HTML, P
-
-2. One search subagent (agents.py run_subagent "search"), its only tool firecrawl_search from that server:
-  firecrawl_search {'query': 'AI in music production impact on creative industries survey report', 'objective': 'Find recent surveys or industry reports on how AI is affecting music production and creative industries.', 'limit': 5} ok 5 results
-  firecrawl_search {'query': 'generative AI music creators income jobs study 2024 2025', 'objective': 'Find studies or official data on the economic impact of generative AI on musicians and creative workers.', 'limit': 5} ok 5 results
-```json
-{
-  "area": "AI in music production",
-  "findings": [
-    {
-      "claim": "A CISAC-commissioned global economic study estimates that by 2028, 24% of music creator revenues will be at risk from generative AI, as the market for Gen AI music and audiovisual content rises to €64 billion.",
-      "source_url": "https://www.cisac.org/Newsroom/news-releases/global-economic-study-shows-human-creators-future-risk-generative-ai",
-      "source_title": "Global economic study shows human creators' future at risk from generative AI",
-      "published": "2 Dec 2024"
-    },
-    {
-      "claim": "UNESCO's Re|Shaping Policies for Creativity monitoring report, covering more than 120 countries, warns that generative AI is projected to drive significant income losses for artists by 2028.",
-      "source_url": "https://news.un.org/en/story/2026/02/1166989",
-      "source_title": "Artists face steep income decline due to AI, UNESCO finds | UN News",
-      "published": "unknown"
-    },
-    {
-      "claim": "In a UK APPG survey on AI and music, 83% of respondents agreed that if AI has been used to generate a song it must be clearly labelled, and 77% agreed that AI-generated music that fails to ac
+Turn 1: 6 delegation(s)
+  -> search: 'Research topic: Impact of AI on creative industries. Your area: VISUAL'  [firecrawl_search ok, firecrawl_search ok]
+  -> search: 'Research topic: Impact of AI on creative industries. Your area: FILM, '  [firecrawl_search ok, firecrawl_search ok]
+  -> search: 'Research topic: Impact of AI on creative industries. Your area: MUSIC '  [firecrawl_search ok, firecrawl_search ok]
+  -> search: 'Research topic: Impact of AI on creative industries. Your area: PUBLIS'  [firecrawl_search ok, firecrawl_search ok]
+  -> search: 'Research topic: Impact of AI on creative industries. Your area: VIDEO '  [firecrawl_search ok, firecrawl_search ok]
+  -> search: 'Research topic: Impact of AI on creative industries. Your area: CROSS-'  [firecrawl_search ok, firecrawl_search ok]
+  (7s for this turn's subagents)

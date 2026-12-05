@@ -29,7 +29,7 @@ pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-s
 <main>
 <h1>Get your Firecrawl API key</h1>
 <p><strong>Lab 32's search agent searches the live web through Firecrawl's MCP server. Each learner needs their own free Firecrawl API key: nobody shares one, and your trainer doesn't hand one out. Getting it takes about three minutes, and no credit card.</strong></p>
-<p><code>uv run test_research.py</code> needs no key: it runs on the lab's sample data. You need the key for live research only.</p>
+<p>You need the key from Step 2 on: <code>uv run tools.py</code> makes one real search with it.</p>
 <h2 id="step-1-sign-up">Step 1 · Sign up</h2>
 <p>Go to <a href="https://www.firecrawl.dev">firecrawl.dev</a> and sign up for a free account.</p>
 <h2 id="step-2-open-the-api-keys-page">Step 2 · Open the API Keys page</h2>
@@ -42,10 +42,10 @@ pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-s
 <p>Open <code>.env</code> in your editor, replace <code>paste-your-firecrawl-key-here</code> with your key, and save. No quotes, no spaces.</p>
 <p class="note">Never paste the key into the AI chat. Anything you type there is sent to the coding tool's servers. The prompts tell your coding tool never to open, print or ask for <code>.env</code>.</p>
 <h2 id="what-it-costs">What it costs</h2>
-<div class="tw"><table><tr><th></th><th></th></tr><tr><td>Free plan</td><td>1,000 credits every month, refreshed monthly. No credit card required.</td></tr><tr><td>One search</td><td>2 credits per 10 results, so the free plan covers about 500 searches a month.</td></tr><tr><td>One Lab 32 research run</td><td>about 8 to 12 searches of at most 5 results: roughly 20 credits.</td></tr><tr><td><code>uv run test_research.py</code></td><td>0 credits: it runs on the lab's fixed sample data.</td></tr></table></div>
+<div class="tw"><table><tr><th></th><th></th></tr><tr><td>Free plan</td><td>1,000 credits every month, refreshed monthly. No credit card required.</td></tr><tr><td>One search</td><td>2 credits per 10 results, so the free plan covers about 500 searches a month.</td></tr><tr><td>One Lab 32 research run</td><td>about 8 to 12 searches of at most 5 results: roughly 20 credits.</td></tr><tr><td><code>uv run tools.py</code> (Step 2)</td><td>one search of 3 results: about 1 credit.</td></tr></table></div>
 <p>Checked on <a href="https://www.firecrawl.dev/pricing">firecrawl.dev/pricing</a> on 5 Dec 2026. Prices and plans can change: check the page if in doubt.</p>
 <h2 id="how-lab-32-uses-the-key">How Lab 32 uses the key</h2>
-<p>Your <code>firecrawl_mcp.py</code> connects to Firecrawl's remote MCP server at <code>https://mcp.firecrawl.dev/v2/mcp</code> over Streamable HTTP and sends the key in the header <code>Authorization: Bearer fc-...</code> (<a href="https://docs.firecrawl.dev/mcp-server">docs.firecrawl.dev/mcp-server</a>). It lists the server's tools and gives the search agent exactly one of them: <code>firecrawl_search</code>.</p>
+<p>Your <code>tools.py</code> connects to Firecrawl's remote MCP server at <code>https://mcp.firecrawl.dev/v2/mcp</code> over Streamable HTTP and sends the key in the header <code>Authorization: Bearer fc-...</code> (<a href="https://docs.firecrawl.dev/mcp-server">docs.firecrawl.dev/mcp-server</a>). It lists the server's tools and keeps one of them, <code>firecrawl_search</code>, beside the team's own <code>save_report</code>; <code>agents.py</code> gives <code>firecrawl_search</code> to the search agent only.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <div class="tw"><table><tr><th>You see</th><th>What to do</th></tr><tr><td><code>FIRECRAWL_API_KEY is missing</code></td><td><code>.env</code> still has the placeholder, or the line has quotes or spaces. Fix it in the editor.</td></tr><tr><td><code>401</code> or <code>Unauthorized</code></td><td>The key is wrong or was deleted. Copy it again from the API Keys page.</td></tr><tr><td><code>402</code>, <code>429</code> or "insufficient credits"</td><td>This month's free credits are used up, or you hit the free plan's rate limit. Wait a minute and run again; check your credits on the dashboard.</td></tr></table></div>
 <p class="next"><a href="lab-32.html">Back to Lab 32 &#9654;</a></p>
