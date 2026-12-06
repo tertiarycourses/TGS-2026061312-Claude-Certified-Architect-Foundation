@@ -7,7 +7,7 @@ Prepare for Anthropic's CCAR-F exam task statement by task statement: answer eac
 | Course code | `TGS-2026061312` |
 | Programme | WSQ |
 | Duration | 2 days / 16 hours (14 hours of training, 2 hours of assessment) |
-| Courseware release | Trainer slides v4.5, Lesson Plan v4.3, Learner Guide v4.3 (6 Dec 2026) |
+| Courseware release | Trainer slides v4.6, Lesson Plan v4.4, Learner Guide v4.4 (7 Dec 2026) |
 | Official exam guide | [Anthropic's CCAR-F Exam Guide v1.0 (PDF, 39 pages)](exam-guide/Claude-Certified-Architect-Foundations-Exam-Guide-v1.0.pdf) |
 | Exam-question labs | [Run all 30 labs live in your browser](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/) |
 | Practice exam | [60 questions, scored by domain](https://exams.tertiaryinfotech.com/practice-exams/anthropic/anthropic-cca-foundations) |
@@ -199,9 +199,9 @@ Sit the [practice exam](https://exams.tertiaryinfotech.com/practice-exams/anthro
 ## In this repository
 
 - [Anthropic's CCAR-F Exam Guide v1.0, PDF](exam-guide/Claude-Certified-Architect-Foundations-Exam-Guide-v1.0.pdf)
-- [Trainer slides, PowerPoint](courseware/TGS-2026061312-Claude-Certified-Architect-Foundation-Trainer-Slides-v4.5.pptx) and [PDF](courseware/TGS-2026061312-Claude-Certified-Architect-Foundation-Trainer-Slides-v4.5.pdf)
-- [Lesson Plan, Word](courseware/LP-Claude-Certified-Architect-Foundation-v4.3.docx) and [PDF](courseware/LP-Claude-Certified-Architect-Foundation-v4.3.pdf)
-- [Learner Guide, Word](courseware/LG-Claude-Certified-Architect-Foundation-v4.3.docx), [PDF](courseware/LG-Claude-Certified-Architect-Foundation-v4.3.pdf) and [Markdown](courseware/LG-Claude-Certified-Architect-Foundation-v4.3.md)
+- [Trainer slides, PowerPoint](courseware/TGS-2026061312-Claude-Certified-Architect-Foundation-Trainer-Slides-v4.6.pptx) and [PDF](courseware/TGS-2026061312-Claude-Certified-Architect-Foundation-Trainer-Slides-v4.6.pdf)
+- [Lesson Plan, Word](courseware/LP-Claude-Certified-Architect-Foundation-v4.4.docx) and [PDF](courseware/LP-Claude-Certified-Architect-Foundation-v4.4.pdf)
+- [Learner Guide, Word](courseware/LG-Claude-Certified-Architect-Foundation-v4.4.docx), [PDF](courseware/LG-Claude-Certified-Architect-Foundation-v4.4.pdf) and [Markdown](courseware/LG-Claude-Certified-Architect-Foundation-v4.4.md)
 - [The labs folder](labs/): 30 simulator lab folders, the coding lab folders (31–38) and the six Python simulators
 - [`docs/`](docs/): the source of the [lab site](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/) (GitHub Pages)
 
