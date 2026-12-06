@@ -132,17 +132,16 @@
   "slug": "lab-38-a-human-approves-the-big-refunds",
   "title": "A human approves the big refunds",
   "tasks": [
-   "5.2",
    "1.4",
-   "5.5"
+   "5.2"
   ],
-  "short": "Human review email for big refunds",
+  "short": "Human approves refunds over $500",
   "topic": 5,
   "after": 30,
   "folder": "orderly-agent",
-  "what": "A human approves the big refunds: HTML review email",
-  "minutes": 40,
-  "why": "Tasks 5.2 and 1.4. Escalate on a policy gap, never on anger; only a human's recorded yes gets the big refund through.",
+  "what": "Two prompts: a refund over $500 emails you the case through Resend; your Approve click lets it through the hook",
+  "minutes": 30,
+  "why": "Tasks 1.4 and 5.2. The $500 rule lives in code, the handoff carries every fact a person needs, and only a human's recorded yes gets the big refund through.",
   "when": "end of Topic 5",
   "prompts": "lab-38.html"
  }

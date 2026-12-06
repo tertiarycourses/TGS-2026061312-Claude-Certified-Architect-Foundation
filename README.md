@@ -7,7 +7,7 @@ Prepare for Anthropic's CCAR-F exam task statement by task statement: answer eac
 | Course code | `TGS-2026061312` |
 | Programme | WSQ |
 | Duration | 2 days / 16 hours (14 hours of training, 2 hours of assessment) |
-| Courseware release | Trainer slides v4.4, Lesson Plan v4.2, Learner Guide v4.2 (5 Dec 2026) |
+| Courseware release | Trainer slides v4.5, Lesson Plan v4.3, Learner Guide v4.3 (6 Dec 2026) |
 | Official exam guide | [Anthropic's CCAR-F Exam Guide v1.0 (PDF, 39 pages)](exam-guide/Claude-Certified-Architect-Foundations-Exam-Guide-v1.0.pdf) |
 | Exam-question labs | [Run all 30 labs live in your browser](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/) |
 | Practice exam | [60 questions, scored by domain](https://exams.tertiaryinfotech.com/practice-exams/anthropic/anthropic-cca-foundations) |
@@ -41,7 +41,7 @@ The exam tests judgement more than recall. Most questions describe a system that
 ## How the course prepares you
 
 1. **All 30 task statements, as exam questions.** Each simulator lab on the [lab site](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/) opens with a four-option question in the exam's style. You commit to an answer, then press **Simulate it live** and watch the scenario run on `claude-haiku-5-5`: the lab's scenario board lights up row by row (the trap first, then the fix), beside a live diagram of the pattern (the agentic loop, the hook gates, a coordinator and its subagents, or separate passes and session forks), the code running, the API request and the outcome. The run pauses after the trap until you press **Proceed**. Nothing to install.
-2. **Build what the questions describe, inside each topic.** Right after the task it builds, each coding lab (31 to 38) gives you copy-ready prompts for your AI coding tool. Labs 31, 33, 34, 35 and 36 grow one customer resolution agent in one folder: one call and a chatbot, then the agentic loop (31), a PreToolUse hook (33), a PostToolUse hook and live tests (34), an MCP server with `tool_choice` (35), and CLAUDE.md with a path rule for its unit tests (36). Lab 32 builds a multi-agent research team in four steps (the project, the tools with Firecrawl's MCP search tool, the subagents, the coordinator), researches any topic on the live web, then swaps in the exam scenario's narrow plan to show why the coordinator's rule 1 matters. Lab 37 extracts 100 invoices into a RAG store; Lab 38 sends the big refunds to a human reviewer. The loop, the MCP server and the hooks become things you have run, not terms you have memorised.
+2. **Build what the questions describe, inside each topic.** Right after the task it builds, each coding lab (31 to 38) gives you copy-ready prompts for your AI coding tool. Labs 31 and 33 to 38 grow one customer resolution agent in one folder: one call and a chatbot, then the agentic loop (31), a PreToolUse hook (33), a PostToolUse hook and live tests (34), an MCP server with `tool_choice` (35), and CLAUDE.md with a path rule for its unit tests (36). Lab 32 builds a multi-agent research team in four steps (the project, the tools with Firecrawl's MCP search tool, the subagents, the coordinator), researches any topic on the live web, then swaps in the exam scenario's narrow plan to show why the coordinator's rule 1 matters. Lab 37 extracts 100 invoices into a RAG store; in Lab 38 a refund over $500 emails you the case through Resend, and only your Approve click lets it through the hook. The loop, the MCP server and the hooks become things you have run, not terms you have memorised.
 3. **The big picture, the practice exam, then the WSQ assessment.** After Topic 5, Anthropic's [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) ties it together: six stages run as a loop, and every stage uses something you built in this course. Then you sit the [practice exam](https://exams.tertiaryinfotech.com/practice-exams/anthropic/anthropic-cca-foundations) in Practice mode and review your score by domain. After it come the exam's format and fee, what it won't ask, the rules for retakes, and how to register. The course closes with the WSQ assessment: a Written Assessment and a Case Study built on the simulator labs.
 
 ![Lab 5 after a live run: with the $500 rule deleted from the prompt, Phase 1 pays the $780 refund; in Phase 2 the PreToolUse hook denies it and Claude escalates to a human](screenshot-lab.png)
@@ -190,7 +190,7 @@ Each topic table lists its simulator labs; the coding labs that sit inside the t
 
 | Lab | When | Task statements | What you build |
 |---|---|---|---|
-| 38 | end of Topic 5 | 5.2, 1.4, 5.5 | [A human approves the big refunds: HTML review email](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-38.html) ([folder](labs/lab-38-a-human-approves-the-big-refunds/)) |
+| 38 | end of Topic 5 | 1.4, 5.2 | [Two prompts: a refund over $500 emails you the case through Resend; your Approve click lets it through the hook](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/lab-38.html) ([folder](labs/lab-38-a-human-approves-the-big-refunds/)) |
 
 ### Practice exam
 
@@ -199,9 +199,9 @@ Sit the [practice exam](https://exams.tertiaryinfotech.com/practice-exams/anthro
 ## In this repository
 
 - [Anthropic's CCAR-F Exam Guide v1.0, PDF](exam-guide/Claude-Certified-Architect-Foundations-Exam-Guide-v1.0.pdf)
-- [Trainer slides, PowerPoint](courseware/TGS-2026061312-Claude-Certified-Architect-Foundation-Trainer-Slides-v4.4.pptx) and [PDF](courseware/TGS-2026061312-Claude-Certified-Architect-Foundation-Trainer-Slides-v4.4.pdf)
-- [Lesson Plan, Word](courseware/LP-Claude-Certified-Architect-Foundation-v4.2.docx) and [PDF](courseware/LP-Claude-Certified-Architect-Foundation-v4.2.pdf)
-- [Learner Guide, Word](courseware/LG-Claude-Certified-Architect-Foundation-v4.2.docx), [PDF](courseware/LG-Claude-Certified-Architect-Foundation-v4.2.pdf) and [Markdown](courseware/LG-Claude-Certified-Architect-Foundation-v4.2.md)
+- [Trainer slides, PowerPoint](courseware/TGS-2026061312-Claude-Certified-Architect-Foundation-Trainer-Slides-v4.5.pptx) and [PDF](courseware/TGS-2026061312-Claude-Certified-Architect-Foundation-Trainer-Slides-v4.5.pdf)
+- [Lesson Plan, Word](courseware/LP-Claude-Certified-Architect-Foundation-v4.3.docx) and [PDF](courseware/LP-Claude-Certified-Architect-Foundation-v4.3.pdf)
+- [Learner Guide, Word](courseware/LG-Claude-Certified-Architect-Foundation-v4.3.docx), [PDF](courseware/LG-Claude-Certified-Architect-Foundation-v4.3.pdf) and [Markdown](courseware/LG-Claude-Certified-Architect-Foundation-v4.3.md)
 - [The labs folder](labs/): 30 simulator lab folders, the coding lab folders (31–38) and the six Python simulators
 - [`docs/`](docs/): the source of the [lab site](https://tertiarycourses.github.io/TGS-2026061312-Claude-Certified-Architect-Foundation/) (GitHub Pages)
 

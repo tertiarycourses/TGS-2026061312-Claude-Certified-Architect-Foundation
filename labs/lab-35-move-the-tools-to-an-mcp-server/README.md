@@ -19,7 +19,7 @@
 | **35 (this lab)** | **Move the tools to an MCP server** | Topic 2, after Task 2.4 | `orderly-agent` | 2.4, 2.2, 2.3 |
 | [36](../lab-36-claude-md-and-path-rules-for-unit-tests/) | CLAUDE.md and path rules for unit tests | Topic 3, after Task 3.3 | `orderly-agent` | 3.1, 3.3 |
 | [37](../lab-37-extract-100-invoices-into-a-rag-store/) | Turn 100 invoice PDFs into a store your agent can search | End of Topic 4, before the quiz | `orderly-agent` | 4.3, 4.4 |
-| [38](../lab-38-a-human-approves-the-big-refunds/) | A human approves the big refunds | End of Topic 5, before the quiz | `orderly-agent` | 5.2, 1.4, 5.5 |
+| [38](../lab-38-a-human-approves-the-big-refunds/) | A human approves the big refunds | End of Topic 5, before the quiz | `orderly-agent` | 1.4, 5.2 |
 
 Labs 31, 33, 34, 35, 36, 37 and 38 grow one support agent in **one project folder**, `orderly-agent`: each starts where the last one ended. Lab 32 builds a research team in a folder of its own, `research-team`. Lab 32's search subagent uses a remote MCP server (Firecrawl), the other half of Task 2.4. A 5-question topic quiz on the LMS ends each topic. If you get stuck, ask your trainer.
 
