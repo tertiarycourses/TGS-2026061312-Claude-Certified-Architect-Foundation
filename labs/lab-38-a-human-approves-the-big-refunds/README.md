@@ -61,11 +61,11 @@ There is no starter file: you build on your own project folder.
 
 - Open your AI coding tool in your **`orderly-agent`** folder.
 - **Get a free Resend API key.** [Resend](https://resend.com) sends email from code: one API call, no mail server.
-  1. Sign up at [resend.com/signup](https://resend.com/signup) **with the email address where you want the review emails**. That address is your reviewer.
-  2. Open [resend.com/api-keys](https://resend.com/api-keys), click **Create API Key**, name it `orderly-agent` and choose **Sending access**.
-  3. Copy the key. It starts with `re_`, and Resend shows it only once. You paste it into `.env` after Prompt 1, in the editor, **never into the AI chat**.
+- Sign up at [resend.com/signup](https://resend.com/signup) **with the email address where you want the review emails**. That address is your reviewer. Signed up before, or with Google or GitHub? Open [resend.com/settings/team](https://resend.com/settings/team): the email under **Members** is the only one that works in this lab.
+- Next, open [resend.com/api-keys](https://resend.com/api-keys), click **Create API Key**, name it `orderly-agent` and choose **Sending access**.
+- Copy the key. It starts with `re_`, and Resend shows it only once. You paste it into `.env` after Prompt 1, in the editor, **never into the AI chat**.
 
-**Why your own address?** Until you verify a domain of your own, Resend sends from its test address `onboarding@resend.dev`, and that address can only send to the email you signed up with. In this lab you are the reviewer, so that's all you need. The free plan allows 3,000 emails a month. (Checked on resend.com on 6 Dec 2026.)
+**Why your own address?** Until you verify a domain of your own, Resend sends from its test address `onboarding@resend.dev`, and that address can only send to the email you signed up with. Any other address, even another inbox of your own, gets a 403 and no email. In this lab you are the reviewer, so that's all you need. The free plan allows 3,000 emails a month. (Checked on resend.com on 6 Dec 2026.)
 
 **No Resend key?** The lab still works: the email is always saved to `outbox/CASE-xxxxxx.html` as well, and you open it in your browser.
 
@@ -113,7 +113,7 @@ Approve and Decline. Don't run agent.py yourself: I run it after this prompt.
    escalate_to_human, tell the customer a person will review the refund and give them the case_id."
 ```
 
-**Now paste your key.** Open `.env` in the editor and fill in two lines: `RESEND_API_KEY=re_...` (your key) and `REVIEW_EMAIL=` the address you signed up to Resend with. Save the file.
+**Now paste your key.** Open `.env` in the editor and fill in two lines: `RESEND_API_KEY=re_...` (your key) and `REVIEW_EMAIL=` the address you signed up to Resend with, exactly as [resend.com/settings/team](https://resend.com/settings/team) shows it under **Members**. Save the file.
 
 **Run it in your terminal**, in your project folder:
 
@@ -236,9 +236,9 @@ $ tail -n 2 audit.log
 | You see | Fix |
 |---|---|
 | `ImportError: cannot import name ... (most likely due to a circular import)` | Paste: "hooks.py imports review; import hooks and tools inside review.decide(), and approved_case inside pre_tool_use, not at the top." |
-| Resend error `You can only send testing emails to your own email address` | `REVIEW_EMAIL` must be the address you signed up to Resend with. Fix it in `.env` and run the agent again. |
+| Resend error `The resend.dev domain is for testing and can only send to your own email address` (or `You can only send testing emails to your own email address`) | `REVIEW_EMAIL` is not your Resend account's email. Copy the email under **Members** at [resend.com/settings/team](https://resend.com/settings/team) into `REVIEW_EMAIL` in `.env`, then run the agent again. A work account and a Gmail inbox are two different addresses to Resend. |
 | Resend error about an API key | Check `RESEND_API_KEY` in `.env`: it starts with `re_`, with no quotes or spaces. Lost it? Create a new key at resend.com/api-keys. |
-| No email arrives | Check spam. The email is always in `outbox/` too: open it in your browser. |
+| No email arrives | Read the terminal: `Resend could not send the email (...)` gives Resend's reason, and [resend.com/logs](https://resend.com/logs) shows each attempt with its status (403 = wrong `REVIEW_EMAIL`: see the `resend.dev domain` row). If the terminal says `Review email sent`, check spam. The email is always in `outbox/` too: open it in your browser. |
 | `Form data requires "python-multipart"` | Run `uv add python-multipart`. |
 | Port 8001 already in use | Stop the other `review_app.py` (Ctrl+C), or paste: "serve review_app on port 8002 and set REVIEW_APP_URL to match." |
 | The button opens a page that can't be reached | Start `uv run review_app.py` first: the links point to your own computer. |
