@@ -270,6 +270,13 @@ Then tell me how many PDFs are in invoice-pdfs/ (don't list them) and what you a
 </code></pre>
 <p>Open <strong>http://localhost:8000</strong>. Click <strong>Choose files</strong>, open <code>invoice-pdfs</code>, select all 100 (<strong>Ctrl+A</strong>, or <strong>Cmd+A</strong> on a Mac) and click <strong>Upload and extract</strong>. Watch the counter. When it stops, stop the app with <strong>Ctrl+C</strong> in the terminal.</p>
 <p><strong>Checkpoint.</strong> About 20 seconds later: <code>95 extracted, 5 already stored, 100 documents in the store</code> (the five from Step 3 were skipped). Two rows have red flags: the credit note and the invoice with no email. Scroll through the table: dates are all <code>YYYY-MM-DD</code>, prices are plain numbers, and <code>inv-087.pdf</code> (two pages) lists 22 items.</p>
+<p><strong>See the vector database on disk.</strong> Your 100 invoices now sit in a folder named <code>invoice_store/</code>, inside your project folder. Your editor greys it out because Prompt 1 put it in <code>.gitignore</code>. List it:</p>
+<pre><code class="language-bash">ls invoice_store
+</code></pre>
+<p>Two entries: <code>chroma.sqlite3</code> (about 1 MB: the 100 invoice texts, their metadata and their embeddings) and one folder with a long random name, where Chroma keeps its search index. Now ask the database how long one invoice's embedding is:</p>
+<pre><code class="language-bash">uv run python -c &quot;import store;print(len(store.collection().peek()['embeddings'][0]))&quot;
+</code></pre>
+<p><code>384</code>. Chroma turned every invoice into a list of 384 numbers, and that list is what a vector database stores. Step 5 finds the right invoices by comparing those lists with your question.</p>
 <h2>Step 5 · Ask the invoices a question (6 minutes)</h2>
 <h3>Prompt 5</h3>
 <pre><code class="language-text">Create ask.py: question answering over the invoice store (RAG). Follow AGENTS.md.
@@ -293,7 +300,10 @@ Then tell me how many PDFs are in invoice-pdfs/ (don't list them) and what you a
 </code></pre>
 <pre><code class="language-bash">uv run ask.py &quot;Did anyone return a wall mirror?&quot;
 </code></pre>
+<pre><code class="language-bash">uv run ask.py &quot;Which invoice has a ceramic table lamp?&quot;
+</code></pre>
 <p><strong>Checkpoint.</strong> Three November orders, each with its file: ORD-5531 <code>[inv-006.pdf]</code>, ORD-5562 <code>[inv-062.pdf]</code> and ORD-5587 <code>[inv-093.pdf]</code>. Mei Lin's October orders (ORD-5501 and ORD-5504, 30 October) are not in the answer: the <code>month</code> filter on the field you extracted kept them out. Similarity alone can't tell 30 October from 3 November. The second question finds the credit note CN-0412.</p>
+<p>The third is a search by meaning: of the 100 invoices, only <code>inv-066.pdf</code> (ORD-5501, Mei Lin Tan, 1 October) lists a ceramic table lamp, and the store ranks it first. Now the limit: ask for an order by its number and similarity search misses it, because an order number carries no meaning to compare. An exact ID needs an exact lookup. Step 6 builds that, and there you ask what was in ORD-5562.</p>
 <blockquote>
 <p>Why today's date in the prompt? Without it, our first run searched month <code>2024-11</code> and found nothing: Claude doesn't know what year it is.</p>
 </blockquote>
@@ -442,6 +452,10 @@ inv-087.pdf  invoice     ORD-5573  2026-11-12 Kumar Pillai       22 item(s)  560
 <tr>
 <td>The upload page gives error 500: <code>'builtin_function_or_method' object is not iterable</code></td>
 <td>"In the template, write r['items'], not r.items: Jinja reads r.items as the dict method."</td>
+</tr>
+<tr>
+<td>You can't find the Chroma database file</td>
+<td>It is the folder <code>invoice_store/</code> in your project folder (greyed out: it is in <code>.gitignore</code>), and the file inside is <code>chroma.sqlite3</code>. Run <code>ls invoice_store</code>. No folder? Run <code>uv run ingest.py invoice-pdfs</code> from your project folder.</td>
 </tr>
 <tr>
 <td><code>ask.py</code> finds nothing for a month</td>
