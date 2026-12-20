@@ -200,7 +200,9 @@ Open **http://localhost:8000**. Click **Choose files**, open `invoice-pdfs`, sel
 
 **Checkpoint.** About 20 seconds later: `95 extracted, 5 already stored, 100 documents in the store` (the five from Step 3 were skipped). Two rows have red flags: the credit note and the invoice with no email. Scroll through the table: dates are all `YYYY-MM-DD`, prices are plain numbers, and `inv-087.pdf` (two pages) lists 22 items.
 
-**See the vector database on disk.** Your 100 invoices now sit in a folder named `invoice_store/`, inside your project folder. Your editor greys it out because Prompt 1 put it in `.gitignore`. List it:
+**See the vector database on disk.** Your 100 invoices now sit in a folder named `invoice_store/`, inside your project folder. Nothing in its name says Chroma, so it is easy to miss, and an editor that tracks git shows it greyed out (Prompt 1 put it in `.gitignore`).
+
+**Run it in your terminal**, in your project folder (in Windows Command Prompt, type `dir invoice_store`):
 
 ```bash
 ls invoice_store
@@ -250,7 +252,7 @@ uv run ask.py "Did anyone return a wall mirror?"
 uv run ask.py "Which invoice has a ceramic table lamp?"
 ```
 
-**Checkpoint.** Three November orders, each with its file: ORD-5531 `[inv-006.pdf]`, ORD-5562 `[inv-062.pdf]` and ORD-5587 `[inv-093.pdf]`. Mei Lin's October orders (ORD-5501 and ORD-5504, 30 October) are not in the answer: the `month` filter on the field you extracted kept them out. Similarity alone can't tell 30 October from 3 November. The second question finds the credit note CN-0412.
+**Checkpoint.** Three November orders, each with its file: ORD-5531 `[inv-006.pdf]`, ORD-5562 `[inv-062.pdf]` and ORD-5587 `[inv-093.pdf]`. Mei Lin's October orders (ORD-5501 on 1 October and ORD-5504 on 30 October) are not in the answer: the `month` filter on the field you extracted kept them out. Similarity alone can't tell 30 October from 3 November. The second question finds the credit note CN-0412.
 
 The third is a search by meaning: of the 100 invoices, only `inv-066.pdf` (ORD-5501, Mei Lin Tan, 1 October) lists a ceramic table lamp, and the store ranks it first. Now the limit: ask for an order by its number and similarity search misses it, because an order number carries no meaning to compare. An exact ID needs an exact lookup. Step 6 builds that, and there you ask what was in ORD-5562.
 
@@ -373,7 +375,7 @@ From your project folder. Run them yourself in a terminal, or paste one into you
 | The upload page shows nothing after Upload | "Start ingest_folder in a background thread and make the page refresh every 3 seconds while it runs." |
 | `Could not connect to tenant default_tenant` while uploading | "Open the Chroma PersistentClient once in store.py and reuse it (lru_cache)." |
 | The upload page gives error 500: `'builtin_function_or_method' object is not iterable` | "In the template, write r['items'], not r.items: Jinja reads r.items as the dict method." |
-| You can't find the Chroma database file | It is the folder `invoice_store/` in your project folder (greyed out: it is in `.gitignore`), and the file inside is `chroma.sqlite3`. Run `ls invoice_store`. No folder? Run `uv run ingest.py invoice-pdfs` from your project folder. |
+| You can't find the Chroma database file | It is the folder `invoice_store/` in your project folder (an editor that tracks git greys it out: it is in `.gitignore`), and the file inside is `chroma.sqlite3`. Run `ls invoice_store` (`dir invoice_store` in Windows Command Prompt). No folder? Run `uv run ingest.py invoice-pdfs` from your project folder. |
 | `ask.py` finds nothing for a month | "Put today's date in the ask.py system prompt." |
 | An email that isn't in the PDF | "The customer_email field must be null when the document prints none. Never use Orderly's own address." |
 | `pytest` fails on `lookup_order` tests | Run `uv run ingest.py invoice-pdfs` first: the tests read the store. |
