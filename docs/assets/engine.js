@@ -77,6 +77,7 @@ export async function runAgent(s, o) {
   const maxTurns = o.maxTurns || 8;
   let resp = null, turn = 0;
   s.agent?.({ event: "start", label: o.label || "" });
+  if (!o.label) s.hooks?.({ pre: !!o.preToolUse, post: !!o.postToolUse });   // the hooks diagram draws only the hooks this run has
   for (turn = 1; turn <= maxTurns; turn++) {
     s.log(`${indent}${tag}Turn ${turn}: POST /v1/messages · model ${MODEL} · ${messages.length} message${messages.length > 1 ? "s" : ""}${turn > 1 ? " (tool results appended)" : ""}`, "turn");
     await s.step("call");

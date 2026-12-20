@@ -65,12 +65,11 @@ export default {
   // The scenario board (assets/scene.js): case CS-03, the same lean prompt with and without the prerequisite gate.
   scene: {
     title: "Case CS-03: Mei Lin names ORD-5504. Is she verified before the lookup?",
-    caption: "Both phases send the same message with the same lean prompt and tools. Only the PreToolUse gate differs.",
+    caption: "Both phases send the same message with the same lean prompt and tools. Phase 1 has no gate; Phase 2 adds one box, the PreToolUse gate.",
     lanes: [
       { key: "p1", label: "Phase 1 · prompt only", sub: "nothing in code checks the call order", tone: "trap", on: /Phase 1/, stages: [
         { id: "a_msg", icon: "👤", t: "\"Check my order ORD-5504\"", s: "a stated name and order number, unverified" },
         { id: "a_agent", icon: "🤖", t: "Support agent", s: "lean prompt: no verify-first rule", claude: true },
-        { id: "a_gate", icon: "🚧", t: "PreToolUse gate", s: "none: every call goes straight through", diff: true },
         { id: "a_be", icon: "🗄", t: "Backend", s: "get_customer, lookup_order", tools: ["get_customer", "lookup_order"] },
         { id: "a_out", icon: "📦", t: "ORD-5504 answered", s: "want: C-1001 verified first, then shipped", out: true } ] },
       { key: "p2", label: "Phase 2 · same prompt + gate", sub: "lookup_order needs a verified customer_id", tone: "fix", on: /Phase 2/, stages: [
@@ -116,7 +115,7 @@ def post_tool_use(name, result):
     const verifiedFirst = (p) => p.firstCust > -1 && p.firstOk > p.firstCust && p.unverified.length === 0;
     const board = (x, p, gateOn) => {
       const denied = p.run.calls.filter((c) => c.denied).length;
-      s.show(`${x}_gate`, gateOn ? (denied ? `⛔ denied ${denied} call${denied === 1 ? "" : "s"} until C-1001 verified` : "allowed every call: verified first") : "no gate: nothing checked", gateOn ? "done" : null);
+      if (gateOn) s.show("b_gate", denied ? `⛔ denied ${denied} call${denied === 1 ? "" : "s"} until C-1001 verified` : "allowed every call: verified first", "done");   // Phase 1 has no gate, so its lane has no gate box
       s.show(`${x}_be`, E.short(seq(p), 60), "done");
       s.show(`${x}_out`, p.unverified.length ? `lookup_order ran ${p.unverified.length}× unverified` : answered(p) ? "verified C-1001, then shipped 2026-11-09" : "verified, but no shipped/eta answer",
         verifiedFirst(p) && answered(p) ? "good" : "bad");

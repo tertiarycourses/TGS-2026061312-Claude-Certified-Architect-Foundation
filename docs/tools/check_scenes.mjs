@@ -20,6 +20,9 @@ for (let n = 1; n <= 30; n++) {
       if (ln.tone && !["trap", "fix"].includes(ln.tone)) errs.push(`lane ${ln.key}: tone must be trap, fix or empty`);
       if (ln.on && !(ln.on instanceof RegExp)) errs.push(`lane ${ln.key}: on must be a RegExp`);
       if ((ln.stages || []).length > 5) errs.push(`lane ${ln.key}: ${ln.stages.length} stages (max 5 fit the board)`);
+      // A stage is a thing that exists in its lane. A lane without the gate, hook or tool leaves the box out;
+      // it never draws a "none" placeholder (learners read the box as a component that is there).
+      for (const st of ln.stages || []) if (/^(none($|[:.,;])|no (gate|hook)\b|not installed|n\/a)/i.test(st.s || "")) errs.push(`stage ${st.id}: "${st.s}" is a placeholder for something this lane does not have: remove the stage`);
       for (const st of ln.stages || []) { ids.push(st.id); if (!st.t) errs.push(`stage ${st.id}: no title t`); if ((st.t || "").length > 30) errs.push(`stage ${st.id}: title over 30 chars`); if ((st.s || "").length > 60) errs.push(`stage ${st.id}: sub over 60 chars`); }
     }
     const dup = ids.filter((x, i) => ids.indexOf(x) !== i); if (dup.length) errs.push(`duplicate stage ids: ${dup.join(", ")}`);

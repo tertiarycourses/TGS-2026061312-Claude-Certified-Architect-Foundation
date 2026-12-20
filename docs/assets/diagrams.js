@@ -50,13 +50,15 @@ export const DIAGRAMS = {
        names: ["Baseline session (plan mode, read-only)", "Fork A: the minimal patch", "Fork B: the larger refactor"],
        ghost: [{ subs: ["Baseline session"] }, { subs: ["Fork A"] }, { subs: ["Fork B"] }],
        caption: "The baseline session's history is copied into a new session id for each attempt, so both forks start from the same analysis and neither sees the other. Files are checkpointed and restored in code between them." },
-  4: { kind: "hooks", title: "The agentic loop with a PreToolUse gate",
-       caption: "Phase 1 has no gate: the order of tool calls is left to the prompt. Phase 2 adds a <b>PreToolUse</b> prerequisite gate: a call that comes too early is <b>blocked</b> and its error goes back to Claude as the tool result." },
-  5: { kind: "hooks", title: "The agentic loop with PreToolUse and PostToolUse hooks",
-       caption: "<b>PreToolUse</b> runs before the tool and can block it (here: refunds above the limit). <b>PostToolUse</b> runs after it and can rewrite the result before Claude reads it." },
+  4: { kind: "hooks", title: "The agentic loop, without and with a PreToolUse gate",
+       caption: "Phase 1 has no gate, so the diagram drops it: a tool call goes straight from <b>stop_reason</b> to the tool. Phase 2 adds the <b>PreToolUse</b> prerequisite gate: a call that comes too early is <b>blocked</b> and its error goes back to Claude as the tool result. <b>PostToolUse</b> runs in both phases: it records the verified customer_id." },
+  5: { kind: "hooks", post: false, title: "The agentic loop, without and with a PreToolUse hook",
+       caption: "Phase 1 has no hook, so the diagram drops it: <b>process_refund</b> runs exactly as Claude asked. Phase 2 adds the <b>PreToolUse</b> hook: it runs before the tool, blocks a refund above the limit, and the denial goes back to Claude as the tool result." },
 };
 
 // The agentic loop with hooks: same layout as the plain loop, with the gates drawn around the tool.
+// A hook that a run does not have is not drawn: ui.js puts class "nopre" and/or "nopost" on the svg
+// (from engine.js: s.hooks({ pre, post })), which swaps that hook's boxes for a direct arrow.
 export const HOOKS_SVG = `
 <svg class="loopsvg hk" viewBox="0 0 980 300" role="img" aria-label="The agentic loop with hooks: Claude, stop_reason, PreToolUse gate, run the tool or block it, PostToolUse, append, back to Claude">
   <defs><marker id="arh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5F5C56"/></marker><marker id="arh-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C9603A"/></marker></defs>
@@ -64,19 +66,27 @@ export const HOOKS_SVG = `
   <g class="n" data-step="call"><rect x="160" y="130" width="140" height="58" rx="8"/><text x="230" y="153">Claude</text><text x="230" y="172" class="s">claude-haiku-5-5</text></g>
   <g class="n" data-step="check"><polygon points="400,118 470,159 400,200 330,159"/><text x="400" y="155">stop_</text><text x="400" y="171">reason?</text></g>
   <g class="n" data-step="append"><rect x="160" y="15" width="140" height="58" rx="8"/><text x="230" y="39">Append</text><text x="230" y="58" class="s">every tool_result</text></g>
-  <g class="n" data-step="pre"><polygon points="550,8 625,44 550,80 475,44"/><text x="550" y="40">PreToolUse</text><text x="550" y="58" class="s">hook</text></g>
-  <g class="n" data-step="tool"><rect x="655" y="15" width="140" height="58" rx="8"/><text x="725" y="39">Run the tool</text><text x="725" y="58" class="s">allowed</text></g>
-  <g class="n" data-step="post"><rect x="825" y="15" width="145" height="58" rx="8"/><text x="897" y="39">PostToolUse</text><text x="897" y="58" class="s">may rewrite result</text></g>
-  <g class="n deny" data-step="deny"><rect x="480" y="122" width="140" height="56" rx="8"/><text x="550" y="145">Blocked</text><text x="550" y="164" class="s">error is the result</text></g>
+  <g class="n" data-step="tool"><rect x="655" y="15" width="140" height="58" rx="8"/><text x="725" y="39">Run the tool</text><text x="725" y="58" class="s hk-pre">allowed</text><text x="725" y="58" class="s hk-nopre">as Claude asked</text></g>
   <g class="n" data-step="stop"><rect x="655" y="232" width="170" height="58" rx="8"/><text x="740" y="256">Final answer</text><text x="740" y="275" class="s">loop stops</text></g>
   <path data-e="start-call" d="M120,159 L157,159" marker-end="url(#arh)"/>
   <path data-e="call-check" d="M300,159 L327,159" marker-end="url(#arh)"/>
-  <path data-e="check-pre" d="M400,118 L400,44 L472,44" marker-end="url(#arh)"/><text x="436" y="36" class="lbl">tool_use</text>
-  <path data-e="pre-tool" d="M625,44 L652,44" marker-end="url(#arh)"/><text x="638" y="36" class="lbl">ok</text>
-  <path data-e="tool-post tool-append" d="M795,44 L822,44" marker-end="url(#arh)"/>
-  <path data-e="pre-deny" d="M550,80 L550,119" marker-end="url(#arh)"/><text x="582" y="104" class="lbl">deny</text>
-  <path data-e="post-append tool-append deny-append" d="M897,15 L897,3 L230,3 L230,12" marker-end="url(#arh)"/>
-  <path data-e="deny-append" d="M620,150 L976,150 L976,3 L897,3"/>
+  <text x="436" y="36" class="lbl">tool_use</text>
+  <g class="hk-pre">
+    <g class="n" data-step="pre"><polygon points="550,8 625,44 550,80 475,44"/><text x="550" y="40">PreToolUse</text><text x="550" y="58" class="s">hook</text></g>
+    <g class="n deny" data-step="deny"><rect x="480" y="122" width="140" height="56" rx="8"/><text x="550" y="145">Blocked</text><text x="550" y="164" class="s">error is the result</text></g>
+    <path data-e="check-pre" d="M400,118 L400,44 L472,44" marker-end="url(#arh)"/>
+    <path data-e="pre-tool" d="M625,44 L652,44" marker-end="url(#arh)"/><text x="638" y="36" class="lbl">ok</text>
+    <path data-e="pre-deny" d="M550,80 L550,119" marker-end="url(#arh)"/><text x="582" y="104" class="lbl">deny</text>
+    <path data-e="deny-append" d="M620,150 L976,150 L976,3 L725,3"/>
+  </g>
+  <g class="hk-nopre"><path data-e="check-tool" d="M400,118 L400,44 L652,44" marker-end="url(#arh)"/></g>
+  <g class="hk-post">
+    <g class="n" data-step="post"><rect x="825" y="15" width="145" height="58" rx="8"/><text x="897" y="39">PostToolUse</text><text x="897" y="58" class="s">may rewrite result</text></g>
+    <path data-e="tool-post" d="M795,44 L822,44" marker-end="url(#arh)"/>
+    <path data-e="post-append" d="M897,15 L897,3 L725,3"/>
+  </g>
+  <g class="hk-nopost"><path data-e="tool-append" d="M725,15 L725,3"/></g>
+  <path data-e="post-append tool-append deny-append" d="M725,3 L230,3 L230,12" marker-end="url(#arh)"/>
   <path data-e="append-call" d="M230,73 L230,127" marker-end="url(#arh)"/>
   <path data-e="check-stop" d="M400,200 L400,261 L652,261" marker-end="url(#arh)"/><text x="444" y="279" class="lbl">end_turn</text>
 </svg>`;

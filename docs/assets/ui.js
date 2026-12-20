@@ -168,7 +168,7 @@ export async function lab() {
     <button class="primary" id="run">▶ Simulate it live</button>
     <div class="caption" id="runnote" style="margin:6px 0">Runs on claude-haiku-5-5 with your API key. A run usually costs well under one US cent.</div>
     ${SC ? sceneBox(SC) : ""}<div id="pausehere"></div>
-    ${DG?.kind === "hooks" ? `<div class="box diagram"><h4>${esc(DG.title)}</h4>${HOOKS_SVG}<div class="caption">${DG.caption} The box that is running now lights up; the path taken this turn stays shaded.</div></div>`
+    ${DG?.kind === "hooks" ? `<div class="box diagram"><h4>${esc(DG.title)}</h4>${DG.post === false ? HOOKS_SVG.replace('class="loopsvg hk"', 'class="loopsvg hk nopost"') : HOOKS_SVG}<div class="caption">${DG.caption} The box that is running now lights up; the path taken this turn stays shaded.</div></div>`
       : DG ? `${patternBox(DG)}<details class="loopdet"><summary>Inside every agent and every call: the same agentic loop</summary><div class="box diagram">${LOOP_SVG}<div class="caption">Each box above runs this loop. <b>tool_use</b> sends it up and round again; <b>end_turn</b> sends it down to the final answer.${DG.kind === "agents" ? " For the coordinator, \"Run the tool\" means starting a subagent: a whole new loop of its own." : ""}</div></div></details>`
       : loopOpen ? `<div class="box diagram"><h4>The agentic loop: watch it go round</h4>${LOOP_SVG}<div class="caption">Every Claude call goes left to right. <b>tool_use</b> sends it up and round again; <b>end_turn</b> sends it down to the final answer. The box that is running now lights up; the path taken this turn stays shaded.</div></div>`
       : `<details class="loopdet"><summary>Under the hood: the agentic loop every Claude run goes round</summary><div class="box diagram">${LOOP_SVG}<div class="caption">Every Claude call goes left to right. <b>tool_use</b> sends it up and round again; <b>end_turn</b> sends it down to the final answer.</div></div></details>`}
@@ -243,6 +243,8 @@ content-type: application/json
       document.querySelectorAll(".loopsvg path[data-e]").forEach((p) => { const on = p.dataset.e.split(" ").includes(edge); p.classList.toggle("hot", on); if (on) p.classList.add("trail"); });
       return id === "call" || !DWELL || session?.stopped ? undefined : new Promise((r) => setTimeout(r, DWELL));
     };
+    // The hooks diagram shows only the hooks this run really has: a phase without a gate draws no gate.
+    session.hooks = (h) => { const svg = DG?.kind === "hooks" && document.querySelector(".loopsvg.hk"); if (svg) { svg.classList.toggle("nopre", !h.pre); svg.classList.toggle("nopost", !h.post); } };
     session.onResponse = () => board?.response();
     session.agent = (ev) => { map?.agent(ev); board?.agent(ev); };
     if (board) session.show = (id, text, state) => board.show(id, text, state);
